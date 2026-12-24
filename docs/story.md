@@ -1,0 +1,83 @@
+# Story
+
+> **Spoilers.** This gives away everything, including parts of the game that don't exist yet.
+
+Each item says where it stands: **agreed**, **in the demo**, or **proposed** (suggested by Claude and not yet agreed).
+
+## The truth at the centre (agreed)
+
+Players learn this in the game, a little at a time. Every note and clue must fit it.
+
+- A catastrophe returns every few centuries. The Sleeper, a giant robot, was built to stand up and stop it. It always succeeds.
+- People settle on it while it sleeps, and its rising destroys them.
+- Earlier keepers repaired its strength perfectly. It saved the world and killed everyone living on it.
+- After the last waking, it closed one hand around the few who were left. That hand is still closed.
+- You are the keeper, and secretly a small Sleeper, restarted many times. That is why you remember nothing. The notes came from your earlier runs.
+- The task isn't to make it strong. It is to make it **gentle**.
+- It always rises. What changes is whether the closed hand stays safe.
+
+"What was the calamity?" and "should it be woken?" have the same answer: it isn't evil, and leaving it asleep isn't safe either. Notes that say "wake it" and "don't" are both right.
+
+The Sleeper is a **force of nature, not a character**. You set it on a course, and then you can only watch.
+
+## The three acts (agreed outline)
+
+| Act | What the player believes | What is revealed |
+|---|---|---|
+| 1 (the demo) | I maintain a strange landscape | It's a body |
+| 2 | I'm repairing the giant | Others tried before me, and they were all me |
+| 3 | I must wake it safely | Why every earlier waking ended in disaster |
+
+This run is the **culmination** of the cycle, not one more turn of it, because this keeper can finally read all the notes together. It should never make the player's actions feel pointless.
+
+## Story beats
+
+### In the demo
+
+- You wake in a dark cellar under the workshop. No bed, no food, no mirror, and your own hands are never shown.
+- A list pinned over the bench says where the missing pieces are. It ends: *"The middle. Below. I put it where it would be hard to reach, and I had a reason."*
+- Lowering the west ridge drains the valley and uncovers steps, doorways and hearths. People lived here. The bell tower leans, holds, and falls.
+- A slate beside a jar of pebbles: *"A pebble in the jar each time the ground knocks. Last year: four. This year: nineteen, and it is only spring."* This stayed with the first player more than any other detail.
+- Two notes in the same handwriting disagree: *"Finish the table. Whatever you find, finish it. There is less time than it looks."* and *"Leave the centre piece where it is. I have seen what finishing does."* Nobody points this out.
+- The ground knocks now and then, and more often as the work goes on.
+- The centre piece goes in, and the hills close. The fallen bell shifts once, faintly. Then it opens a little and lets the light back.
+- Far off across the cloud is a hill that never moves: the other hand, closed. The end card says *"One more hill out there has never moved."* and asks *"When did you first suspect?"*
+- One bare patch on the table has no piece, and none can be found.
+
+### For the ending (agreed)
+
+- Late in the game the player asks one question: **"Will we survive this time?"** It only makes sense once you know about the cycle.
+- The Sleeper answers yes or no. It is the only word it ever says. Until then there has been only stone and breath.
+- The answer comes from what you did up to that point. You can still walk and look as it rises, but no longer change anything.
+
+### Proposed for later
+
+- **You recognise your own work as it rises.** The joint you rushed grinds; the warning you followed saves something.
+- **What the model is missing.** The model's other hand is closed around empty space. The real one is holding something.
+- **Clues that make sense only on a second playthrough:** no beds or food, tools shaped for your hand, dates that span far too long.
+
+## Why must the pieces be collected? (open)
+
+This was set aside on 23 December 2026 to come back to. The demo hints at an answer but nothing is settled. Claude's proposal:
+
+- **What you believe:** the shaking is getting worse, and each repair calms it. Finishing the table seems to make the valley safe.
+- **What's true:** the shaking is the Sleeper stirring. It goes quiet because it is getting ready.
+- **Who scattered the pieces:** an earlier you, who saw what finishing does and hid each one somewhere harder to reach. Act one only hints at it.
+
+The open question: does "you hid the pieces from yourself, and the calm is a false comfort" feel right?
+
+## Endings and new game plus (ideas both sides liked, not designed)
+
+- Good and bad endings, depending on how you go about waking it.
+- An ending is earned by what you noticed and how you repaired it, not by a last A-or-B choice. The notes give fair warning, so a bad ending never feels like a trick.
+- New game plus: a bad ending makes you one of the failed keepers, and your next run holds the notes and marks *you* left. The good ending breaks the cycle.
+
+## The title
+
+**"My Brother's Keeper"** covers caring for the robot and for the last people, who depend on both the robot and the player. It has a hidden third meaning: you are a small Sleeper too, so the giant really is a kind of brother. Nobody has checked yet whether another game uses the name.
+
+## Rules for anything the player reads
+
+- **Before the reveal, never use:** hand, finger, thumb, wrist, palm, fist, body, giant, sleep, wake.
+- Hint, don't explain. Few captions, and none during the reveal.
+- Names in the game: the workshop, the Hollow, the west ridge, the four ridges, the East House, the winding house, the Deep Works, the centre piece.

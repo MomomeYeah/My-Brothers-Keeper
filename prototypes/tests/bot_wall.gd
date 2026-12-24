@@ -1,0 +1,60 @@
+extends RefCounted
+func at(x: float, z: float) -> Vector3: return Vector3(x, 1.3, z)
+
+func run(b, s) -> void:
+	await b.wait(3.0)
+	if b.part in ["", "1"]: await part1(b, s)
+	if b.part == "2":
+		s._open(s.doors.a); s._open(s.doors.b); s.player.global_position = Vector3(-2, 0.1, -28.5)
+	if b.part in ["", "2"]: await part2(b, s)
+	if b.part == "3":
+		s.panel_gone = true; s.panel.queue_free(); s.panel = null; s.player.global_position = Vector3(-5.5, 0.1, -37)
+	if b.part in ["", "3"]: await part3(b, s)
+
+func part1(b, s) -> void:
+	b.face(Vector3(0.5, 1.5, -9)); await b.wait(1.0); await b.shot("01_room1")
+	await b.go(2.0, -4.6)
+	await b.use(at(3, -6), "mirror 1", 2)
+	await b.until(func(): return s.doors.a.position.y > 3.6, 5, "door 1 opens")
+	b.face(Vector3(2, 1.4, -12)); await b.shot("02_solved1")
+	await b.go(-2, -10); await b.go(-2, -14.5)
+	b.face(Vector3(0, 1.5, -24)); await b.wait(0.4); await b.shot("03_room2")
+	await b.go(-3.2, -17.4)
+	await b.use(at(-4, -16), "mirror 2a", 5)
+	await b.go(0.6, -21.4)
+	await b.use(at(2, -22), "mirror 2b", 3, "alt")
+	await b.until(func(): return s.doors.b.position.y > 3.6, 5, "door 2 opens")
+	await b.shot("04_solved2")
+	await b.go(-1.6, -24); await b.go(-2, -26); await b.go(-2, -29.5)
+	b.check(s.said.has("c"), "reached room 3")
+
+func part2(b, s) -> void:
+	await b.go(-2, -29.5); b.face(Vector3(-2, 1.4, -40)); await b.wait(0.4); await b.shot("05_room3")
+	await b.go(1.7, -32)
+	await b.use(at(3, -33), "mirror 3a to the glass", 2, "alt")
+	await b.wait(1.0); b.check(s.said.has("dead"), "correct answer does nothing")
+	b.face(Vector3(3, 1.4, -42)); await b.shot("06_dead_glass")
+	b.face(Vector3(-7, 1.4, -37)); await b.shot("07_crooked_panel")
+	await b.use(at(3, -33), "mirror 3a to 3b", 1, "alt")
+	await b.go(-1.2, -35.4)
+	await b.use(at(-1, -37), "mirror 3b to the panel", 3)
+	b.face(Vector3(-7, 1.4, -37)); await b.wait(3.0); await b.shot("08_heating")
+	await b.until(func(): return s.panel_gone, 6, "panel falls")
+	await b.wait(1.2); await b.go(-4, -35.6); b.face(Vector3(-9, 1.2, -37.4)); await b.shot("09_hole")
+
+func part3(b, s) -> void:
+	await b.go(-5.5, -37); await b.go(-8.6, -37); await b.go(-8.6, -41)
+	b.face(Vector3(-8.8, 1.5, -50)); await b.wait(0.8); await b.shot("10_gap")
+	await b.go(-8.6, -49.5); await b.go(-12.5, -49.5)
+	b.face(Vector3(-250, 30, -90)); await b.wait(2.0); await b.shot("11_reveal")
+	await b.go(-26.5, -50); b.face(Vector3(-140, -160, -50)); await b.wait(0.5); await b.shot("12_down")
+	b.face(Vector3(-10, 4, -40)); await b.wait(0.3); await b.shot("13_own_room")
+	await b.go(-22.2, -53.6)
+	await b.use(at(-24, -55), "great mirror", 2)
+	b.face(Vector3(-60, 6, -30)); await b.wait(0.3); await b.shot("14_beam_over_void")
+	await b.use(at(-24, -55), "great mirror to core", 1)
+	await b.until(func(): return s.awake, 6, "core wakes")
+	await b.go(-20, -50); b.face(Vector3(-250, 40, -110)); await b.wait(5.5); await b.shot("15_wave")
+	await b.wait(9.0); await b.shot("16_all_lit")
+	await b.until(func(): return HUD._end.visible, 25, "end card")
+	await b.shot("17_end")

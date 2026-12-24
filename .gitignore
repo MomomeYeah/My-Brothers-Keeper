@@ -1,0 +1,19 @@
+# Godot itself (setup.cmd downloads it) and what it generates
+/tools/
+.godot/
+
+# Test pictures and logs
+/shots/
+
+# Exported builds
+/build/
+export_credentials.cfg
+
+# Only needed to rebuild the trees; scripts/get_assets.mjs and slim_trees.mjs bring them back
+act-one/assets/fir_sapling_medium/fir_sapling_medium.bin
+act-one/assets/fir_sapling_medium/fir_sapling_medium.gltf
+act-one/assets/fir_sapling_medium/fir_sapling_medium.gltf.import
+act-one/assets/baked/fir_?.bin
+
+.DS_Store
+Thumbs.db
