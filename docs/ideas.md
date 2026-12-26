@@ -4,15 +4,18 @@
 
 ## Next up
 
-**A Mac version for a playtest.** Waiting to learn the tester's Mac: its chip and macOS version. The plan:
+**The first playtest by someone new (under way).** On 25 December 2026 a tester with an M1 Mac and the latest macOS was sent the GitHub link and the steps in the [README](../README.md#play-it-mac). They run the game through Godot itself, starting in the original look because it is lighter. No word back yet. The steps have never been tried on a Mac. When the tester replies, record what they say here, including which look they used.
 
-1. Download Godot's 4.8 export templates (1.35 GB). Not done yet.
-2. Add a lighter graphics setting and make it the default on Mac. The outdoor views draw 40-57 million triangles a frame, which is too much for most Macs.
-3. Export one zip for Apple and Intel Macs with Godot's built-in ad-hoc signature. No paid Apple account is needed. Apple chips also need the ETC2/ASTC texture setting turned on in the project.
-4. Hide the Chapters menu, which spoils the ending.
-5. Include a note for the tester: opening it for the first time (try once, then System Settings > Privacy & Security > Open Anyway), the controls, and what feedback helps.
+**A medium graphics setting (likely next).** Keep the realistic surfaces but cut the heaviest effects and plants, for computers like an M1 Mac. The realistic look draws 40-57 million triangles a frame outdoors. Not started, and it may still not be enough for an M1.
 
-It can't be tested on a Windows PC, so the first launch on the Mac is the real test. The automated player's script has to stay in, or the game's references to it need removing first.
+**A packaged Mac app (fallback).** Only if running it through Godot doesn't work out, or for testers who aren't technical:
+
+1. Download Godot's 4.8 export templates (1.35 GB). Ask first; not done yet.
+2. Export one zip for Apple and Intel Macs with Godot's built-in ad-hoc signature. No paid Apple account is needed. Apple chips also need the ETC2/ASTC texture setting turned on in the project.
+3. Make the lighter setting the default on Mac, and hide the Chapters menu, which spoils the ending.
+4. Include a note: opening it for the first time (try once, then System Settings > Privacy & Security > Open Anyway), the controls, and what feedback helps.
+
+The automated player's script has to stay in, or the game's references to it need removing first.
 
 **Someone who doesn't know the twist.** Watch them play without helping. You get only one first playthrough per person. Things to find out:
 
@@ -22,6 +25,7 @@ It can't be tested on a Windows PC, so the first launch on the Mac is the real t
 - Did the reveal feel awe-inspiring?
 - Did they notice the bell tower fall? From the table it is small and off to the left.
 - How long did it take?
+- Where did they stop just to look?
 
 ## Story to come back to
 
@@ -44,7 +48,13 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 - The decision that this run is the culmination of the cycle, not one more turn of it. The player's actions would still need to matter.
 - **The message of the game.** It would be about realisation and acceptance, not about being able to break the cycle.
 
+**A way to keep the player's actions meaningful (suggested by Claude, not agreed):** the catastrophe is inevitable, but its *cost* isn't. The keeper can't stop the Sleeper's rising from destroying things, but can change who survives and what the next keeper inherits. That would fit the theme of gentleness, and might set the game apart from *The Entropy Centre*.
+
 **Why it could work:** acceptance could feed the sense of awe, if it's done well. It needs a lot more thought before it's chosen.
+
+### The keeper's colleagues (from the first version of the backstory)
+
+Before the hidden truth was settled, the first idea was that a disaster broke the robot, wiped out the keeper's colleagues and took the keeper's memory, and that the keeper had seen it coming and left themselves notes. The notes and the lost memory survive in the [story](story.md). The colleagues don't, and could still be used.
 
 ## Put off until later
 
@@ -58,6 +68,12 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 - **Humour.** Behind the Wall's was liked. Whether it fits this game is undecided.
 - **Birds and falling rocks.** Both are simple shapes. The rocks are fine for now, and the birds went unnoticed.
 - **Hand-made models** (with Blender), if code-built scenery stops being enough.
+
+## Watch out for
+
+- **The twist may be too visible.** The ridges' rounder ends look a bit more like fingertips from the window than they used to. If testers guess early, make them blunter.
+- **Realism can make a place feel ordinary.** Keep checking that it still feels mysterious.
+- **Similar games.** *Maquette* also has a small model that changes the full-size world. Repeated keepers recall *Talos Principle 1*: there you know early on that you're a robot, while here it is a secret, and this keeper is the culmination and not one more try. *The Entropy Centre* also has a recurring catastrophe.
 
 ## Known rough edges
 

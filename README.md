@@ -38,6 +38,29 @@ Windows may warn about the `.cmd` files because they came from the internet. Cho
 - It is tuned for a powerful graphics card. There is no quality setting yet. If it runs slowly, F2 (the original look) is much lighter.
 - Your save and settings are in `%APPDATA%\Godot\app_userdata\Act One`, not in this folder. Renaming the project in `project.godot` would move that location and lose existing saves.
 
+## Play it (Mac)
+
+These steps are for Apple chips (M1 or later) and **have not been confirmed on a Mac yet**. For an Intel Mac, use the `x86_64` file from the [4.8 release page](https://github.com/godotengine/godot-builds/releases/tag/4.8-stable).
+
+1. Download [Godot 4.8 for Apple chips](https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip) (66 MB), unzip it, move **Godot.app** to Applications and open it once. If macOS asks, confirm that you want to open it, then quit it.
+2. In Terminal, get the game and prepare it. This may take a few minutes:
+
+   ```bash
+   git clone https://github.com/MomomeYeah/My-Brothers-Keeper.git
+   cd My-Brothers-Keeper
+   /Applications/Godot.app/Contents/MacOS/Godot --headless --path act-one --import
+   ```
+
+3. Start it. This uses the lighter, original look in a small window:
+
+   ```bash
+   /Applications/Godot.app/Contents/MacOS/Godot --path act-one --windowed --resolution 1280x720 -- --look=old
+   ```
+
+If that runs smoothly, press F2 (perhaps Fn+F2) for the realistic look, which is much heavier. The controls are the same as on Windows, above.
+
+If Claude is helping you and you haven't played yet, tell it not to mention the story, puzzles or ending, even if it reads them in the files.
+
 ## Work on it
 
 **What you need**
@@ -83,7 +106,7 @@ Tests are silent and take a few minutes. [docs/testing.md](docs/testing.md) list
 
 ## Give it to someone else
 
-There is no packaged version yet. For now, another Windows player can follow **Play it** above. The Mac version is planned but not started: see [docs/ideas.md](docs/ideas.md#next-up).
+There is no packaged version yet. For now, another Windows player can follow **Play it** above. Mac players can follow **Play it (Mac)**. A packaged Mac app is only a fallback: see [docs/ideas.md](docs/ideas.md#next-up).
 
 To package it yourself, open the project in the editor, then:
 

@@ -64,6 +64,10 @@ Run a scene like this:
 tools/godot/Godot_v4.8-stable_win64_console.exe --path act-one res://tests/bake.tscn
 ```
 
+## Changing the reveal's movement
+
+`scripts/pose/` holds a quick model of the hand, for trying things without starting the game: `hand.mjs check` (overlaps in the current pose), `search.mjs` (looks for a pose that touches nothing) and `timing.mjs` (compares timings). It only approximates, so finish with `fist` and `5`.
+
 ## Traps we fell into
 
 - **Waiting for a tween that has already finished waits forever.** If anything else is awaited first, check `is_running()`.

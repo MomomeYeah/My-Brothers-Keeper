@@ -26,7 +26,7 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 
 - It must **not** be obvious at the start that you're on a giant. Finding out is the end of act one.
 - This run is the culmination of the cycle, not one turn of it.
-- **No conversation with the Sleeper.** One question, a yes or a no, and then a force of nature.
+- **No conversation with the Sleeper.** One question, a yes or a no, and then a force of nature. This replaced an idea in which it answered by moving, and each exchange woke it a little more, so that curiosity itself was the danger.
 - Answers about purpose and history are found in the game, not told.
 - The hidden truth and its open questions are in [story](story.md).
 - Work on the story was set aside after the first playthrough, to come back to later.
@@ -64,5 +64,7 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 
 - Play, list notes, fix, and check with the automated player before the next playthrough.
 - Tests are silent unless the sounds themselves are being worked on (`SOUND=1`).
+- Ask before downloading anything, and before committing or pushing.
+- The repository is public, so no personal details go in it.
 - Heavy calculations run as one low-priority process with pauses, never on every core.
 - Before every playthrough, `game:full` must pass. It has caught faults the smaller checks missed.
