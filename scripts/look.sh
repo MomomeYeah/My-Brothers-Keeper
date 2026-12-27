@@ -1,5 +1,6 @@
 #!/bin/bash
 # usage: look.sh <sheet name> part:shot,shot ...   Pictures of the new look. A load check comes first so slips fail in seconds.
+[ -n "${HIDDEN:-}" ] || exec bash "$(dirname "$0")/hidden.sh" bash "$0" "$@"
 cd "$(dirname "$0")/../act-one"; S="$(cygpath -m "$PWD/../shots/act-one")"; G=../tools/godot/Godot_v4.8-stable_win64_console.exe; out=$1; shift; mkdir -p "$S/new"
 E='SCRIPT ERROR|SHADER ERROR|Parse Error'
 timeout 30 $G --headless --path . -- --bot=game --part=0 --look=new --shots="$S/new" > "$S/new/load.log" 2>&1

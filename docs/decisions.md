@@ -70,6 +70,7 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 
 - Play, list notes, fix, and check with the automated player before the next playthrough.
 - Tests are silent unless the sounds themselves are being worked on (`SOUND=1`).
+- Test windows stay hidden and never take the keyboard or mouse, so work can go on in front of them. `SHOW=1` shows them.
 - Ask before downloading anything, and before committing or pushing.
 - The repository is public, so no personal details go in it.
 - Heavy calculations run as one low-priority process with pauses, never on every core.

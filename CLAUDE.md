@@ -20,6 +20,7 @@ When something is decided or put off, record it in these files.
 - **The repository is public.** No personal details about anyone, and no local paths.
 - **Ask before** downloading anything (give its name, source and size), committing or pushing.
 - **Tests stay silent.** Use `scripts/test.sh`. `SOUND=1` is only for work on the sounds.
+- **Tests stay out of sight.** Never start a game window directly: use the test scripts, or put `bash scripts/hidden.sh` in front of the command (see `docs/testing.md`). `SHOW=1` only when the owner wants to watch.
 - **Go light on heavy calculation:** one low-priority process with pauses, never every core. Run two to four game tests at once.
 - **Before handing over a build to play,** `game:full` must pass. Look at the pictures too. Say plainly what wasn't checked.
 - The story is the owner's to decide. Offer ideas, and mark them as proposals.

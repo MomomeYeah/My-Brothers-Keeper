@@ -1,5 +1,6 @@
 #!/bin/bash
 # usage: bash scripts/test_prototypes.sh model:1 wall:2 sleeper:3 ...   Sections run at the same time. Any script error fails the section.
+[ -n "${HIDDEN:-}" ] || exec bash "$(dirname "$0")/hidden.sh" bash "$0" "$@"
 cd "$(dirname "$0")/../prototypes"; S="$(cygpath -m "$PWD/../shots/prototypes")"; mkdir -p "$S"
 G=../tools/godot/Godot_v4.8-stable_win64_console.exe
 timeout 60 $G --headless --path . --import >/dev/null 2>&1

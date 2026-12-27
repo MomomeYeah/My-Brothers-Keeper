@@ -19,6 +19,9 @@ Everything named in one command runs **at the same time**. Two to four is comfor
 | `LIMIT=110` | Seconds before a run is stopped. A run that shows FAILED with no failed check probably hit this, but look before assuming so |
 | `NOWINDOW=1` | No window. Not for checks that take pictures |
 | `SOUND=1` | Let the sound be heard. Silent otherwise |
+| `SHOW=1` | Show the window. Otherwise it is kept out of sight |
+
+**Test windows stay out of the way.** They open on a second Windows desktop that is never shown, so they can't cover anything or take the keyboard or mouse, and they still draw real pictures. They use their own user folder, `tools/test-user`, so your saves and settings are not touched. Every runner starts itself through `scripts/hidden.sh`, which works for any other command too. `EXTRA=--big` always shows the window, because it measures full screen.
 
 ## The checks
 
@@ -69,10 +72,10 @@ The results are stored in Git, so you only need these after changing how somethi
 | Mountains | Run `res://tests/bake_mountains.tscn` after changing `Outside.mountains()` |
 | The painting and handwriting | Run `res://tests/paint.tscn` |
 
-Run a scene like this:
+Run a scene like this, which keeps its window hidden too:
 
 ```bash
-tools/godot/Godot_v4.8-stable_win64_console.exe --path act-one res://tests/bake.tscn
+bash scripts/hidden.sh tools/godot/Godot_v4.8-stable_win64_console.exe --path act-one res://tests/bake.tscn
 ```
 
 ## Changing the reveal's movement
@@ -85,6 +88,7 @@ tools/godot/Godot_v4.8-stable_win64_console.exe --path act-one res://tests/bake.
 - **The reveal's timing** is in `Game.CLENCH`, `close_at` and `open_at`. Run `fist` and `5` after touching it.
 - **Two surfaces in exactly the same plane flicker.** `Kit.proud()` avoids it.
 - **Depth is not a place.** Falling off the valley gets as low as the Deep Works. Ask `Works.holds()` whether someone is underground, never `y` alone.
+- **Godot's own settings can't keep a window out of the way.** `--windowed` still opens full screen for a moment, an off-screen `--position` is moved back, and `no_focus` still takes focus sometimes as the game opens. Hence the second desktop.
 - **`:=` needs a typed right-hand side** in GDScript.
 - **A script that fails to load can look like a pass**, so the runner fails on any script error.
 - **The table, the valley and the far hill are one `Valley` class** built three times. A change to one changes all of them.
