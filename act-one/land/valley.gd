@@ -29,6 +29,9 @@ static var _tex: NoiseTexture2D
 static var groves: Array = []                    # [node, spots, kind]: where trees stand, for the new look
 static var swards: Array = []                    # the old grass
 static var rubble: Array = []
+## Boulders jammed between the bank and the West Ridge, where the lake would otherwise be seen to stop. The ridge and the water hold
+## them there: when both go, they tumble down the bank (see slip) and lie at its foot, on the lowered ridge. Entries: size, place, turn.
+static var jam: Array = []
 static var cobbles: Array = []
 static var crags: Array = []                     # [ground, places]: boulders on the ridges, for the new look
 
@@ -40,6 +43,11 @@ var thumb_mesh: Node3D
 var core: Node3D
 var tower: Node3D
 var water: MeshInstance3D
+var jammed: Node3D
+var jam_real: MultiMesh                          # the same boulders in the new look, and where each one starts
+var jam_from: Array = []
+var slip := 0.0                                  # how far the boulders have fallen, 0 to 1
+var _slid := Vector2(-1, -1)
 var shell: Array = []                            # the ground over the ridges, in pieces which slide away as they bend
 var bones: Array = []                            # [part, width, length, ridge]: what is under it
 var joints: Array = []                           # the machinery, hidden until something bends
@@ -244,6 +252,19 @@ func _build() -> void:
 		water.position = Vector3(0, WATER, 0)
 		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+	if kind != "far":
+		if jam.is_empty():
+			for q in [[Vector3(7.0, 5.6, 5.6), Vector3(-94.9, 4.0, -27.9)], [Vector3(5.4, 5.0, 5.0), Vector3(-97.4, 3.8, -30.4)], [Vector3(4.6, 5.0, 4.4), Vector3(-95.4, 0.6, -31.6)],
+					[Vector3(3.4, 3.2, 3.6), Vector3(-92.2, 5.3, -31.0)], [Vector3(5.0, 6.0, 5.0), Vector3(-97.0, -2.4, -33.0)], [Vector3(2.4, 2.2, 2.3), Vector3(-92.0, 5.7, -26.0)]]:
+				var k := jam.size()
+				jam.append([q[0], q[1], Vector3(0.25 * sin(k * 2.1), k * 1.3, 0.25 * cos(k * 3.7))])
+		jammed = Node3D.new()
+		add_child(jammed)
+		for k in jam.size():
+			var key := "jam%d" % k
+			if not _cache.has(key): _cache[key] = _boulder(jam[k][0], k * 40.0)
+			var bm: ArrayMesh = _cache[key]
+			Kit.shape(jammed, bm, jam[k][1], land, bm.create_convex_shape() if kind == "real" else null, jam[k][2])
 	for i in 4:
 		var r := ridge(i)
 		add_child(r[0])
@@ -258,6 +279,10 @@ func _build() -> void:
 		add_child(around)
 		around.build(self)
 	apply()
+
+## Whether the lake on the table has nothing to hold it in: the West Ridge is not there.
+func unheld(v: bool) -> void:
+	water.material_override.set_shader_parameter("unheld", 1.0 if v else 0.0)
 
 ## How high the West Ridge stands where it closes the gap: the water can be no higher than this.
 static func crest(level: float) -> float:
@@ -287,9 +312,42 @@ static func _lake() -> ArrayMesh:
 		for o in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
 			var x: float = (c.x + o.x - 0.5) * S
 			var z: float = (c.y + o.y - 0.5) * S
-			q.append(Vector3(x, -0.09 * pow(maxf(0.0, axis.call(z) + 1.0 - x), 2.0), z))
-		for k in [0, 1, 2, 0, 2, 3]: st.add_vertex(q[k])
+			# its northern tip, behind the jammed boulders, dips into the ground, so that no edge is left to see between them
+			var tip_ := 4.0 * smoothstep(-24.0, -27.0, z) * smoothstep(-88.0, -91.0, x)
+			q.append(Vector3(x, -0.09 * pow(maxf(0.0, axis.call(z) + 1.0 - x), 2.0) - tip_, z))
+		for k in [0, 1, 2, 0, 2, 3]:
+			# with no ridge on the table it runs down the bed instead, and has sunk into the ground before the brink
+			var v: Vector3 = q[k]
+			var out := smoothstep(-20.0, -3.0, edge(v.x, v.z)) * smoothstep(-58.0, -72.0, v.x)
+			st.set_uv(Vector2(minf(0.0, height(v.x, v.z) - WATER - 1.0) * out, 0))
+			st.add_vertex(v)
 	return st.commit()
+
+## Where each boulder comes to rest once the ridge is down. One more than in `jam`: the new look has an extra.
+const JAM_REST := [Vector3(-106.0, -15.6, -28.6), Vector3(-108.2, -17.0, -33.6), Vector3(-106.2, -18.2, -38.2), Vector3(-111.0, -16.2, -27.4), Vector3(-111.6, -17.6, -37.2), Vector3(-107.6, -14.1, -24.2), Vector3(-111.4, -16.6, -31.6)]
+
+func _tumble() -> void:
+	var gone := clampf(fold * 6.0, 0.0, 1.0)          # when the ridge rises for good they drop away beneath it
+	if _slid == Vector2(slip, gone): return
+	_slid = Vector2(slip, gone)
+	jammed.visible = gone < 1.0
+	for k in JAM_REST.size():
+		var from: Vector3 = jam[k][1] if k < jam.size() else jam_from[k].origin if k < jam_from.size() else Vector3.ZERO
+		var u := clampf(slip * 1.6 - k * 0.1, 0.0, 1.0)
+		var way: Vector3 = JAM_REST[k] - from
+		var go := way * u * u + Vector3(0, -90.0 * gone * gone, 0)
+		if u < 1.0: go.y += 0.7 * absf(sin(u * u * PI * 3.0)) * (1.0 - u)          # it bounces a little on the way down
+		var roll := Basis(Vector3(-0.35, 0, 0.94).normalized(), u * u * (5.0 + 0.7 * k))
+		var move := Transform3D(roll, from + go - roll * from)
+		if k < jam.size(): (jammed.get_child(k) as Node3D).transform = move * Transform3D(Basis.from_euler(jam[k][2]), from)
+		if jam_real and k < jam_from.size(): jam_real.set_instance_transform(k, (move * jam_from[k]) if gone < 1.0 else Transform3D(Basis.from_scale(Vector3.ONE * 0.001), from))
+
+static func _boulder(size: Vector3, sid: float) -> ArrayMesh:
+	return grid(19, 13, func(i, j):
+		var a: float = -i * TAU / 18.0
+		var u: float = PI / 2 - j * PI / 12.0
+		var v := Vector3(cos(u) * cos(a), sin(u), cos(u) * sin(a))
+		return v * size * 0.56 * (1.0 + 0.55 * _n.get_noise_3d(v.x * 20 + sid, v.y * 20, v.z * 20)))
 
 func core_into(p: Node3D) -> void:
 	_put(p, "core", func(): return grid(17, 15, func(i, j): return at(CORE.position.x + i * 2.5, CORE.position.y + j * 2.5)), earth)
@@ -628,7 +686,7 @@ func _grass() -> void:
 # ------------------------------------------------------------ moving it
 
 func copy(o: Valley) -> void:
-	lift = o.lift; curl = o.curl; wlift = o.wlift; fold = o.fold; dip = o.dip; fall = o.fall; water_y = o.water_y; shed = o.shed
+	lift = o.lift; curl = o.curl; wlift = o.wlift; fold = o.fold; dip = o.dip; fall = o.fall; water_y = o.water_y; shed = o.shed; slip = o.slip
 	apply()
 
 func apply() -> void:
@@ -679,3 +737,4 @@ func apply() -> void:
 	tower.position.y = -fall * 1.5
 	water.position.y = water_y
 	water.visible = water_y > -1.4
+	if jammed: _tumble()

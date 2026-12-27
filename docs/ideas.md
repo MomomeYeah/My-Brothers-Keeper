@@ -4,18 +4,9 @@
 
 ## Next up
 
-**The first playtest by someone new (under way).** On 25 December 2026 a tester with an M1 Mac and the latest macOS was sent the GitHub link and the steps in the [README](../README.md#play-it-mac). They run the game through Godot itself, starting in the original look because it is lighter. No word back yet. The steps have never been tried on a Mac. When the tester replies, record what they say here, including which look they used.
+**More to discover under the water (idea).** See [below](#something-under-the-water-and-more-to-find).
 
 **A medium graphics setting (likely next).** Keep the realistic surfaces but cut the heaviest effects and plants, for computers like an M1 Mac. The realistic look draws 40-57 million triangles a frame outdoors. Not started, and it may still not be enough for an M1.
-
-**A packaged Mac app (fallback).** Only if running it through Godot doesn't work out, or for testers who aren't technical:
-
-1. Download Godot's 4.8 export templates (1.35 GB). Ask first; not done yet.
-2. Export one zip for Apple and Intel Macs with Godot's built-in ad-hoc signature. No paid Apple account is needed. Apple chips also need the ETC2/ASTC texture setting turned on in the project.
-3. Make the lighter setting the default on Mac, and hide the Chapters menu, which spoils the ending.
-4. Include a note: opening it for the first time (try once, then System Settings > Privacy & Security > Open Anyway), the controls, and what feedback helps.
-
-The automated player's script has to stay in, or the game's references to it need removing first.
 
 **Someone who doesn't know the twist.** Watch them play without helping. You get only one first playthrough per person. Things to find out:
 
@@ -26,6 +17,37 @@ The automated player's script has to stay in, or the game's references to it nee
 - Did they notice the bell tower fall? From the table it is small and off to the left.
 - How long did it take?
 - Where did they stop just to look?
+
+## The first playtest by someone new
+
+*December 2026, on an M1 Mac through Godot. Which look the tester used, how smoothly it ran and when they first suspected were not recorded.*
+
+- **The ending was very surprising and very epic**, which is exactly the reaction hoped for.
+- They reached the East House without draining the water, by jumping from the west ridge to the northern shore. This is now allowed; see [decisions](decisions.md#act-one).
+- **They were stuck for good:** the four ridges stopped answering. Found and fixed; see the [design history](act-one-design.md#changes-after-the-first-outside-playtest).
+- It was hard to tell which gap a piece would go into. There is now a preview.
+- Footsteps were a bit loud. Now quieter.
+- They missed the buildings under the water, and wanted more to be epic and intriguing.
+
+## Something under the water, and more to find
+
+*From the first outside playtest. Ideas for later, not designed.*
+
+**The aim:** make people want to drain the water because they have glimpsed something in it, and then reward them for exploring. What is there now is too subtle to notice.
+
+- Environmental storytelling in the ruined houses: signs of people afraid of a catastrophe they could feel coming, like the pebbles in the jar.
+- More to see in each ruin, so that exploring unravels a little of the mystery.
+
+**Proposals from Claude, not agreed:**
+
+- **Seen from the window before draining:** a chimney or roof ridge breaking the surface, and one light still burning under the water.
+- **Heard:** a second, muffled bell under the water that answers when the hill is pressed.
+- **In the houses:** a door barred from the inside; belongings packed by a door and never taken; a child's height marks that stop; a row of jars, each year's fuller than the last; a table laid for people who left in a hurry.
+- Nothing may explain the truth too early, and the [words to avoid](story.md#rules-for-anything-the-player-reads) apply.
+
+## Sound
+
+- **Background music (undecided).** The tester suggested it. The owner likes the quiet. A middle way to try (Claude's proposal): no music while exploring, only a few long notes at the big moments, such as the water draining and the tower's fall.
 
 ## Story to come back to
 
@@ -51,6 +73,17 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 **A way to keep the player's actions meaningful (suggested by Claude, not agreed):** the catastrophe is inevitable, but its *cost* isn't. The keeper can't stop the Sleeper's rising from destroying things, but can change who survives and what the next keeper inherits. That would fit the theme of gentleness, and might set the game apart from *The Entropy Centre*.
 
 **Why it could work:** acceptance could feed the sense of awe, if it's done well. It needs a lot more thought before it's chosen.
+
+### Ideas from the owner, after the first outside playtest
+
+*December 2026. For later; none is designed.*
+
+- **Different parts of the robot as different environments.** The insides could be a lava area, the top of the head could be in the clouds, and so on.
+- **How the player travels between them.** The obvious idea is that the newly unveiled hand carries them from place to place.
+- **Why putting things in the map changes the world.** One idea: the robot was made by an advanced, ancient scientific society that is now extinct. Nobody fully understands its upkeep any more, so it has become a kind of religion.
+- **Two kinds of notes.** It is confusing that some notes urge the player on and others warn them. There could be two groups of writers: fixers or maintainers, who leave hints about how to go on, and survivors, who express fear and caution.
+
+**To settle if the two kinds of notes are chosen:** the [agreed story](story.md#the-truth-at-the-centre-agreed) says the notes came from the keeper's own earlier runs, and the demo has two notes in the *same* handwriting that disagree on purpose. The slate beside the pebbles is already a survivor's voice in different writing. A possible fit (Claude's proposal): survivors' notes look and read differently from the start, and the keeper's own change of mind stays as one rare, deliberate exception.
 
 ### The keeper's colleagues (from the first version of the backstory)
 

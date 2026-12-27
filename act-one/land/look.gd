@@ -393,6 +393,21 @@ func _litter() -> void:
 		mi.multimesh = mm; mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		q[0].add_child(mi)
 		added.append(mi)
+	for v: Valley in [g.real, g.shop.mini]:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		# these are slimmer than the plain ones, so one more stands right where the water stops (within the solid shape of the first)
+		var jam: Array = Valley.jam + [[Vector3(3.8, 3.4, 3.6), Vector3(-93.9, 4.7, -27.1), Vector3(0.1, 2.2, -0.12)]]
+		mm.mesh = boulder; mm.instance_count = jam.size()
+		for i in jam.size():
+			var q: Array = jam[i]
+			v.jam_from.append(Transform3D(Basis.from_euler(q[2]) * Basis.from_scale(q[0]), q[1] - Vector3(0, q[0].y * 0.5, 0)))
+		mm.custom_aabb = AABB(Vector3(-125, -120, -50), Vector3(45, 140, 40))
+		v.jam_real = mm; v._slid = Vector2(-1, -1); v._tumble()
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm; mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		v.add_child(mi)
+		added.append(mi); hidden.append_array(v.jammed.find_children("*", "MeshInstance3D", true, false))
 	hidden.append(g.real.get_node("Cobbles"))
 	for n in [rocks, ferns, tall]: n.free()
 	hidden.append(g.out.rockfall)

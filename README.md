@@ -106,7 +106,7 @@ Tests are silent and take a few minutes. [docs/testing.md](docs/testing.md) list
 
 ## Give it to someone else
 
-There is no packaged version yet. For now, another Windows player can follow **Play it** above. Mac players can follow **Play it (Mac)**. A packaged Mac app is only a fallback: see [docs/ideas.md](docs/ideas.md#next-up).
+There is no packaged version yet. For now, another Windows player can follow **Play it** above. Mac players can follow **Play it (Mac)**.
 
 To package it yourself, open the project in the editor, then:
 

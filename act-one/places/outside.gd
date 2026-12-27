@@ -45,8 +45,14 @@ func _houses() -> void:
 	var wood := Kit.stone(Color(0.32, 0.22, 0.15), 0.9, 0.7, 0.0, false, Vector2.ZERO, 0.02, 0.9)
 	# winding house
 	var a := _hut(Vector2(-80, 34), Vector2(0.78, 0.62), 8, 7, 5, "winding")
-	Kit.cyl(a, 1.9, 1.9, 0.5, Vector3(-2.4, 2.2, -2.2), wood, false, Vector3(PI / 2, 0, 0))
-	Kit.cyl(a, 0.5, 0.5, 2.0, Vector3(-2.4, 2.2, -2.0), Valley.iron, false, Vector3(PI / 2, 0, 0))
+	_cog(a, Vector3(-1.95, 0, -2.98))
+	_cog(a, Vector3(1.3, 0, -2.98), 1.85, 8, 0.0, 0.05, 0.14)          # the great one, behind the bench
+	_cog(a, Vector3(-3.48, 0, 0.3), 0.72, 5, PI / 2, 0.3, 0.2)
+	_cog(a, Vector3(3.48, 0, 0.9), 0.85, 5, -PI / 2, 0.1, 0.2)
+	_cog(a, Vector3(0.28, 0, -1.6), 0.42, 4, -PI / 2, 0.0, 0.25)       # against the end of the bench
+	_cog_flat(a, Vector3(-2.65, 0.095, 2.2), 0.68, 5, 0.4)
+	_cog_flat(a, Vector3(-2.5, 0.26, 2.12), 0.38, 4, 1.1, 0.05)
+	_cog_flat(a, Vector3(2.6, 0.085, 2.35), 0.5, 4, 0.9)
 	Kit.box(a, Vector3(1.8, 0.9, 1.0), Vector3(1.2, 0.45, -1.6), wood)
 	west_piece = piece("west")
 	west_piece.position = Vector3(1.2, 1.02, -1.4)
@@ -81,6 +87,44 @@ func _houses() -> void:
 		var b := Basis(Vector3.UP, h[4])
 		for j in 3: Kit.cyl(self, 0.09 + 0.05 * j, 0.07 + 0.04 * j, 0.16 + 0.1 * j, p + b * Vector3(-h[2] * 0.2 + (j - 1) * 0.45, 0.68, -h[3] / 2 + 1.0), jar, false)
 		if k % 3 == 0: Kit.box(self, Vector3(0.5, 0.35, 0.9), p + b * Vector3(h[2] * 0.2, 0.25, 0.4), wood, false, Vector3(0, 0.5 + k, 0))
+
+## Spare cogs. `r` is to the tips of the teeth; the smaller the cog, the finer it is made.
+func _cog_mesh(r: float, spokes: int) -> ArrayMesh:
+	var b := Batch.new()
+	var flat := Vector3(PI / 2, 0, 0)
+	var s := sqrt(r / 1.12)
+	var teeth := roundi(r * 17.9 / s)
+	var rim := PackedVector3Array()
+	for k in 49: rim.append(Vector3(cos(k * TAU / 48), sin(k * TAU / 48), 0) * (r - 0.26 * s))
+	for z in [-0.045 * s, 0.045 * s]: b.add(Kit.tube(rim, 0.085 * s, 12), Transform3D(Basis(), Vector3(0, 0, z)), Valley.iron)
+	for k in teeth:
+		var t := k * TAU / teeth
+		b.box(Vector3(0.15, 0.2, 0.17) * s, Vector3(-sin(t), cos(t), 0) * (r - 0.1 * s), Valley.iron, Vector3(0, 0, t))
+	var hub := 0.24 * s
+	var reach := r - 0.26 * s
+	for k in spokes:
+		var t := k * TAU / spokes + 0.2
+		b.box(Vector3(0.11 * s, reach - hub * 0.6, 0.09 * s), Vector3(-sin(t), cos(t), 0) * (reach + hub * 0.6) / 2, Valley.iron, Vector3(0, 0, t))
+	b.cyl(hub, hub, 0.24 * s, Vector3.ZERO, Valley.iron, flat, 28)
+	b.cyl(hub * 0.54, hub * 0.54, 0.27 * s, Vector3.ZERO, Kit.mat(Color(0.05, 0.045, 0.04), 0.9), flat, 20)          # the hole for its axle
+	return b.commit()
+
+## One stood on the floor and leaning back. `foot` is where what it leans on meets the floor; `turn` is the way it faces.
+func _cog(p: Node3D, foot: Vector3, r := 1.12, spokes := 6, turn := 0.0, roll := 0.08, lean := 0.17) -> void:
+	var h := Node3D.new()
+	h.position = foot; h.rotation.y = turn
+	var thin := 0.12 * sqrt(r / 1.12)
+	p.add_child(h)
+	var n := Kit.shape(h, _cog_mesh(r, spokes), Vector3(0, r * cos(lean) + thin * sin(lean), r * sin(lean) + thin * cos(lean)), null)
+	n.rotation = Vector3(-lean, 0, roll)
+	var deep := 2.0 * r * sin(lean) + 0.2
+	Kit.blocker(h, Vector3(r * 1.9, r * 2.0, deep), Vector3(0, r, deep / 2))
+
+## One lying on the floor, or on another. `tip` tilts it where something is under one side.
+func _cog_flat(p: Node3D, at: Vector3, r: float, spokes: int, turn: float, tip := 0.0) -> void:
+	var n := Kit.shape(p, _cog_mesh(r, spokes), at, null)
+	n.basis = Basis(Vector3.UP, turn) * Basis(Vector3.RIGHT, -PI / 2 + tip)
+	Kit.blocker(p, Vector3(r * 1.5, 0.3, r * 1.5), Vector3(at.x, 0.15, at.z))
 
 ## Boards at the foot of the workshop steps, pointing the two ways out.
 func _signs() -> void:

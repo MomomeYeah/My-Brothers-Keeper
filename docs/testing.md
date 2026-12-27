@@ -30,13 +30,24 @@ Everything named in one command runs **at the same time**. Two to four is comfor
 | `lock` | The ridges stop responding after the ride down |
 | `fist` | In the reveal nothing passes through anything, and it moves as one |
 | `hop0` to `hop3`, `riding`, `sill0`, `sill1` | Lifts: stepping on and off early, jumping, the floor staying visible |
+| `slip0`, `slip1` | Falling off the west ridge or the rim is only a fall: it returns you, and the ridges still answer |
+| `ghost` | The preview of where a piece will go |
+| `flooded` | The middle of the table under water: the prompts, hints, splash and glow, and that the piece goes in once it is dry |
+| `crossing` | Only the first part of `early`: to the East House and back with the water in |
+| `stranded0`, `stranded1` | From the far shore with the water in, every way back leads home or on to the west ridge |
+| `early` | The whole act by someone who crosses the water first and leaves the west ridge until last. Needs `LIMIT=560`. Its pictures go to `shots/act-one/early` |
 | `holes`, `escape`, `climb0` to `climb3` | No way out of the world, or up a ridge without the stair. `escape` also finds surfaces that would flicker |
 | `carry`, `spools`, `clues`, `litter` | Carried cables, spools, clues, loose stones |
 | `switch` | Changing looks and back leaves both unchanged |
 | `steady_home`, `_north`, `_nw`, `_between`, `_ridge`, `_west` | Light stays put as you walk. `_west` fails narrowly |
 | `eaves`, `pop`, `noise`, `flick` | Chimney shadows, things popping in, shimmer. `flick` is a known failure |
 | `bench` | Frame rate. Run it alone, with `EXTRA="--look=new --big"` |
-| `ropes`, `beam`, `thumb`, `meadow`, `peaks`, `home`, `flanks`, `craft` | Pictures to look at. They don't judge anything |
+| `under0`, `under1` | Dropped anywhere round the western end of the lake, the player never sees it from below |
+| `brink`, `seam` | Pictures of where the water ends in the west, on the table and in the valley. `seam` is close up, from everywhere a player can look down at it |
+| `tumble` | The boulders at the western end fall as the lake drains, come to rest on the ground, and stay there in a saved game |
+| `pile0`, `pile1` | Dropped in among the fallen boulders, there is always a way out |
+| `marks` | From the start, the note under the tally marks can be reached and read |
+| `joins`, `notes`, `cog`, `ropes`, `beam`, `thumb`, `meadow`, `peaks`, `home`, `flanks`, `craft` | Pictures to look at. They don't judge anything |
 
 `bash scripts/sheet.sh NAME shot,shot` joins pictures into `shots/act-one/NAME.png`. Leave `game_` off the shot names. The prototypes have their own runner, `scripts/test_prototypes.sh`.
 
@@ -73,6 +84,7 @@ tools/godot/Godot_v4.8-stable_win64_console.exe --path act-one res://tests/bake.
 - **Waiting for a tween that has already finished waits forever.** If anything else is awaited first, check `is_running()`.
 - **The reveal's timing** is in `Game.CLENCH`, `close_at` and `open_at`. Run `fist` and `5` after touching it.
 - **Two surfaces in exactly the same plane flicker.** `Kit.proud()` avoids it.
+- **Depth is not a place.** Falling off the valley gets as low as the Deep Works. Ask `Works.holds()` whether someone is underground, never `y` alone.
 - **`:=` needs a typed right-hand side** in GDScript.
 - **A script that fails to load can look like a pass**, so the runner fails on any script error.
 - **The table, the valley and the far hill are one `Valley` class** built three times. A change to one changes all of them.

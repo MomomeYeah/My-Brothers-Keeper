@@ -4,6 +4,7 @@ class_name Kit
 
 static var _noise: NoiseTexture2D
 static var _paper: ArrayMesh
+static var _board: ShaderMaterial
 
 static func mat(c: Color, rough := 0.9, metal := 0.0, emit := 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -79,6 +80,35 @@ static func cyl(parent: Node3D, r_top: float, r_bot: float, h: float, pos: Vecto
 		s.radius = maxf(r_top, r_bot); s.height = h
 	return shape(parent, cm, pos, m, s, rot)
 
+## A round bar bent along a path. `r` is its thickness, or one thickness per point.
+static func tube(q: PackedVector3Array, r, sides := 20) -> ArrayMesh:
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var idx := PackedInt32Array()
+	var side := Vector3.ZERO
+	for i in q.size():
+		var t := (q[mini(i + 1, q.size() - 1)] - q[maxi(i - 1, 0)]).normalized()
+		side = t.cross(Vector3.UP if absf(t.y) < 0.9 else Vector3.RIGHT).normalized() if i == 0 else (side - t * side.dot(t)).normalized()
+		var thick: float = r[i] if r is Array else r
+		for j in sides:
+			var d := side.rotated(t, j * TAU / sides)
+			v.append(q[i] + d * thick); n.append(d)
+			if i < q.size() - 1:
+				var a := i * sides + j
+				var b := i * sides + (j + 1) % sides
+				idx.append_array([a, a + sides, b, b, a + sides, b + sides])
+	for end in [0, q.size() - 1]:            # closed at both ends
+		var out := (q[end] - q[1 if end == 0 else end - 1]).normalized()
+		var c := v.size()
+		for j in sides: v.append(v[end * sides + j]); n.append(out)
+		for j in range(1, sides - 1): idx.append_array([c, c + j, c + j + 1] if end == 0 else [c, c + j + 1, c + j])
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = v; arr[Mesh.ARRAY_NORMAL] = n; arr[Mesh.ARRAY_INDEX] = idx
+	var am := ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return am
+
 static func ball(parent: Node3D, r: float, pos: Vector3, m: Material) -> MeshInstance3D:
 	var sm := SphereMesh.new()
 	sm.radius = r; sm.height = r * 2.0
@@ -120,11 +150,16 @@ static func note(parent: Node3D, pos: Vector3, rot_y: float, title: String, body
 		st.generate_normals(); st.generate_tangents()
 		_paper = st.commit()
 		var pm := StandardMaterial3D.new()
-		pm.albedo_texture = load("res://assets/baked/page.png"); pm.roughness = 0.9; pm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		pm.albedo_texture = load("res://assets/baked/page.png"); pm.albedo_color = Color(1.35, 1.38, 1.42)      # paler than any wall it hangs on
+		pm.emission_enabled = true; pm.emission_texture = pm.albedo_texture; pm.emission_energy_multiplier = 0.12; pm.roughness = 0.9; pm.cull_mode = BaseMaterial3D.CULL_DISABLED
 		_paper.surface_set_material(0, pm)
-	shape(holder, _paper, Vector3(0, 0, 0.012), m)
-	cyl(holder, 0.014, 0.014, 0.03, Vector3(0, 0.29, 0.02), mat(Color(0.5, 0.36, 0.2), 0.4, 0.7), false, Vector3(PI / 2, 0, 0))
-	return use(holder, Vector3(0.7, 0.85, 0.3), Vector3.ZERO, func(): return "Read", func(): HUD.note(title, body))
+		_board = stone(Color(0.13, 0.085, 0.055), 0.9, 0.8, 0.0, false, Vector2.ZERO, 0.02, 0.9)
+	# pinned to a dark board, so that it stands out from stone of any colour
+	box(holder, Vector3(0.74, 0.9, 0.05), Vector3(0, 0, 0.0), _board, false)
+	for s in [-1.0, 1.0]: box(holder, Vector3(0.8, 0.05, 0.075), Vector3(0, 0.45 * s, 0.006), _board, false)
+	shape(holder, _paper, Vector3(0, 0, 0.034), m)
+	cyl(holder, 0.018, 0.018, 0.03, Vector3(0, 0.29, 0.046), mat(Color(0.5, 0.36, 0.2), 0.4, 0.7), false, Vector3(PI / 2, 0, 0))
+	return use(holder, Vector3(0.8, 0.95, 0.3), Vector3.ZERO, func(): return "Read", func(): HUD.note(title, body))
 
 static func blocker(parent: Node3D, size: Vector3, pos: Vector3) -> StaticBody3D:
 	var b := StaticBody3D.new()

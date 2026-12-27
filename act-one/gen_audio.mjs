@@ -58,3 +58,5 @@ save('creak',verb(make(2.4,t=>{const f=120+40*Math.sin(t*3.1)+rnd()*6;return ((t
 save('collapse',verb(mix(mul(lp(noise(4),t=>200+1400*Math.exp(-t*1.4)),t=>Math.exp(-t*1.1)*(.4+.6*Math.abs(Math.sin(t*23+Math.sin(t*9)*3)))),make(4,t=>Math.sin(T*(30*t))*Math.exp(-t*1.5))),2,.4),.9);
 save('breath',mul(mix(lp(lp(noise(11),t=>140+160*Math.sin(Math.PI*t/11)**2),700),mul(lp(noise(11),60),()=>1.5)),t=>Math.sin(Math.PI*Math.min(1,t/11))**2),.7);
 save('water',seam(mul(hp(lp(noise(9),1500),260),t=>.6+.25*Math.sin(T*t/4.1)+.15*Math.sin(T*t/1.7)),1.5),.35);
+// something flat put into shallow water: one soft slap and nothing after it
+save('splash',verb(mul(hp(lp(lp(noise(.7),t=>500+2600*Math.exp(-t*9)),3200),140),t=>Math.min(1,t*70)*Math.exp(-t*8.5)),.4,.15),.5);

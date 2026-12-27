@@ -50,6 +50,20 @@ func run(b, s) -> void:
 		"meadow": await meadow(b, s)
 		"fist": await fist(b, s)
 		"lock": await lock(b, s)
+		"slip0", "slip1": await slip(b, s, b.part == "slip0")
+		"joins": await joins(b, s)
+		"notes": await notes(b, s)
+		"cog": await cog(b, s)
+		"marks": await marks(b, s)
+		"brink": await brink(b, s)
+		"seam": await seam(b, s)
+		"tumble": await tumble(b, s)
+		"pile0", "pile1": await pile(b, s, int(b.part.right(1)))
+		"under0", "under1": await under(b, s, int(b.part.right(1)))
+		"ghost": await ghost(b, s)
+		"flooded": await flooded(b, s)
+		"early", "crossing": await early(b, s)
+		"stranded0", "stranded1": await stranded(b, s, int(b.part.right(1)))
 		"sill0", "sill1": await sill(b, s, int(b.part.right(1)))
 		"eaves", "eaves0", "eaves1", "eaves2": await eaves(b, s)
 		"steady_home", "steady_north", "steady_nw", "steady_between", "steady_ridge", "steady_west": await steady(b, s, b.part.substr(7))
@@ -94,6 +108,10 @@ func east(b, s) -> void:
 	await b.go(-3.6, 79.6); await b.go(-3.6, 75); await b.go(-6.5, 74.9); await b.go(-13, 74.9); await b.go(-26, 74.9); await b.go(-26, 71); await b.go(-14, 71); await b.go(-14, 44)
 	b.face(Vector3(10, 3, -10)); await b.shot("07_hollow")
 	await b.go(-3, 18); b.face(Valley.at(0, -5, 2)); await b.shot("08_stones"); await b.go(18, 8); await b.go(56, -24); await b.go(73, -29.7); await b.go(77.5, -31.2)
+	await pieces(b, s)
+	await b.go(73, -29.7); await b.go(56, -24); await b.go(18, 8); await b.go(-3, 18); await b.go(-14, 44); await b.go(-14, 71); await b.go(-26, 71); await b.go(-26, 74.9); await b.go(-12, 74.9); await b.go(-6.5, 74.9)
+
+func pieces(b, s) -> void:
 	b.face(s.out.ridge_pieces[0].global_position); await b.shot("09_easthouse")
 	var hut: Node3D = s.out.ridge_pieces[0].get_parent()
 	for q in [Vector3(-1.6, 0, 1.0), Vector3(-1.6, 0, -1.0)]:
@@ -104,7 +122,6 @@ func east(b, s) -> void:
 	b.check(s.carried().size() == 4, "carrying four")
 	var e: Node3D = s.out.ridge_pieces[0].get_parent()
 	b.face(e.to_global(Vector3(0.6, 2.6, -3.6))); await b.shot("10_painting")
-	await b.go(73, -29.7); await b.go(56, -24); await b.go(18, 8); await b.go(-3, 18); await b.go(-14, 44); await b.go(-14, 71); await b.go(-26, 71); await b.go(-26, 74.9); await b.go(-12, 74.9); await b.go(-6.5, 74.9)
 
 func ridges(b, s) -> void:
 	if b.p().global_position.z > 80: await b.go(-3.4, 80)
@@ -119,7 +136,7 @@ func ridges(b, s) -> void:
 		while s.current() != "r%d" % i: s._next()
 		await b.use(tb(Valley.X[i], -130, 3), "set ridge %d" % i); await b.wait(2.8)
 		b.check(Save.s.ridge[i] == 2, "ridge %d fitted" % i)
-	if b.part == "full": await stair(b, s)
+	if b.part in ["full", "early"]: await stair(b, s)
 
 func stair(b, s) -> void:
 	for i in 4:
@@ -131,6 +148,8 @@ func stair(b, s) -> void:
 	for k in 3: await b.wait(3); b.face(Vector3(0, 18, -170)); await b.shot("12_moving%d" % k)
 	await b.until(func(): return not s.moving(), 40, "the ridges come to rest"); b.check(s.real.lift == [3.0, 2.0, 1.0, 0.0], "a stair")
 	b.face(Vector3(0, 22, -170)); await b.shot("13_stair"); b.face(tb(0, -60)); await b.shot("14_table")
+	if b.part == "early":
+		await cross(b); await b.go(70, -52); await b.go(70, -72); return
 	await b.go(-3.4, 80); await b.go(-3.6, 75); await b.go(-6.5, 74.9); await b.go(-13, 74.9); await b.go(-26, 74.9); await b.go(-26, 71); await b.go(-14, 71); await b.go(-14, 44); await b.go(-3, 18); await b.go(18, 8); await b.go(56, -24); await b.go(70, -52); await b.go(70, -72)
 
 func deep(b, s) -> void:
@@ -147,7 +166,7 @@ func deep(b, s) -> void:
 	await b.use(Vector3(-95.6, 34.5, -110), "lift"); await b.wait(4); await b.shot("18_shaft")
 	await b.until(func(): return not s.works.shaft.moving(), 20, "lift arrives")
 	b.check(b.p().global_position.y < -43, "at the bottom"); b.check(Save.s.below, "the ridges are done with"); await b.shot("18b_foot")
-	if b.part == "full": await hall(b, s)
+	if b.part in ["full", "early"]: await hall(b, s)
 
 func hall(b, s) -> void:
 	await b.go(-98, -101); await b.go(-94, -97); b.face(Vector3(-20, -42, -23)); await b.shot("19_passage")
@@ -159,7 +178,7 @@ func hall(b, s) -> void:
 	b.check(Save.s.hooks == [true, true, true, true], "all four lines on")
 	b.face(Vector3(0, -30, 33)); await b.wait(2); await b.shot("22_drum")
 	await b.until(func(): return Save.s.core == 1 and not s.busy, 20, "centre piece released")
-	if b.part == "full": await leave(b, s)
+	if b.part in ["full", "early"]: await leave(b, s)
 
 func leave(b, s) -> void:
 	await b.go(1.6, 2); await b.go(0, 4.4); b.face(Vector3(0, -42.7, 6)); await b.shot("23_core")
@@ -222,7 +241,7 @@ func bench(b, s) -> void:
 	b.check(true, "measuring")
 	b.p().set_physics_process(false); b.p().frozen = true
 	for q in [["window", Vector3(0, 20, 79.3), Vector3(0, 14, -60), 0.0], ["shore", Vector3(-24, 14.3, 72), Vector3(0, 5, -20), 0.0], ["high view", Vector3(-66, 35, -110), Vector3(0, 10, 60), 0.0],
-			["deep works", Vector3(-11, -43.9, -10), Vector3(6, -30, 40), 0.0], ["closed", Vector3(0, 20, 79.3), Vector3(0, 60, -60), 1.0]]:
+			["deep works", Vector3(-11, -43.9, -10), Vector3(6, -30, 40), 0.0], ["cellar", Vector3(1.0, 14.65, 80.5), Vector3(-4.9, 16.9, 73), 0.0], ["closed", Vector3(0, 20, 79.3), Vector3(0, 60, -60), 1.0]]:
 		for i in 4: s.real.curl[i] = q[3]
 		s.real.fold = q[3]; s.real.shed = q[3]; s.dust.emitting = q[3] > 0.0
 		b.p().global_position = q[1]; b.face(q[2])
@@ -936,5 +955,289 @@ func lock(b, s) -> void:
 	for i in 4: s.ridge_use(i, 1); s.ridge_use(i, -1); s.ridge_use(i, -1)
 	b.check(Save.s.level == [3, 2, 1, 0], "and nothing moves them")
 	for q in [["hooks", [true, false, false, false], true], ["core", 1, true], ["place", "hall", true], ["place", "rim", false]]:
-		Save.chapter(2); Save.s[q[0]] = q[1]; Save.infer()
+		Save.chapter(2); Save.s[q[0]] = q[1]; Save.s.below = true; Save.infer()
 		b.check(Save.s.below == q[2], "an older save with %s %s %s" % [q[0], q[1], "is past them" if q[2] else "is not"])
+
+## Falling off the land, anywhere, is only a fall. It must never count as having ridden down the tower, which retires the ridges for good.
+func slip(b, s, west: bool) -> void:
+	Save.s.west = 1; Save.s.ridge = [2, 2, 2, 2]; Save.s.place = "workshop"; s._from_save()
+	var home := Vector3(3.4, 20.1, 81)
+	var out := Vector3(Valley.TDIR.y, 0, -Valley.TDIR.x)          # away from the valley, across the west ridge
+	var spots := []
+	for t in range(0, 125, 14) if west else []: spots.append(["west ridge, %d along" % t, Valley.TROOT + Vector3(Valley.TDIR.x, 0, Valley.TDIR.y) * t + out * 14.0 + Vector3(0, 14, 0), out])
+	for k in 0 if west else 16:
+		var d := Vector3(cos(k * TAU / 16), 0, sin(k * TAU / 16))
+		var r := 40.0
+		while Valley.edge(d.x * r, d.z * r) < -1.0 and r < 200.0: r += 1.0
+		spots.append(["rim, %d degrees" % int(k * 22.5), Valley.at(d.x * r, d.z * r, 3.0), d])
+	var bad := []
+	var mute := 0
+	for q in spots:
+		Save.s.below = false; Save.s.place = "workshop"; b.p().respawn = home
+		b.p().global_position = q[1]; b.p().velocity = Vector3.ZERO; b.p().bot_dir = q[2]
+		var low := 0.0
+		var still := 0
+		for k in 90:
+			var was: Vector3 = b.p().global_position
+			await b.wait(0.1)
+			still = still + 1 if was.distance_to(b.p().global_position) < 0.02 else 0
+			if still > 8: break
+			low = minf(low, b.p().global_position.y)
+			if b.p().global_position.distance_to(home) < 1.0: break
+		b.p().bot_dir = Vector3.ZERO
+		print("  slip %-24s lowest %.1f, ends %s, below %s, place %s" % [q[0], low, b.p().global_position.snapped(Vector3.ONE * 0.1), Save.s.below, Save.s.place])
+		if Save.s.below or Save.s.place == "hall" or b.p().global_position.y < -20.0: bad.append(q[0])
+		if s.ridge_prompt(0) == "": mute += 1
+	b.check(bad.is_empty(), "a fall is only a fall (%d of %d went wrong) %s" % [bad.size(), spots.size(), str(bad)])
+	b.check(mute == 0, "and the ridges still answer after every one")
+
+func _views(b, tag: String, views: Array) -> void:
+	b.p().set_physics_process(false); b.p().frozen = true
+	for q in views:
+		b.p().global_position = q[1] - Vector3(0, 1.65, 0); b.face(q[2]); await b.wait(0.8); await b.shot(tag + "_" + q[0])
+
+## Where cables, lines and pipes meet the walls and each other.
+func joins(b, s) -> void:
+	b.check(true, "pictures")
+	var n := Transform3D(Basis.looking_at(Vector3(1, 0, 1).normalized()), Vector3(-98, -44, -101))
+	Save.s.hooks = [false, false, false, false]; s._from_save()
+	await _views(b, "jn", [["wall", Vector3(9, -42.3, 9), Vector3(0, -18, -14)], ["gland", Vector3(-9, -21, -3), Vector3(-5, -17, -14)], ["pipe_in", n * Vector3(0.6, 1.65, -3), n * Vector3(-1.9, 2.4, -8)], ["pipe_out", n * Vector3(0.8, 1.65, -106.5), n * Vector3(-1.9, 2.4, -111.5)], ["pipe_far", n * Vector3(0.5, 1.65, -9), n * Vector3(-0.3, 2, -40)],
+		["hook", Vector3(32.0, -42.2, 9.2), Vector3(33.1, -42.5, 8)], ["socket", Vector3(-2.2, -41.9, 11.4), Vector3(-3, -42.5, 13)]])
+	s.works.held = 1; await b.wait(1.2)
+	await _views(b, "jn", [["carried", Vector3(1.5, -42.3, 9.5), Vector3(3, -42.75, 13)]])
+	s.works.held = -1
+	Save.s.hooks = [true, true, false, false]; s.works.lit(0); s.works.lit(1); await b.wait(2.0)
+	await _views(b, "jn", [["on", Vector3(-1.9, -41.9, 11.6), Vector3(-3, -42.5, 12.9)], ["taut", Vector3(-20, -30, 10), Vector3(-9, -17, -14)]])
+
+## From where the game starts: walk to the note under the tally marks and read it.
+func marks(b, s) -> void:
+	await b.wait(1.0)
+	await b.go(-1.5, 78.0); await b.go(-4.7, 75.2)
+	await b.use(Vector3(-4.9, 16.28, 73.04), "the note under the marks")
+	await b.wait(0.4)
+	b.check(HUD._note.visible and HUD._note_b.text.contains("I have added mine"), "it opens")
+	await b.shot("mk_read")
+	HUD.close_note()
+
+## Dropped anywhere round the western end of the lake, nobody may see it from below.
+func under(b, s, half: int) -> void:
+	Save.s.west = 0; Save.s.wlevel = 3; s._from_save(); await b.wait(0.5)
+	var bad := []
+	var k := 0
+	for z in range(-35, 10, 3):         # further north there is no water overhead, and the boulders hide it
+		for x in range(-104, -76, 3):
+			k += 1
+			if k % 2 != half: continue
+			var from := Vector3(x, 15.5, z)
+			b.p().velocity = Vector3.ZERO; b.p().global_position = from; await b.get_tree().physics_frame
+			var still := 0
+			for j in 600:         # until they have come to rest
+				await b.get_tree().physics_frame
+				if b.p().global_position.distance_to(Vector3(3.4, 20.1, 81)) < 2.0: break
+				if b.p().cam.global_position.y < s.real.water_y + 0.1: bad.append([from, b.p().global_position.snapped(Vector3.ONE * 0.1)]); break
+				still = still + 1 if b.p().is_on_floor() and b.p().get_real_velocity().length() < 0.2 else 0
+				if still > 15: break
+	b.check(k > 100 and bad.is_empty(), "the lake is never seen from below %s" % str(bad))
+
+## Dropped in among the fallen boulders, there is always a way out.
+func pile(b, s, half: int) -> void:
+	Save.s.west = 2; Save.s.wlevel = 0; s._from_save(); await b.wait(0.5)
+	var stuck := []
+	var k := 0
+	for z in range(-42, -20, 3):
+		for x in range(-114, -97, 3):
+			k += 1
+			if k % 2 != half: continue
+			var out := false
+			for a in 6:
+				b.p().velocity = Vector3.ZERO; b.p().global_position = Vector3(x, -8.0, z)
+				if a == 0 and b.p().test_move(b.p().global_transform, Vector3.ZERO): out = true; break          # inside the bank: nobody can be there
+				await b.wait(1.2)
+				var from: Vector3 = b.p().global_position
+				b.p().bot_dir = Vector3(cos(a * TAU / 6), 0, sin(a * TAU / 6)); b.p().bot_fast = true
+				for j in 15:
+					if b.p().is_on_floor(): b.p().velocity.y = Player.JUMP
+					await b.wait(0.1)
+				b.p().bot_dir = Vector3.ZERO
+				if from.distance_to(b.p().global_position) > 5.0: out = true; break
+			if not out: stuck.append([x, z, b.p().global_position.snapped(Vector3.ONE)])
+	b.check(k > 30 and stuck.is_empty(), "nobody is wedged in among them %s" % str(stuck))
+
+## The boulders that close the lake's western end go with the water, and come to rest on the ground.
+func tumble(b, s) -> void:
+	Save.s.west = 2; Save.s.wlevel = 3; s._from_save(); await b.wait(0.5)
+	var stones: Array = s.real.jammed.get_children()
+	b.check(s.real.slip == 0.0 and stones[0].global_position.y > 3.0, "held up while the lake is in")
+	Save.s.wlevel = 0
+	b.p().set_physics_process(false); b.p().frozen = true
+	b.p().global_position = Vector3(-84, 8.5, -18); b.face(Vector3(-97, -2, -29))
+	await b.until(func(): return s.real.slip > 0.0, 60.0, "they go when the water does"); await b.shot("tu_0")
+	for k in 4: await b.wait(1.0); await b.shot("tu_%d" % (k + 1))
+	await b.until(func(): return s.real.slip >= 1.0 and s.real.water_y < -1.9 and s.at[4] == 0.0, 60.0, "and come to rest")
+	await b.wait(0.5)
+	var sp: PhysicsDirectSpaceState3D = b.p().get_world_3d().direct_space_state
+	var off := []
+	var mine := []
+	for n in stones: mine.append(n.get_rid())
+	for k in stones.size():
+		var at: Vector3 = stones[k].global_position
+		var q := PhysicsRayQueryParameters3D.create(at + Vector3(0, 12, 0), at - Vector3(0, 40, 0), 1); q.exclude = mine
+		var h := sp.intersect_ray(q)
+		var high: float = at.y - h.position.y if h else 99.0
+		print("  stone %d at %s, %.1f above the ground" % [k, at.snapped(Vector3.ONE * 0.1), high])
+		if high > s.real.jam[k][0].y * 0.5 or high < -s.real.jam[k][0].y * 0.3: off.append(k)
+	b.check(off.is_empty(), "every one lies on the ground %s" % str(off))
+	s._from_save(); await b.wait(0.3)
+	b.check(s.real.slip == 1.0 and stones[0].global_position.y < -8.0, "a saved game remembers")
+	await _views(b, "tu", [["bed", Vector3(-80, -1, -13), Vector3(-95, 3, -28)], ["bank", Vector3(-90, 9.5, -27), Vector3(-104, -14, -30)], ["north", Vector3(-93, 10, -42), Vector3(-104, -12, -29)], ["ridge", Vector3(-112, -12, -18), Vector3(-107, -16, -31)], ["table", Vector3(-1.2, 22.1, 77.9), tb(-92, -14, 4)]])
+
+## The very end of the lake, close up, from everywhere a player can stand and look down at it.
+func seam(b, s) -> void:
+	b.check(true, "pictures")
+	Save.s.west = 0; Save.s.wlevel = 3; s._from_save(); await b.wait(0.5)
+	var end := Vector3(-94, 5, -27)
+	await _views(b, "sm", [["north", Vector3(-94.5, 9.5, -34), end], ["north_bank", Vector3(-90.5, 9.5, -32.5), end], ["north_ridge", Vector3(-100.5, 11, -32), end], ["south", Vector3(-99.5, 12, -21), end],
+		["south_low", Vector3(-97.5, 9.5, -22.5), end], ["bank", Vector3(-88, 10, -25), end], ["above", Vector3(-94.5, 15, -27.5), end], ["lake", Vector3(-88, 7, -15), end]])
+
+## Where the water runs out in the west, on the table and in the valley.
+func brink(b, s) -> void:
+	b.check(true, "pictures")
+	Save.s.west = 0; Save.s.wlevel = 3; s._from_save(); await b.wait(0.5)
+	await _views(b, "bk", [["t_top", Vector3(-1.2, 22.1, 77.9), tb(-92, -14, 4)], ["t_side", Vector3(-2.2, 21.65, 77.2), tb(-86, -12, 4)], ["t_south", Vector3(-0.4, 21.65, 79.0), tb(-90, -12, 4)], ["t_low", Vector3(-1.9, 21.2, 78.2), tb(-90, -10, 4)]])
+	await _views(b, "bk", [["down", Vector3(-88, 48, -9), Vector3(-90, 3, -10)], ["down_s", Vector3(-80, 22, 14), Vector3(-90, 3, 4)], ["down_n", Vector3(-80, 22, -36), Vector3(-90, 3, -24)],
+		["s_end", Vector3(-80, 11, 12), Vector3(-88, 4, 4)], ["n_end", Vector3(-78, 11, -32), Vector3(-90, 4, -24)], ["lake", Vector3(-62, 9, -10), Vector3(-90, 4, -10)], ["jam", Vector3(-88, 11.5, -17), Vector3(-95, 4, -29)], ["jam_ridge", Vector3(-103, 14, -20), Vector3(-94, 4, -29)], ["jam_back", Vector3(-88, 12, -40), Vector3(-96, 2, -29)], ["jam_below", Vector3(-99, 1.8, -39), Vector3(-95.5, 4, -27)], ["jam_below2", Vector3(-101, 3.5, -38), Vector3(-95.5, 4, -27)]])
+	Save.s.west = 2; s._from_save(); await b.wait(0.5)
+	await _views(b, "bk", [["t_in", Vector3(-1.2, 22.1, 77.9), tb(-92, -14, 4)]])
+	for lv in [1, 0]:
+		Save.s.wlevel = lv; s._from_save(); await b.wait(0.5)
+		await _views(b, "bk", [["t_low%d" % lv, Vector3(-1.2, 22.1, 77.9), tb(-92, -14, 4)], ["jam_low%d" % lv, Vector3(-80, 13, -14), Vector3(-96, 1, -29)]])
+
+func cog(b, s) -> void:
+	b.check(true, "pictures")
+	Save.s.west = 1; s._from_save(); s._show_held()
+	var a: Node3D = s.out.west_piece.get_parent()
+	await _views(b, "cg", [["door", a.to_global(Vector3(0.6, 1.7, 2.9)), a.to_global(Vector3(-1.2, 1.0, -3))], ["near", a.to_global(Vector3(-0.2, 1.7, -0.6)), a.to_global(Vector3(-1.75, 0.9, -2.9))], ["back", a.to_global(Vector3(0.8, 1.7, -0.4)), a.to_global(Vector3(-1.0, 0.6, 3.2))], ["left", a.to_global(Vector3(1.6, 1.8, 1.6)), a.to_global(Vector3(-3.4, 0.6, 0.6))], ["right", a.to_global(Vector3(-1.8, 1.8, 0.4)), a.to_global(Vector3(3.4, 0.7, 0.7))]])
+	await _views(b, "cg", [["west_top", Vector3(-1.2, 22.1, 77.9), tb(-104, -2, 4)]])
+	b.check(s.shop.ghost_key == "west", "the west ridge previewed")
+
+func notes(b, s) -> void:
+	b.check(true, "pictures")
+	Save.s.west = 2; Save.s.wlevel = 0; s._from_save()
+	await _views(b, "nt", [["start", Vector3(1.0, 16.6, 80.5), Vector3(-4.9, 16.6, 73)], ["marks", Vector3(-3.4, 16.25, 76.6), Vector3(-5.2, 16.9, 73)]])
+	await _views(b, "nt", [["bench", Vector3(1.0, 21.65, 87), Vector3(1.6, 21.5, 90.3)], ["east", s.out.ridge_pieces[0].get_parent().to_global(Vector3(-0.5, 1.9, 0.5)), s.out.ridge_pieces[0].get_parent().to_global(Vector3(4.6, 1.7, -0.6))],
+		["slate", Valley.at(-34, 24, 1.8) + Vector3(2.5, 0, 1.2), Valley.at(-34, 24) + Basis(Vector3.UP, 0.2) * Vector3(2.2, 1.3, -3.05)], ["hall", Vector3(-7, -42.3, -9.5), Vector3(-4.6, -42.3, -13.9)]])
+
+## The faint shape that shows where the piece in hand would go.
+func ghost(b, s) -> void:
+	Save.s.west = 1; Save.s.ridge = [1, 1, 1, 1]; s._from_save(); s._show_held()
+	b.p().set_physics_process(false); b.p().frozen = true
+	b.p().global_position = Vector3(-0.4, 20.05, 79.0)
+	while s.current() != "r3": s._next()
+	for i in 4:
+		b.face(tb(Valley.X[i], -130, 3)); await b.wait(0.5)
+		b.check(s.shop.ghost != null and s.shop.ghost_key == "r3 in %d" % i, "it shows in gap %d, right or wrong" % i)
+		if i in [1, 3]: await b.shot("gh_%d" % i)
+	s.ridge_use(1, 1); b.face(tb(Valley.X[1], -130, 3)); await b.wait(0.4)
+	b.check(s.shop.ghost == null, "not where a piece already lies"); s.ridge_use(1, 1)
+	b.face(tb(-104, -2, 4)); await b.wait(0.4); b.check(s.shop.ghost == null, "no ridge is shown in the west gap")
+	while s.current() != "west": s._next()
+	await b.wait(0.4); b.check(s.shop.ghost_key == "west", "the west ridge shows in its own"); await b.shot("gh_west")
+	await b.wait(0.1); s.west_use(1); await b.wait(3.0); b.check(s.shop.ghost == null and Save.s.west == 2, "and it goes once the piece is in"); await b.shot("gh_west_set")
+	b.face(Vector3(0, 24, 60)); await b.wait(0.3); b.check(s.shop.ghost == null, "nothing when looking away")
+
+## The centre gap lies under the lake until the west ridge is down. It must say so, refuse the piece, and point to the west ridge.
+func flooded(b, s) -> void:
+	Save.s = Save.fresh(); Save.s.ridge = [2, 2, 2, 2]; Save.s.below = true; Save.s.place = "workshop"; s._from_save()
+	b.p().set_physics_process(false); b.p().frozen = true
+	b.p().global_position = Vector3(-0.3, 20.05, 79.3)
+	b.face(tb(0, -5)); await b.wait(0.6)
+	b.check("under the water" in s.core_prompt() and b.p().target == s.shop.slots.core, "before it is found, there is something down there: " + s.core_prompt()); await b.shot("fl_before")
+	for k in 3:            # never fetched, carried, and fitted but still up
+		Save.s.west = k; Save.s.core = 2; s._from_save(); s._show_held(); await b.wait(0.5)
+		b.check("west ridge" in s.core_prompt(), "west %d: the prompt says why" % k)
+		b.check(["winding house", "gap waiting", "Lower the west ridge"][k] in s.objective(), "west %d: and the hint says what next" % k)
+		b.check(s.shop.ghost == null, "west %d: no preview under water" % k)
+		b.p().do_use("act"); await b.wait(0.75); await b.shot("fl_splash%d" % k)
+		b.check(not s.revealed and Save.s.core == 2, "west %d: the water will not take it" % k)
+		await b.until(func(): return not s.busy, 4, "west %d: and it comes back" % k)
+		b.check(s.shop.beckon > 0.0, "west %d: the west ridge glows" % k)
+		b.face(tb(-60, -10)); await b.wait(0.3); await b.shot("fl_glow%d" % k); b.face(tb(0, -5))
+		await b.until(func(): return s.shop.beckon <= 0.0, 8, "west %d: and stops" % k)
+	s.west_use(1); await b.wait(3.0)
+	b.check("water" in s.core_prompt() and "Wait" in s.core_prompt() and "Wait" in s.objective(), "while it drains: " + s.core_prompt())
+	s.core_use(); await b.wait(0.2); b.check(not s.revealed, "not yet")
+	await b.until(func(): return s.real.water_y < -1.9 and not s.moving(), 60, "it drains"); b.face(tb(0, -5)); await b.wait(0.5)
+	b.check(s.core_prompt() == "Set the centre piece" and s.shop.ghost_key == "core", "now it can go in, and shows where"); await b.shot("fl_ready")
+	b.p().do_use("act"); await b.wait(0.3); b.check(s.revealed and s.shop.ghost == null, "and it does")
+
+## Running and jumping along a line of points. True if the player ended up at the last; false if they fell and were brought back.
+func hop_along(b, way: Array) -> bool:
+	for q: Vector2 in way:
+		var ok := false
+		for k in 160:
+			var d: Vector3 = Vector3(q.x, 0, q.y) - b.p().global_position
+			d.y = 0
+			if d.length() < 3.0: ok = true; break
+			b.p().bot_dir = d.normalized(); b.p().bot_fast = true
+			if b.p().is_on_floor(): b.p().velocity.y = Player.JUMP
+			await b.wait(0.1)
+			if b.p().global_position.distance_to(Vector3(3.4, 20.1, 81)) < 2.0: break
+		b.p().bot_dir = Vector3.ZERO
+		if not ok: print("  hop towards %s ended at %s" % [q, b.p().global_position.snapped(Vector3.ONE)]); return false
+	await b.wait(0.5)
+	return true
+
+const OVER := [Vector2(-72, 27), Vector2(-82, 24), Vector2(-92, 20), Vector2(-99, 11), Vector2(-108, -12), Vector2(-113, -28), Vector2(-118, -40), Vector2(-78, -52), Vector2(-42, -65), Vector2(0, -66), Vector2(42, -66), Vector2(68, -54)]
+## From the table to the northern shore while the water is still in: out by the west path, along the west ridge, and a jump.
+func cross(b) -> void:
+	await b.go(-3.4, 80); await b.go(-3.6, 75); await b.go(-6.5, 74.9); await b.go(-13, 74.9); await b.go(-24, 74.9); await b.go(-60, 52); await b.go(-73.5, 41)
+	b.check(await hop_along(b, OVER), "across the water, without draining it")
+
+## Somebody who finds the way across first, and does everything else before touching the west ridge.
+func early(b, s) -> void:
+	b.shots += "/early"; DirAccess.make_dir_recursive_absolute(b.shots)
+	b.p().global_position = Vector3(-3.4, 20.1, 80); await b.wait(0.5)
+	await cross(b); await b.go(70, -52); await b.go(72, -38)
+	await hop_along(b, [Vector2(76, -31)])          # up on to the side of the ramp: its foot is behind the shoreline
+	await b.go(77.5, -31.2)
+	b.check(Save.s.west == 0 and s.real.water_y == Valley.WATER, "at the East House, with the water still in")
+	await pieces(b, s)
+	await b.go(74.5, -30.2); await hop_along(b, [Vector2(72, -40)])
+	var home := OVER.duplicate(); home.reverse()
+	if await hop_along(b, home + [Vector2(-73.5, 41)]): await b.go(-60, 52); await b.go(-24, 74.9); await b.go(-13, 74.9); await b.go(-6.5, 74.9); await b.go(-3.6, 75.5)
+	b.check(b.p().global_position.y > 19.5, "back at the table with them")
+	if b.part == "crossing": return
+	await ridges(b, s); await deep(b, s)
+	b.check(Save.s.core == 2 and Save.s.west == 0 and Save.s.wlevel == 3, "the centre piece found, and the west ridge never touched")
+	await b.go(-2.4, 81); await b.go(-0.3, 79.3); await b.use(tb(0, -5), "the flooded middle"); await b.until(func(): return not s.busy, 4, "it comes back")
+	b.check(not s.revealed and Save.s.core == 2, "the act cannot end yet")
+	await b.go(-3.4, 80); await b.go(-3.6, 75.5); await west_trip(b, s)
+	await b.go(-3.6, 75.5); await b.go(-3.4, 80); await reveal(b, s)
+
+## From the far shore with the water in, heading for the west ridge or simply off the edge must always lead back to the workshop or on to the ridge.
+func stranded(b, s, half: int) -> void:
+	Save.s.ridge = [1, 1, 1, 1]; s._from_save()
+	var home := Vector3(3.4, 20.1, 81)
+	var bad := []
+	var k := 0
+	for from: Vector2 in [Vector2(-78, -52), Vector2(-84, -40), Vector2(-86, -34), Vector2(-74, -62)]:
+		for t in [35, 50, 65, 80, 95]:
+			k += 1
+			if k % 2 != half: continue
+			var to: Vector2 = Vector2(Valley.TROOT.x, Valley.TROOT.z) + Valley.TDIR * t
+			b.p().respawn = Valley.at(70, -72, 0.3)          # as for someone who has just been there
+			b.p().global_position = Valley.at(from.x, from.y, 0.4); b.p().velocity = Vector3.ZERO; await b.wait(0.3)
+			var got := ""
+			for j in 90:
+				var d: Vector3 = Vector3(to.x, 0, to.y) - b.p().global_position
+				d.y = 0
+				# after a while anyone stuck in the gully tries the way down
+				b.p().bot_dir = d.normalized() if j < 40 else Vector3(-0.45, 0, -0.9); b.p().bot_fast = true
+				if b.p().is_on_floor(): b.p().velocity.y = Player.JUMP
+				await b.wait(0.1)
+				if b.p().global_position.distance_to(home) < 3.0: got = "home"; break
+				if Foothills.west_dist(b.p().global_position.x, b.p().global_position.z).x < 10.0 and b.p().global_position.y > 10.5: got = "ridge"; break          # its top is at 12-14; nothing else there is as high
+			b.p().bot_dir = Vector3.ZERO
+			print("  from %s to %d along: %s at %s" % [from, t, got, b.p().global_position.snapped(Vector3.ONE)])
+			if got == "": bad.append([from, t])
+	b.check(bad.is_empty(), "nobody is stranded on the far shore %s" % str(bad))

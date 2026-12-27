@@ -39,6 +39,7 @@ var toppling := false
 var beat := 0.0
 var draining := false
 var spill: GPUParticles3D
+var dunk := 0.0                      # how far the centre piece has gone from the player towards the water on the table
 
 func _ready() -> void:
 	Valley.setup()
@@ -115,6 +116,7 @@ func _from_save() -> void:
 	real.wlift = at[4]
 	real.water_y = -2.0 if s.west == 2 and s.wlevel == 0 else Valley.WATER
 	real.fall = 1.0 if fallen() else 0.0
+	real.slip = 1.0 if fallen() else 0.0
 	real.apply(); shop.mini.copy(real)
 	out.flooded(real.water_y > 0.0)
 	_dress()
@@ -129,6 +131,7 @@ func _from_save() -> void:
 func _dress() -> void:
 	var s: Dictionary = Save.s
 	shop.mini.thumb_mesh.visible = s.west == 2
+	shop.mini.unheld(s.west != 2)
 	shop.mini.core.visible = s.core == 3
 	shop.mini.around.show_beds([s.ridge[0] == 2, s.ridge[1] == 2, s.ridge[2] == 2, s.ridge[3] == 2, s.west == 2])
 	out.west_piece.visible = s.west == 0
@@ -141,6 +144,10 @@ func keep() -> void: Save.store()
 func objective() -> String:
 	var s: Dictionary = Save.s
 	if revealed: return ""
+	if s.core == 2 and drowned():
+		if fallen(): return "Wait for the water to go down."
+		return ["The middle of the table is under water. The piece that holds it in is in the winding house, at the end of the west path.",
+			"The west ridge has a gap waiting for it on the table.", "Lower the west ridge, and the middle will drain."][s.west]
 	if s.core == 2: return "The centre piece belongs in the middle of the table."
 	if s.core == 1: return "Something came up out of the floor of the Deep Works."
 	if s.ridge.count(2) == 4:
@@ -376,6 +383,13 @@ func _motors(dt: float) -> void:
 		real.water_y = move_toward(was, want, dt * (0.6 if want < was else 1.4))
 		if was <= -1.99 and real.water_y > -1.99: out.flooded(true)
 		elif real.water_y <= -1.99: out.flooded(false)
+	# nothing holds the boulders at its western end any longer
+	if fallen() and real.slip < 1.0 and real.water_y < 2.5:
+		if real.slip == 0.0: Sfx.play("rumble", -13.0, 1.15)
+		var had := real.slip
+		real.slip = minf(1.0, had + dt / 5.0)
+		for q in [0.62, 0.78, 0.95]:
+			if had < q and real.slip >= q: Sfx.play("thump", -11.0, 1.1 - q * 0.4)
 
 func _omen(i: int) -> void:
 	Sfx.play("creak", -12.0, 0.7); Sfx.play("thump", -5.0, 0.8)
@@ -499,14 +513,37 @@ func ridge_use(i: int, dir: int) -> void:
 	sel = 0
 	Sfx.play("loose", 0.0); _show_held()
 
+## The middle of the table lies under the lake for as long as the real one does.
+func drowned() -> bool: return real.water_y > -1.4
+
 func core_prompt() -> String:
 	if busy or revealed: return ""
+	if drowned():
+		if Save.s.core != 2: return "~There is a gap down there, under the water"
+		return "~Wait for the water to go down" if fallen() else "~The middle is under water. The west ridge is holding it in"
 	if Save.s.core == 2 and moving(): return "~Wait for the ground to settle"
 	return "Set the centre piece" if Save.s.core == 2 else "~A gap in the middle of everything"
 
 func core_use() -> void:
-	if busy or revealed or moving() or Save.s.core != 2: return
+	if busy or revealed or Save.s.core != 2: return
+	if drowned() and not fallen(): await _refused(); return
+	if moving() or drowned(): return
 	reveal()
+
+## The piece goes down into the water on the table and is handed straight back; then the west ridge shows itself.
+func _refused() -> void:
+	busy = true
+	sel = carried().find("core")
+	_show_held()
+	var tw := create_tween()
+	tw.tween_property(self, "dunk", 1.0, 0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func():
+		Sfx.play("splash", -13.0, randf_range(0.95, 1.05)))
+	tw.tween_interval(0.2)
+	tw.tween_property(self, "dunk", 0.0, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tw.finished
+	busy = false
+	shop.beckon = Workshop.BECKON
 
 # ------------------------------------------------------------ the Deep Works
 
@@ -667,8 +704,12 @@ func _process(dt: float) -> void:
 	real.apply()
 	shop.mini.copy(real)
 	if not is_instance_valid(player): return
+	if held_node and held_id == "core":
+		var rest := Vector3(0.05, 0.02, 0.12)
+		held_node.position = rest if dunk == 0.0 else player.hand.to_local((player.hand.to_global(rest)).lerp(Workshop.TABLE + Vector3(0, Valley.WATER * Valley.TINY - 0.01, -0.03), dunk))
+		held_node.scale = Vector3.ONE * lerpf(0.62, 0.8, clampf(dunk, 0.0, 1.0))
 	var p := player.global_position
-	var under := p.y < 5.0 and p.y > -60.0 and (absf(p.x) < 34 and p.z > -20 and p.y < -8 or p.z > 80 and absf(p.x - 5) < 3 or absf(p.x - Works.TX) < 5 and absf(p.z - Works.TZ) < 5 or p.y < -30)
+	var under := Works.holds(p)
 	deep = move_toward(deep, 1.0 if under else 0.0, dt * 0.9)
 	var hide_sky := under
 	for c in out.clouds: c.visible = not hide_sky
@@ -709,7 +750,7 @@ func _process(dt: float) -> void:
 		Save.s.place = spot
 		keep()
 	# off the edge, among the trees below: nowhere to go, so back to safe ground
-	if not under and not revealed and p.y > -30.0 and Valley.edge(p.x, p.z) > 7.0 and p.y < Foothills.hills(p.x, p.z) - 0.6:
+	if not under and not revealed and (p.y < -30.0 or Valley.edge(p.x, p.z) > 7.0 and p.y < Foothills.hills(p.x, p.z) - 0.6):
 		player.global_position = player.respawn
 		player.velocity = Vector3.ZERO
 		HUD.flash()
@@ -719,7 +760,10 @@ func _process(dt: float) -> void:
 		player.velocity = Vector3.ZERO
 		HUD.flash()
 	# if the water comes back while someone is down there, put them on dry land
-	if real.water_y > 0.0 and p.y < real.water_y - 1.2 and p.y > -5.0 and Valley.edge(p.x, p.z) < 0.0 and not under:
+	# The same goes for the gap beside the west ridge, which is also the sure way home for anyone who jumped across to the far shore.
+	var gap := p.x < -84.0 and p.z > -90.0 and p.z < 20.0 and p.y > -30.0 and p.y < 0.0      # low enough that a good jump over it is not cut short
+	var inlet := p.x < -80.0 and p.z > -37.0 and p.z < 9.0 and p.y > -30.0        # the lake reaches a little past the brink here
+	if real.water_y > 0.0 and p.y < real.water_y - 1.2 and not under and not revealed and (gap or inlet or p.y > -5.0 and Valley.edge(p.x, p.z) < 0.0):
 		player.global_position = Vector3(3.4, 20.1, 81)
 		player.velocity = Vector3.ZERO
 		HUD.flash()

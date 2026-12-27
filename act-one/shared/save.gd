@@ -41,9 +41,10 @@ func restore() -> bool:
 	s.wlevel = 3 if s.wlevel >= 2 else 0      # it used to take three steps
 	return true
 
-## Saves from before "below" was kept: anyone who has got this far has been down.
+## Worked out afresh from what has been done down there, not trusted: it was once set by falling off the west ridge, and those
+## saves must open with ridges that answer. Someone saved in the passage gets them back too, and loses them again at the next ride.
 func infer() -> void:
-	if s.core > 0 or s.place == "hall" or s.hooks.has(true): s.below = true
+	s.below = s.core > 0 or s.place == "hall" or s.hooks.has(true)
 
 func chapter(n: int) -> void:
 	s = fresh()

@@ -15,6 +15,14 @@ var door_block: StaticBody3D
 var lift: Lift
 var slots := {}
 var glint: MeshInstance3D
+var ghost: Node3D                            # where the piece in hand would go
+var ghost_key := ""
+static var _ghostly: ShaderMaterial
+const BECKON := 4.5
+var beckon := 0.0                            # seconds left of the west ridge glowing on the table, to say "here first"
+var _call: ShaderMaterial
+var _calling: Node3D                         # its shape in the empty gap, if it is not there yet
+var _lit: Array = []                         # or the ridge itself
 
 static func build(game: Node3D) -> Workshop:
 	var w := Workshop.new()
@@ -71,6 +79,7 @@ func _shell() -> void:
 		_lamp(p, 2.4, 12.0)
 	_lamp(Vector3(-2, 18.2, 81), 2.0, 10.0)
 	_lamp(Vector3(5, 18.4, 83), 1.0, 6.0)
+	_lamp(Vector3(-3.0, 18.7, 75.4), 0.9, 5.5)          # for the tally marks
 
 func _lamp(p: Vector3, e: float, r: float) -> void:
 	var glow := Kit.mat(Color(1.0, 0.72, 0.4), 0.6, 0, 3.0)
@@ -144,7 +153,9 @@ func _things() -> void:
 	for k in 4: Kit.wall(self, Vector3(8.0, 20.6 + k * 0.9, 80), Vector3(8.4, 20.68 + k * 0.9, 87), wood, false)
 	for k in 11: _books(k)
 	# tally marks: one stroke for every time someone has started work here
-	for k in 143: Kit.box(self, Vector3(0.025, 0.2, 0.012), Vector3(-7.4 + (k % 29) * 0.13 + 0.05 * floor((k % 29) / 5.0), 18.4 - (k / 29) * 0.36, 73.01), Valley.pale, false, Vector3(0, 0, 0.05 * sin(k * 3.0)))
+	var chalk := Kit.mat(Color(0.8, 0.78, 0.72), 0.95)          # plain, because a stone surface is lost against the wall
+	for k in 143: Kit.box(self, Vector3(0.025, 0.2, 0.012), Vector3(-7.4 + (k % 29) * 0.13 + 0.05 * floor((k % 29) / 5.0), 18.4 - (k / 29) * 0.36, 73.01), chalk, false, Vector3(0, 0, 0.05 * sin(k * 3.0)))
+	Kit.note(self, Vector3(-4.9, 16.28, 73.04), 0.0, "UNDER THE MARKS, IN NARROW SLANTING WRITING", "I do not remember making these marks.\n\nI have added mine.\n\nThe stairs are behind you. Begin with the table.")
 	Kit.note(self, Vector3(1.6, 21.5, 90.34), PI, "PINNED OVER THE BENCH, IN NARROW SLANTING WRITING", "Missing from the table:\n\nThe west ridge. In the winding house, end of the west path.\n\nThe four ridges. East House, across the water. Lower the west ridge first and the water lets itself out.\n\nThe middle. Below. I put it where it would be hard to reach, and I had a reason.")
 	# cellar: crates, no bed, no stove
 	for q in [[-3.2, 74.2, 1.0], [-2.0, 74.0, 0.8], [-2.7, 74.1, 0.7], [6.6, 75.0, 1.1]]:
@@ -163,10 +174,85 @@ func _books(k: int) -> void:
 		var c: Color = [Color(0.24, 0.11, 0.08), Color(0.13, 0.17, 0.13), Color(0.27, 0.2, 0.11), Color(0.12, 0.13, 0.18)][(i + k) % 4]
 		Kit.box(self, Vector3(0.17, h, 0.045), Vector3(8.24, y + h / 2, z + i * 0.052), Kit.mat(c, 0.75), false, Vector3(0.1 if i == 0 else 0.0, 0, 0))
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
 	var t := Time.get_ticks_msec() * 0.001
 	glint.visible = not g.fallen() and not g.rung and not g.busy and not g.moving()
 	glint.scale = Vector3.ONE * (1.0 + 0.35 * sin(t * 3.0))
+	_aim()
+	_beckon(dt)
+
+## The gap being looked at shows the piece in hand lying in it, faintly. Right or wrong it looks the same: it says where, not whether.
+func _aim() -> void:
+	var id: String = g.current()
+	var key := ""
+	if id != "" and not g.busy and not g.revealed and is_instance_valid(g.player) and g.player.target:
+		var t: Node = g.player.target
+		if t == slots.core:
+			if Save.s.core == 2 and not g.drowned() and not g.moving(): key = "core"; id = "core"
+		elif id == "west":
+			if t == slots.west and Save.s.west < 2: key = "west"
+		elif id != "core":
+			for i in 4: if t == slots["r%d" % i] and Save.s.ridge[i] < 2 and g.loose[i] < 0: key = "%s in %d" % [id, i]
+	if key == ghost_key: return
+	ghost_key = key
+	if ghost: ghost.queue_free()
+	ghost = null
+	if key == "": return
+	if _ghostly == null: _ghostly = _amber()
+	ghost = _faint(id, int(key.right(1)), _ghostly)
+
+## Drawn twice, after the water: first only its depth, then its colour, so that parts which overlap inside it never show.
+static func _amber() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://places/ghost.gdshader")
+	m.set_shader_parameter("hollow", true)
+	m.render_priority = 1
+	m.next_pass = m.duplicate()
+	m.next_pass.set_shader_parameter("hollow", false)
+	m.next_pass.render_priority = 2
+	return m
+
+## The faint shape of a piece, lying where it would lie on the table. `gap` matters only for the four ridges.
+func _faint(id: String, gap: int, m: Material) -> Node3D:
+	var n: Node3D
+	if id == "west":         # exactly the ground that will appear, so that none of it runs into the hill with the bell tower
+		n = Node3D.new()
+		for q: MeshInstance3D in mini.thumb_mesh.find_children("*", "MeshInstance3D", true, false):
+			if not q.visible: continue
+			var c := MeshInstance3D.new()
+			c.mesh = q.mesh
+			c.transform = global_transform.affine_inverse() * q.global_transform
+			n.add_child(c)
+	else: n = g.out.piece(id)
+	if id == "west": pass
+	elif id == "core": n.position = TABLE + Vector3(0, 0.004, 0)
+	else: n.position = Vector3(Valley.X[gap], 0, Valley.ROOT_Z) * Valley.TINY + TABLE
+	add_child(n)
+	if g.look: g.look.refresh()
+	for q: GeometryInstance3D in n.find_children("*", "GeometryInstance3D", true, false):
+		q.material_override = m
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		q.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	return n
+
+## The west ridge glows for a few seconds, or its gap does if it has not been fitted.
+func _beckon(dt: float) -> void:
+	if beckon <= 0.0 and _calling == null and _lit.is_empty(): return
+	beckon = maxf(0.0, beckon - dt)
+	var fitted: bool = Save.s.west == 2
+	if g.revealed or g.fallen(): beckon = 0.0
+	if beckon == 0.0 or fitted and _calling or ghost_key == "west":        # over, or answered
+		if _calling: _calling.queue_free()
+		_calling = null
+		for n in _lit: if is_instance_valid(n): n.material_overlay = null
+		_lit.clear()
+		if beckon == 0.0 or ghost_key == "west": return
+	if _call == null: _call = _amber()
+	_call.next_pass.set_shader_parameter("power", smoothstep(0.0, 0.8, beckon) * smoothstep(0.0, 0.5, BECKON - beckon) * (0.75 + 0.45 * sin(beckon * 5.0)))
+	if fitted and _lit.is_empty():
+		for n: MeshInstance3D in mini.thumb_mesh.find_children("*", "MeshInstance3D", true, false):
+			n.material_overlay = _call; _lit.append(n)
+	elif not fitted and _calling == null: _calling = _faint("west", 0, _call)
 
 func lights(k: float) -> void:
 	for l in lamps:

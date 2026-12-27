@@ -4,10 +4,11 @@ render_mode cull_disabled;
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform sampler2D depth_tex : hint_depth_texture;
 uniform sampler2D screen : hint_screen_texture, filter_linear;
+uniform float unheld = 0.0;          // 1: nothing stands in the western gap, and UV.x says how far down the water has run
 uniform float unit = 1.0;            // metres to one unit of depth: small on the table
 varying vec3 wp;
 varying vec3 lp;
-void vertex() { lp = VERTEX; wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void vertex() { VERTEX.y = mix(VERTEX.y, UV.x, unheld); lp = VERTEX; wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 float gap_at(vec2 uv, mat4 ip, float z) {
 	vec4 v = ip * vec4(uv * 2.0 - 1.0, texture(depth_tex, uv).r, 1.0);
 	return (z - v.z / v.w) / unit;

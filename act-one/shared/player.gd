@@ -115,7 +115,7 @@ func _physics_process(dt: float) -> void:
 		_bob += sp * dt * 3.6
 		if _stride > (2.7 if fast else 1.9):
 			_stride = 0.0
-			Sfx.play(step_sound, -14.0, randf_range(0.85, 1.15))
+			Sfx.play(step_sound, -20.0, randf_range(0.85, 1.15))
 	if global_position.y < kill_y:
 		global_position = respawn
 		velocity = Vector3.ZERO
