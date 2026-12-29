@@ -4,6 +4,8 @@
 
 ## Next up
 
+**Walking on the clenched hand, and the way into act two (the owner's idea, next to look at).** See [below](#walking-on-the-clenched-hand-and-the-way-into-act-two).
+
 **More to discover under the water (idea).** See [below](#something-under-the-water-and-more-to-find).
 
 **A medium graphics setting (likely next).** Keep the realistic surfaces but cut the heaviest effects and plants, for computers like an M1 Mac. The realistic look draws 40-57 million triangles a frame outdoors. Not started, and it may still not be enough for an M1.
@@ -17,6 +19,25 @@
 - Did they notice the bell tower fall? From the table it is small and off to the left.
 - How long did it take?
 - Where did they stop just to look?
+
+## Walking on the clenched hand, and the way into act two
+
+*29 December 2026. The owner's idea, and the next one to look at. Not designed.*
+
+- **Explore the hand once it has clenched into a fist**, as the final reveal of act one. The player walks around on it a little. The landscape they know would now be completely different.
+- **It could be part of the move from act one to act two**, which hasn't been explored yet. For example, a console of some kind rises from the middle of the now-empty pool, and the player presses a button or pulls a lever to be taken to act two.
+
+**The owner's picture so far (open to discussion, not settled):**
+
+- The hand stays partly unfurled, just as act one leaves it now.
+- If there is a console, using it could be what makes the hand carry the player to the next act.
+
+**To settle when it's designed:**
+
+- Where the player starts from, and what is still reachable, or still recognisable, once the ridges have folded over the valley. The pool may be covered.
+- How it fits with the [hand carrying the player](#ideas-from-the-owner-after-the-first-outside-playtest) from place to place, and with the [open question](story.md#act-two-the-forge-and-the-hall) of how the keeper first got from the forge to the workshop.
+
+This is the hand the valley lies in. [Visiting the closed hand](#two-story-beats-to-come-back-to-after-act-two) is about the other one, far off, and is still for after act two.
 
 ## The first playtest by someone new
 
@@ -78,26 +99,68 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 
 *December 2026. For later; none is designed.*
 
-- **Different parts of the robot as different environments.** The insides could be a lava area, the top of the head could be in the clouds, and so on.
+- **Different parts of the robot as different environments.** The insides could be a lava area, the top of the head could be in the clouds, and so on. *The lava area has become act two's forge.*
 - **How the player travels between them.** The obvious idea is that the newly unveiled hand carries them from place to place.
 - **Why putting things in the map changes the world.** One idea: the robot was made by an advanced, ancient scientific society that is now extinct. Nobody fully understands its upkeep any more, so it has become a kind of religion.
 - **Two kinds of notes.** It is confusing that some notes urge the player on and others warn them. There could be two groups of writers: fixers or maintainers, who leave hints about how to go on, and survivors, who express fear and caution.
 
 **To settle if the two kinds of notes are chosen:** the [agreed story](story.md#the-truth-at-the-centre-agreed) says the notes came from the keeper's own earlier runs, and the demo has two notes in the *same* handwriting that disagree on purpose. The slate beside the pebbles is already a survivor's voice in different writing. A possible fit (Claude's proposal): survivors' notes look and read differently from the start, and the keeper's own change of mind stays as one rare, deliberate exception.
 
+### Two story beats to come back to, after act two
+
+*December 2026. The owner wants both in the game at some stage, but not in act two. Neither is designed or placed yet.*
+
+- **Raised to the head.** The player is lifted up to the head and sees a series of ruins, left by one rising after another.
+- **Visiting the closed hand.** It has to happen at some stage, because it is the elephant in the room from act one. Why not in act two:
+  - Going straight to the survivors risks being a come-down after act one's reveal. The intensity needs to stay up.
+  - More of the story should be drip-fed first, so that meeting them isn't too dense with story and too short of gameplay.
+
 ### The keeper's colleagues (from the first version of the backstory)
 
 Before the hidden truth was settled, the first idea was that a disaster broke the robot, wiped out the keeper's colleagues and took the keeper's memory, and that the keeper had seen it coming and left themselves notes. The notes and the lost memory survive in the [story](story.md). The colleagues don't, and could still be used.
 
+## Act two: notes from playing The Heart
+
+*December 2026. From the owner:*
+
+- Starting with only a faint heart in the dark felt cool. Keep it.
+- **The pipes and channels should show what can be used.** Levers work where the metal physically is. For example, metal always runs along the left channel, and the lever siphons it off to make the bridge. Melting a bridge drains it into another channel, which runs back to the heart and refills the first.
+- **The heartbeat should be deeper, slower and more of a thud**, like a real one, perhaps with a little metal in it.
+- **Footsteps sound unnatural.** They should be quiet and subtle, perhaps slightly metallic.
+- **The model's ribs are confusing**, because nothing in the hall obviously matches them. Either remove them, or make them obvious in the hall.
+
+*Proposals from Claude, not agreed:*
+
+- The level of metal in the channel shows how much is left, instead of the glowing bars on the lever posts.
+- Keep the ribs, and make the hall match the model. In the prototype their shape and spacing really are different.
+- An ordinary heartbeat stays in the background, and the heavy ones are kept for big moments.
+- The model rides up with you on a central platform, lifted by the metal, so nobody has to climb back down to it.
+- For the final reveal, the figures stand in rings between the ribs, all the way down. You have climbed past them in the dark the whole time.
+
+The Climb has all of these except the figures. The Ascent has changed some of them since: tanks now show how much metal is left.
+
+**The Ascent is finished as a prototype.** The owner had no more notes on the fourth version, and asked for it to be brought into the main game with a simple look and a realistic one. See the [puzzles](act-two-puzzles.md).
+
+### Act two: how big (decided: 300 m)
+
+In The Climb, keys 1, 2 and 3 switch the heart between about 45, 150 and 300 m tall. The chest grows with it (about 190, 510 and 820 m wide) and the lift goes further (18, 80 and 100 m). Walkways, ladders and lamps on the heart and ribs stay the size of a person. The puzzle and the platforms don't change.
+
+- Moving the heart back as it grows makes every size look the same. It has to stay close and tower over you.
+- **What is the model for?** (the owner chose to try only the heart) It is to scale, so at 300 m its bridges and platforms are too small to read. The owner solved the prototype without needing to look at it. The options:
+  - **Only the heart** (the owner's idea): no ribs or platforms. The model exists for bolting pieces onto the heart, and each piece moves you on.
+  - The whole chest, as now.
+  - The chest, with a second, closer model of just the platforms. Only worth it if later puzzles are too big to read by looking around.
+- Frame rate isn't a limit: about 600 fps with everything lit, at 4587 x 1920 on the development PC.
+
 ## Put off until later
 
-- **Acts two and three**, the endings and new game plus.
+- **Act three**, the endings and new game plus. Act two is being designed: see [decisions](decisions.md#act-two-being-designed-december-2026).
 - **Smaller Sleepers in puzzles.** Small versions of the robot as clues that make sense on a second playthrough.
 - **Standing on what you move.** Raise something from the table, then cross it.
 - **Permanent consequences** for optional secrets, used rarely.
 - **Collectibles.**
 - **Gamepad support.**
-- **Light-beam puzzles**, from Behind the Wall.
+- **Light-beam puzzles**, from Behind the Wall. Considered for act two and kept for a later act.
 - **Humour.** Behind the Wall's was liked. Whether it fits this game is undecided.
 - **Birds and falling rocks.** Both are simple shapes. The rocks are fine for now, and the birds went unnoticed.
 - **Hand-made models** (with Blender), if code-built scenery stops being enough.

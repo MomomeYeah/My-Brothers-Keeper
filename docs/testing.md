@@ -54,6 +54,27 @@ Everything named in one command runs **at the same time**. Two to four is comfor
 
 `bash scripts/sheet.sh NAME shot,shot` joins pictures into `shots/act-one/NAME.png`. Leave `game_` off the shot names. The prototypes have their own runner, `scripts/test_prototypes.sh`.
 
+**The act two tests** are prototypes too, and share the hall in `prototypes/forge`. Run up to four at once:
+
+| Name | Checks |
+|---|---|
+| `rows:1`, `rows:2` | The reveal; then the empty place, the three figures and the end |
+| `rows:bench` | Frame rate. Run it alone |
+| `ribs:1` | Counts every way of solving it (four) |
+| `ribs:2`, `ribs:4` | A wrong pour that can be tried again; the winning one |
+| `ribs:3` | Every gap on the table can be aimed at |
+| `pour:1` | No position leaves the player stuck, and the fewest moves is 6 |
+| `pour:2`, `pour:4`, `pour:3` | The first half, the second half, and falling through an empty mould |
+| `heart:1` | No position leaves the player stuck, and the fewest moves is 10. It uses the game's own rules |
+| `heart:2`, `heart:3`, `heart:4`, `heart:5` | The dark opening; out to the pipe; back again and the end; falling, and being put back on the same deck |
+| `climb:1` to `climb:8` | The Climb: 1 the search for dead ends, 2 the opening, 3 out to the pipe, 4 home and the ride up, 5 and 8 running and jumping at the end of every bridge (8 is after the ride), 6 the end, 7 switching between the three sizes. All but 7 use the largest size |
+| `climb:bench` | Frame rate with every rib lit. Run it alone |
+| `ascent:1` to `ascent:9` | The Ascent: 1 the search for dead ends, 2 to 4 the three levels played for real, 5 the last lever and the bridge that moves with you, 6 the production line and the racks, 7 and 8 running and jumping at the end of every bridge and round the last stop, 9 what must be refused |
+| `ascent:all` | The whole act in one go, by the levers alone, at four times the speed |
+| `ascent:look` | Pictures of the shaft, the heart, the breastbone, the spine and the wheel mould, some from where nobody can stand |
+| `ascent:bench` | Frame rate with every figure lit. Run it alone |
+| `input:new`, `input:old`, `input:heart`, `input:climb`, `input:ascent` | Real keys and mouse, for the act two tests, the first three prototypes, or one alone |
+
 One check runs by itself, for the sound switching off behind another window:
 
 ```bash

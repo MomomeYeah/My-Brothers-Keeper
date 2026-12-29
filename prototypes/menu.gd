@@ -3,6 +3,12 @@ const GAMES := [
 	["The Model", "A quiet room. A table. A door that will not open.", "res://model/model.tscn"],
 	["Behind the Wall", "Please enjoy these clean, well-lit tests.", "res://wall/wall.tscn"],
 	["The Sleeper", "Fog, old machinery, and some very regular hills.", "res://sleeper/sleeper.tscn"],
+	["The Rows", "Act two test 1. One lever in the dark.", "res://rows/rows.tscn"],
+	["The Rib Table", "Act two test 2. Rebuild the model so that the metal can cross.", "res://ribs/ribs.tscn"],
+	["Pour and Walk", "Act two test 3. Build your own way over, with too little metal.", "res://pour/pour.tscn"],
+	["The Heart", "Act two test 4. The opening, and one full loop.", "res://heart/heart.tscn"],
+	["The Climb", "Act two test 5. The same puzzle, climbing towards the heart.", "res://climb/climb.tscn"],
+	["The Ascent", "Act two, start to finish. F1 to F5 jump to a level or the end.", "res://ascent/ascent.tscn"],
 ]
 
 func _ready() -> void:
@@ -16,18 +22,18 @@ func _ready() -> void:
 	v.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	v.grow_vertical = Control.GROW_DIRECTION_BOTH
 	v.custom_minimum_size = Vector2(820, 0)
-	v.add_theme_constant_override("separation", 14)
+	v.add_theme_constant_override("separation", 4)
 	add_child(v)
-	_l(v, "Three unveilings", 60, Color.WHITE)
+	_l(v, "Prototypes", 48, Color.WHITE)
 	_l(v, "Throwaway prototypes. Notice where you stop just to look.", 24, Color(1, 1, 1, 0.6))
 	for g in GAMES:
 		var b := Button.new()
 		b.text = g[0]
-		b.add_theme_font_size_override("font_size", 34)
-		b.custom_minimum_size.y = 76
+		b.add_theme_font_size_override("font_size", 24)
+		b.custom_minimum_size.y = 40
 		b.pressed.connect(func(): get_tree().change_scene_to_file(g[2]))
 		v.add_child(b)
-		_l(v, g[1], 20, Color(1, 1, 1, 0.5))
+		_l(v, g[1], 18, Color(1, 1, 1, 0.5))
 	var q := Button.new()
 	q.text = "Quit"
 	q.add_theme_font_size_override("font_size", 24)

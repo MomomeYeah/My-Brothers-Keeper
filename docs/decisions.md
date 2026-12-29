@@ -52,6 +52,46 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 | **A faint amber preview** shows the piece in hand lying in the gap you look at, for the west ridge too | A tester couldn't tell where a piece would go. It looks the same right or wrong, so it says where and never whether |
 | In the reveal the whole hand closes as **one motion**, thumb just ahead | Thumb first and fingers afterwards looked unnatural. Nothing may pass through anything else |
 
+## Act two (being designed, December 2026)
+
+| Decision | Why |
+|---|---|
+| **Set in a vast hall inside the chest** | It must be truly vast, to match the scale of the hand in act one |
+| The player can't explore all of it | Being inside something that large should be awe-inspiring enough |
+| **The reveal is row upon row of small Sleepers**, running almost to infinity | Something seen, not told. The owner's reference is the fields of pods in *The Matrix* |
+| No visit to the closed hand, and no rise to the head | Too early for both. See [ideas](ideas.md#two-story-beats-to-come-back-to-after-act-two) |
+| The small Sleepers must match the player's own shadow | The shadow can already be seen in act one. It is a plain pill shape now, and will need work |
+| **The heart is a forge, and the forge makes the keepers** | It answers why the small Sleepers would be beside a forge: they don't live there, they are made there |
+| **One keeper, many bodies** | It makes sense of the rows. This replaced one body restarted many times |
+| **The puzzles are about directing molten metal** | Either by hand in the hall itself, or through a second table used in a new way: a ruined ribcage, rebuilt so that the metal flows where it must. Three rough tests were built to compare: The Rows, The Rib Table, and Pour and Walk (`play-prototypes.cmd`). The owner liked parts of all three. A fourth, **The Heart**, joins them: the opening, and one full loop of bridges, wheel and model. The owner found it solid: the goal was clear, and it took a moment's thought. Worth building on. A fifth, **The Climb**, puts the same puzzle in an upright chest, with metal that visibly flows. The owner thinks climbing towards the heart will be very cool. The light level is fine; it needs to be much bigger |
+| **You cross the level by setting and melting bridges** | The owner found it really fun. It still needs turning into a real puzzle |
+| **The act starts dark or very dimly lit**, and something the player does, such as pulling a lever, sets the rest going | The opening of The Rows worked |
+| **The rows of figures are the final reveal of the act**, stretching into the distance in an extremely large space | The strongest use of the scale |
+| **The small Sleepers wear cloth hoods** (look 2 in The Rows) | Just the right amount of creepy, ominous and mysterious. They needn't be miniature copies of the giant; that is left for later. Rejected: stone plates, and a bare iron frame |
+| **The hall starts dark and lights up as puzzles are solved** | It could feel very epic |
+| **The giant is sitting upright**, so the chest is upright too | It is how the owner has always pictured it. It fits the hand resting on the land in act one, and a giant that will one day stand up |
+| **The act is a climb towards the heart** | You start at the bottom with the heart far above. The more it is repaired, the higher it can push the metal, and the higher you can go. The ribs surround the whole area, in the model and in the world alike |
+| **Levers work where the metal physically is** | Metal always flows past them, and melted bridges drain back to the heart. You can see what will work and what won't |
+| **The heart is about 300 m tall**, close to the size of the hand in act one, in a chest about 820 m wide | It keeps the sense of awe. The owner compared 45, 150 and 300 m in The Climb, and the biggest felt the most epic. The 100 m ride up took 22 seconds, which was a bit slow; it's now 12. Exact scale doesn't matter, and the giant needn't have human proportions: it could have huge hands |
+| **You can't walk off where there is no bridge** | In the dark opening you could walk straight backwards and fall. Gates across every bridge end open only while the bridge is there |
+| **Puzzles are fairly simple**, a little harder than The Climb | The owner's preference |
+| **Once the platform has risen, you can't go back down** | Each level is complete in itself |
+| **The model is only the heart**, for bolting pieces onto. To be tried in the next prototype | The owner solved The Climb without needing to look at the model |
+| **The next prototype, The Ascent, includes the reveal of the rows, and no story** | To judge scale and feeling first. See the [puzzle proposal](act-two-puzzles.md) |
+| **Each pour of metal has its own tank.** One on the first level, two on the second, three on the third | The owner couldn't tell from the flowing metal how many bridges were possible, and the limit seemed to change |
+| **No switching which side the metal flows to** | It was confusing. A bridge should melt from anywhere, and with switching that could leave you stranded |
+| **The last lever has a stop of its own**, and the last bridge moves along with you in sections | Neither the lever nor the melting bridge explained itself |
+| **A wheel spot is always beside the door it opens, and the wheel stays there** | When they were at opposite ends of a level, nothing showed that they belonged together. See the [puzzles](act-two-puzzles.md) |
+| **Levers stand on platforms, and only where they are some use** | Some stood between platforms, which looked odd, and one did nothing helpful |
+| **The platforms hang from an open shaft** that the rising platform climbs | Beams from the chest walls looked wrong, and floating would look odd |
+| **The production line can't be seen until the hall goes dark** | From lower down it was a confusing shape in the air |
+| **The act ends on a production line** (being tried in The Ascent) | Hooded figures lined up facing you felt like a council watching your progress. Hung on hooks, facing along the line, they look made. Also considered: plain storage racks, and the player's last pour making one, which would be a story decision |
+| **Figures are life-size nearby and larger far away** | Life-size felt right close by but was only smudges on the far walls |
+| **The puzzles in The Ascent are settled** | The owner is happy with how they play out in the third version |
+| No beams of light in this act | Kept for a later one |
+
+Still open: how the bridges become a puzzle, the design of the wheel, whether the bridges and the model join into one loop, the heart, and how the act unfolds. Proposals are in [story](story.md#act-two-the-forge-and-the-hall).
+
 ## Look and sound
 
 - **The realistic look is the default.** F2 keeps the original for comparison.

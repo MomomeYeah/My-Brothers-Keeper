@@ -177,11 +177,11 @@ func capture(on: bool) -> void:
 func blocking() -> bool:
 	return _note.visible or _pause.visible or _end.visible
 
-func prompt(t: String, alt := false) -> void:
+func prompt(t: String, alt := false, alt_text := "turn back") -> void:
 	if t == "":
 		_prompt.text = ""
 	else:
-		_prompt.text = "[E] " + t + ("     [Q] turn back" if alt else "")
+		_prompt.text = "[E] " + t + ("     [Q] " + alt_text if alt else "")
 
 func note(title: String, body: String) -> void:
 	_note_t.text = title

@@ -90,7 +90,7 @@ There is no build step. Godot runs the project directly, and `F5` in the editor 
 | `act-one/shared/` | Player, menus and prompts, saving, sound, building helpers |
 | `act-one/tests/` | The automated player and its checks |
 | `act-one/assets/` | Scanned surfaces and plants, and lighter versions in `baked/` |
-| `prototypes/` | The three first experiments (`play-prototypes.cmd`) |
+| `prototypes/` | The first experiments, and rough tests for later acts (`play-prototypes.cmd`) |
 | `scripts/` | Test runners and asset tools |
 | `docs/` | Design, story, decisions, ideas and testing (**spoilers**) |
 

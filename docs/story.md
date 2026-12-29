@@ -12,7 +12,7 @@ Players learn this in the game, a little at a time. Every note and clue must fit
 - People settle on it while it sleeps, and its rising destroys them.
 - Earlier keepers repaired its strength perfectly. It saved the world and killed everyone living on it.
 - After the last waking, it closed one hand around the few who were left. That hand is still closed.
-- You are the keeper, and secretly a small Sleeper, restarted many times. That is why you remember nothing. The notes came from your earlier runs.
+- You are the keeper, and secretly a small Sleeper: **one keeper carried on through many bodies**, each cast in the forge at the giant's heart. You remember nothing of the earlier ones. The notes came from them. *(Changed in December 2026. Before that it was one body, restarted many times.)*
 - The task isn't to make it strong. It is to make it **gentle**.
 - It always rises. What changes is whether the closed hand stays safe.
 
@@ -25,7 +25,7 @@ The Sleeper is a **force of nature, not a character**. You set it on a course, a
 | Act | What the player believes | What is revealed |
 |---|---|---|
 | 1 (the demo) | I maintain a strange landscape | It's a body |
-| 2 | I'm repairing the giant | Others tried before me, and they were all me |
+| 2 | I'm repairing the giant | Others tried before me, and they were all me: row upon row of small Sleepers, and I am one |
 | 3 | I must wake it safely | Why every earlier waking ended in disaster |
 
 This run is the **culmination** of the cycle, not one more turn of it, because this keeper can finally read all the notes together. It should never make the player's actions feel pointless.
@@ -43,6 +43,37 @@ This run is the **culmination** of the cycle, not one more turn of it, because t
 - The centre piece goes in, and the hills close. The fallen bell shifts once, faintly. Then it opens a little and lets the light back.
 - Far off across the cloud is a hill that never moves: the other hand, closed. The end card says *"One more hill out there has never moved."* and asks *"When did you first suspect?"*
 - One bare patch on the table has no piece, and none can be found.
+
+### Act two: the forge and the hall
+
+**Agreed**
+
+- The giant is sitting upright. You start low in its chest and climb towards the heart.
+- It takes place inside the chest. The heart is a forge, and the forge is where the keepers' bodies are made.
+- The final reveal is row upon row of small Sleepers, running almost to infinity.
+- They are mysterious figures in cloth hoods. Whether they also resemble the giant is left for later; they don't have to be miniature copies of it.
+
+**Being considered (the owner's ideas after playing the tests)**
+
+- **The heart:** a giant metal heart, beating slowly, lit by molten metal. It could be what the opening lever sets going.
+- **One loop:** cross the hall on bridges to collect pieces for act two's model. The model unlocks more metal, which lets you go further, and so on.
+
+**Proposed (Claude)**
+
+- **The heart is weak, and that is the puzzle.** It can only push metal along a low channel. Anything higher has to be carried up as a cast wheel, until a missing pipe is fitted to the heart in the model. Tried in the prototype The Heart.
+- **The knocks in act one were the heart.** The pebbles in the jar were counting its beats, and it is speeding up.
+- **The wheel is cast, not found.** It costs as much metal as a bridge, so carrying it is a way to carry metal. It also teaches casting before the player learns what else is cast here.
+- **Early light reaches only the ribs overhead.** The tiers below stay black until the end, so the hall can brighten without giving away the rows.
+- **The last pour takes all the metal**, including the bridge behind you.
+- **Forge and hall:** the forge is cramped, hot and loud. The hall beyond is cold, black and silent.
+- **Near rows are worn out,** each damaged differently. **Far rows are blank and never used.** The number is huge without needing thousands of past runs, and it suggests the giant expected to go on needing keepers.
+- **How it unfolds:** the arm carries the workshop to the chest; a high walkway through the dark towards one ember; relighting the heart; a casting floor with moulds oddly close to your own size; taking the metal down the spine; and then light running away rib by rib. What looked like studs on the walls are sleepers. One place is empty, with the cellar's tally marks scratched into it.
+
+**Gaps that many bodies open up**
+
+- **How did you get from the forge to the workshop? (left open by the owner, to settle later)** Claude's proposal: the hand carries each new keeper to the wrist, so the ride at the start of act two is a journey you have already made the other way.
+- **Who made you, if the forge is cold when you find it? (the owner's working answer)** Nobody had to. The bodies in the rows already exist, and the keeper's consciousness was placed into one of them. The forge has many uses, and casting bodies is only one.
+- **What carries over from body to body?** The handwriting does. Nothing else is settled.
 
 ### For the ending (agreed)
 
