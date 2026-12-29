@@ -2,7 +2,7 @@
 
 > **Spoilers.** This gives away the whole story, including the ending of act one.
 
-*Approved 23 December 2026, and built as `act-one`. The original plan comes first and the changes after each playthrough follow it. Where they disagree, the later one is right. See also [decisions](decisions.md), [story](story.md) and [ideas](ideas.md).*
+*Approved 23 December 2026, and built in what is now `game/act_one`. The original plan comes first and the changes after each playthrough follow it. Where they disagree, the later one is right. See also [decisions](decisions.md), [story](story.md) and [ideas](ideas.md).*
 
 Items marked **(call)** were proposed by Claude rather than asked for. Any of them can change.
 

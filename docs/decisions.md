@@ -118,4 +118,5 @@ Still open: how the bridges become a puzzle, the design of the wheel, whether th
 - The repository is public, so no personal details go in it.
 - Heavy calculations run as one low-priority process with pauses, never on every core.
 - Tests run one copy of the game at a time, with limits the scripts enforce. Four at once crashed the computer.
-- Before every playthrough, `game:full` must pass. It has caught faults the smaller checks missed.
+- Before every playthrough, `act_one:full` must pass. It has caught faults the smaller checks missed.
+- The game is one Godot project, `game/`, with a folder for each act (29 December 2026). It used to be called `act-one`, from when that was all there was. Godot cannot load files from outside a project, so the acts have to share one. Each act keeps its own surfaces; the sounds stay together because the acts share them. The prototypes stay a separate project. Renaming the project moved the save folder, which the owner accepted.

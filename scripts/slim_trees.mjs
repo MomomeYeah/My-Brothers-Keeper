@@ -1,8 +1,8 @@
-// usage: node scripts/slim_trees.mjs     Then run act-one/tests/bake.tscn (see docs/testing.md).
+// usage: node scripts/slim_trees.mjs     Then run game/tests/bake.tscn (see docs/testing.md).
 // Rebuilds each fir from textured cards: every separate twig becomes one quad (or two, if bent) fitted to it.
-// Writes act-one/assets/baked/fir_<v>.bin: [float count][pos3 nrm3 uv2]* as triangles for twigs.
+// Writes game/act_one/assets/baked/fir_<v>.bin: [float count][pos3 nrm3 uv2]* as triangles for twigs.
 import fs from 'fs'; import path from 'path';
-process.chdir(path.join(import.meta.dirname,'../act-one'));
+process.chdir(path.join(import.meta.dirname,'../game/act_one'));
 const D='assets/fir_sapling_medium/', g=JSON.parse(fs.readFileSync(D+'fir_sapling_medium.gltf')), bin=fs.readFileSync(D+'fir_sapling_medium.bin');
 const acc=i=>{const a=g.accessors[i],v=g.bufferViews[a.bufferView],o=(v.byteOffset||0)+(a.byteOffset||0),n={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type]*a.count,C={5126:Float32Array,5125:Uint32Array,5123:Uint16Array}[a.componentType];return new C(bin.buffer.slice(bin.byteOffset+o,bin.byteOffset+o+n*C.BYTES_PER_ELEMENT))};
 fs.mkdirSync('assets/baked',{recursive:true});

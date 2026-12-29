@@ -20,8 +20,8 @@ rem This empty file makes Godot keep its editor settings in tools\godot
 type nul > tools\godot\_sc_
 :prepare
 echo Preparing the game. The first time takes a few minutes...
-"%GODOT%" --headless --path act-one --import >tools\import.log 2>&1
-if not exist act-one\.godot\imported goto noimport
+"%GODOT%" --headless --path game --import >tools\import.log 2>&1
+if not exist game\.godot\imported goto noimport
 "%GODOT%" --headless --path prototypes --import >>tools\import.log 2>&1
 echo Ready. Run play.cmd to start the game.
 if not "%~1"=="nopause" pause

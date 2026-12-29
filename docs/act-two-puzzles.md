@@ -106,7 +106,7 @@ Nothing of the production line or the way to it can be seen until step 1 has mad
 
 ## In the main game
 
-*29 December 2026.* The fourth version had no more notes, and is now act two of the game, in `act-one/ascent/`. The puzzles are unchanged. Progress is saved on reaching each level, the last lever and the production line; a half-finished puzzle starts afresh. The jump keys are gone: use **Chapters > Act two** on the menu.
+*29 December 2026.* The fourth version had no more notes, and is now act two of the game, in `game/act_two/`. The puzzles are unchanged. Progress is saved on reaching each level, the last lever and the production line; a half-finished puzzle starts afresh. The jump keys are gone: use **Chapters > Act two** on the menu.
 
 **Notes from playing it in the main game.** The owner is very happy with the realistic look.
 

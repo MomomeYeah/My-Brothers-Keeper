@@ -5,12 +5,12 @@
 Run these in Git Bash from the project folder, after `setup.cmd`. The automated player walks with real collisions and uses things by aiming at them, so a pass means the act can really be finished. It can't judge difficulty, sound or awe.
 
 ```bash
-EXTRA=--look=new SPEED=2 LIMIT=420 bash scripts/test.sh game:full      # the whole act, a few minutes
+EXTRA=--look=new SPEED=2 LIMIT=420 bash scripts/test.sh act_one:full      # the whole act, a few minutes
 EXTRA=--look=new bash scripts/test.sh input:1 menu:1                   # real keyboard, mouse and menus
-NOWINDOW=1 SPEED=2 bash scripts/test.sh game:fist game:lock            # checks that need no window
+NOWINDOW=1 SPEED=2 bash scripts/test.sh act_one:fist act_one:lock            # checks that need no window
 ```
 
-Everything named in one command runs **one after another**, with a rest between. Hidden runs are held to 30 frames a second, two processor cores and a low priority, because four copies loading the realistic look at once crashed the computer. **Never run two of these commands at the same time**, and allow for them taking longer. `SHOW=1` and `--big` lift the limits, so use those for one test at a time. Pictures and logs go to `shots/act-one`.
+Everything named in one command runs **one after another**, with a rest between. Hidden runs are held to 30 frames a second, two processor cores and a low priority, because four copies loading the realistic look at once crashed the computer. **Never run two of these commands at the same time**, and allow for them taking longer. `SHOW=1` and `--big` lift the limits, so use those for one test at a time. Pictures and logs go to `shots/game`.
 
 | Setting | Means |
 |---|---|
@@ -26,7 +26,7 @@ Everything named in one command runs **one after another**, with a rest between.
 
 ## The checks
 
-| Name (`game:` first) | Checks |
+| Name (`act_one:` first) | Checks |
 |---|---|
 | `full` | Everything from waking to the end card |
 | `1` to `5`, `7` to `9` | The same journey in parts. `5` is the reveal |
@@ -39,7 +39,7 @@ Everything named in one command runs **one after another**, with a rest between.
 | `flooded` | The middle of the table under water: the prompts, hints, splash and glow, and that the piece goes in once it is dry |
 | `crossing` | Only the first part of `early`: to the East House and back with the water in |
 | `stranded0`, `stranded1` | From the far shore with the water in, every way back leads home or on to the west ridge |
-| `early` | The whole act by someone who crosses the water first and leaves the west ridge until last. Needs `LIMIT=560`. Its pictures go to `shots/act-one/early` |
+| `early` | The whole act by someone who crosses the water first and leaves the west ridge until last. Needs `LIMIT=560`. Its pictures go to `shots/game/early` |
 | `holes`, `escape`, `climb0` to `climb3` | No way out of the world, or up a ridge without the stair. `escape` also finds surfaces that would flicker |
 | `carry`, `spools`, `clues`, `litter` | Carried cables, spools, clues, loose stones |
 | `switch` | Changing looks and back leaves both unchanged |
@@ -53,7 +53,7 @@ Everything named in one command runs **one after another**, with a rest between.
 | `marks` | From the start, the note under the tally marks can be reached and read |
 | `joins`, `notes`, `cog`, `ropes`, `beam`, `thumb`, `meadow`, `peaks`, `home`, `flanks`, `craft` | Pictures to look at. They don't judge anything |
 
-**Act two** has the same names here as in its prototype. Put `ascent:` first:
+**Act two** has the same names here as in its prototype. Put `act_two:` first:
 
 | Name | Checks |
 |---|---|
@@ -68,7 +68,7 @@ Everything named in one command runs **one after another**, with a rest between.
 | `look` | Pictures of the shaft, heart, breastbone, spine, moulds, gates, barred doors and the carriage |
 | `bench` | Frame rate with every figure lit. Run it alone |
 
-`bash scripts/sheet.sh NAME shot,shot` joins pictures into `shots/act-one/NAME.png`. Leave `game_` off the shot names. The prototypes have their own runner, `scripts/test_prototypes.sh`.
+`bash scripts/sheet.sh NAME shot,shot` joins pictures into `shots/game/NAME.png`. Give the full names, such as `act_one_menu`. The prototypes have their own runner, `scripts/test_prototypes.sh`.
 
 **The act two tests** are prototypes too, and share the hall in `prototypes/forge`:
 
@@ -94,7 +94,7 @@ Everything named in one command runs **one after another**, with a rest between.
 One check runs by itself, for the sound switching off behind another window:
 
 ```bash
-tools/godot/Godot_v4.8-stable_win64_console.exe --headless --path act-one res://tests/quiet.tscn
+tools/godot/Godot_v4.8-stable_win64_console.exe --headless --path game res://tests/quiet.tscn
 ```
 
 ## Rebuilding things
@@ -103,7 +103,7 @@ The results are stored in Git, so you only need these after changing how somethi
 
 | What | How |
 |---|---|
-| Sounds | `node act-one/gen_audio.mjs act-one/audio`. It also writes five that only the prototypes use; delete those |
+| Sounds | `node game/gen_audio.mjs game/audio`. It also writes five that only the prototypes use; delete those |
 | The original scans, including the 74 MB fir left out of Git | `node scripts/get_assets.mjs` |
 | Trees, grass and sky | Get the scans, then `node scripts/slim_trees.mjs`, then run the scene `res://tests/bake.tscn` |
 | Mountains | Run `res://tests/bake_mountains.tscn` after changing `Outside.mountains()` |
@@ -112,7 +112,7 @@ The results are stored in Git, so you only need these after changing how somethi
 Run a scene like this, which keeps its window hidden too:
 
 ```bash
-bash scripts/hidden.sh tools/godot/Godot_v4.8-stable_win64_console.exe --path act-one res://tests/bake.tscn
+bash scripts/hidden.sh tools/godot/Godot_v4.8-stable_win64_console.exe --path game res://tests/bake.tscn
 ```
 
 ## Changing the reveal's movement
@@ -121,8 +121,9 @@ bash scripts/hidden.sh tools/godot/Godot_v4.8-stable_win64_console.exe --path ac
 
 ## Traps we fell into
 
+- **Moving assets makes Godot import them all again,** and so does deleting `game/.godot`. The computer crashed during one such import, on a hot day. Do it a folder at a time instead: put an empty `.gdignore` in every asset folder, then take them away one by one, running `--headless --import` on one low-priority core after each, with a rest between. Leave no `.gdignore` behind.
 - **Waiting for a tween that has already finished waits forever.** If anything else is awaited first, check `is_running()`.
-- **The reveal's timing** is in `Game.CLENCH`, `close_at` and `open_at`. Run `fist` and `5` after touching it.
+- **The reveal's timing** is in `CLENCH`, `close_at` and `open_at` in `act_one/act_one.gd`. Run `fist` and `5` after touching it.
 - **Two surfaces in exactly the same plane flicker.** `Kit.proud()` avoids it.
 - **Depth is not a place.** Falling off the valley gets as low as the Deep Works. Ask `Works.holds()` whether someone is underground, never `y` alone.
 - **Godot's own settings can't keep a window out of the way.** `--windowed` still opens full screen for a moment, an off-screen `--position` is moved back, and `no_focus` still takes focus sometimes as the game opens. Hence the second desktop.

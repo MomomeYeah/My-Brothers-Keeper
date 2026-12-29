@@ -1,6 +1,6 @@
 // Spoilers. A quick model of the reveal's movement, for trying poses and timings without starting the game.
 // usage: node scripts/pose/hand.mjs check     Overlap in metres, moment by moment, for the pose now in the game.
-// The shapes copy Valley.apply (land/valley.gd) and the timing copies Game.close_at. If those change, change this too.
+// The shapes copy Valley.apply (act_one/land/valley.gd) and the timing copies close_at in act_one/act_one.gd. If those change, change this too.
 // It only approximates. The game's own check, "fist" (docs/testing.md), has the last word.
 export const POSE={pos:[-88,7,20],out:[.36,.31,-.11],face:[1.07,-.01,.45],bend:55.6,u1:.77,t0:.38};
 export const TIMING={len:16,ts:0,td:14.6,fs:[1,.7,.4,.1],fd:15};

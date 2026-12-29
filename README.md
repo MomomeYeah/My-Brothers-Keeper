@@ -6,7 +6,7 @@ You wake in a workshop above a strange valley. On the bench is a broken tabletop
 
 > **Spoiler warning.** Play the demo before opening `docs/` or the code. Both give away the ending.
 
-"My Brother's Keeper" is the working title. The project, its folder and its save folder are still called "Act One".
+"My Brother's Keeper" is the working title.
 
 ## Play it (Windows)
 
@@ -36,7 +36,7 @@ Windows may warn about the `.cmd` files because they came from the internet. Cho
 - **Chapters** on the main menu is for testing. It replaces your saved progress and spoils what comes before.
 - The game goes silent while another window is in front.
 - It is tuned for a powerful graphics card. There is no quality setting yet. If it runs slowly, F2 (the original look) is much lighter.
-- Your save and settings are in `%APPDATA%\Godot\app_userdata\Act One`, not in this folder. Renaming the project in `project.godot` would move that location and lose existing saves.
+- Your save and settings are in `%APPDATA%\Godot\app_userdata\My Brother's Keeper`, not in this folder. Renaming the project in `project.godot` would move that location and lose existing saves.
 
 ## Play it (Mac)
 
@@ -48,13 +48,13 @@ These steps are for Apple chips (M1 or later) and **have not been confirmed on a
    ```bash
    git clone https://github.com/MomomeYeah/My-Brothers-Keeper.git
    cd My-Brothers-Keeper
-   /Applications/Godot.app/Contents/MacOS/Godot --headless --path act-one --import
+   /Applications/Godot.app/Contents/MacOS/Godot --headless --path game --import
    ```
 
 3. Start it. This uses the lighter, original look in a small window:
 
    ```bash
-   /Applications/Godot.app/Contents/MacOS/Godot --path act-one --windowed --resolution 1280x720 -- --look=old
+   /Applications/Godot.app/Contents/MacOS/Godot --path game --windowed --resolution 1280x720 -- --look=old
    ```
 
 If that runs smoothly, press F2 (perhaps Fn+F2) for the realistic look, which is much heavier. The controls are the same as on Windows, above.
@@ -74,7 +74,7 @@ If Claude is helping you and you haven't played yet, tell it not to mention the 
 To open the project in the Godot editor, from this folder:
 
 ```powershell
-.\tools\godot\Godot_v4.8-stable_win64.exe --path act-one -e
+.\tools\godot\Godot_v4.8-stable_win64.exe --path game -e
 ```
 
 There is no build step. Godot runs the project directly, and `F5` in the editor starts it. If you change or add an image, sound or model, the editor imports it for you. Running `setup.cmd` again does the same.
@@ -83,15 +83,16 @@ There is no build step. Godot runs the project directly, and `F5` in the editor 
 
 | Folder | Holds |
 |---|---|
-| `act-one/` | The game |
-| `act-one/game.gd` | Rules, progress and the reveal |
-| `act-one/land/` | The valley, ridges, stonework, plants, and both looks |
-| `act-one/places/` | The workshop, buildings outside, Deep Works, lifts and cables |
-| `act-one/ascent/` | Act two: its rules, places and both looks |
-| `act-one/shared/` | Player, menus and prompts, saving, sound, building helpers |
-| `act-one/tests/` | The automated player and its checks |
-| `act-one/assets/` | Scanned surfaces and plants, and lighter versions in `baked/` |
-| `prototypes/` | The first experiments, and rough tests for later acts (`play-prototypes.cmd`) |
+| `game/` | The game: one Godot project |
+| `game/act_one/act_one.gd` | Act one's rules, progress and reveal |
+| `game/act_one/land/` | The valley, ridges, stonework, plants, and both looks |
+| `game/act_one/places/` | The workshop, buildings outside, Deep Works, lifts and cables |
+| `game/act_two/` | Act two: its rules, places and both looks |
+| `game/shared/` | For every act: player, menus and prompts, saving, sound, building helpers |
+| `game/audio/` | Every sound, all made by `gen_audio.mjs` |
+| `game/tests/` | The automated player and its checks |
+| `assets/` in each act | Scanned surfaces and plants, and in act one lighter versions in `baked/` |
+| `prototypes/` | A separate Godot project: the first experiments, and rough tests for later acts (`play-prototypes.cmd`) |
 | `scripts/` | Test runners and asset tools |
 | `docs/` | Design, story, decisions, ideas and testing (**spoilers**) |
 
@@ -100,7 +101,7 @@ There is no build step. Godot runs the project directly, and `F5` in the editor 
 **Test it.** An automated player can finish the whole of act one, and each part of act two. In Git Bash:
 
 ```bash
-EXTRA=--look=new SPEED=2 LIMIT=420 bash scripts/test.sh game:full
+EXTRA=--look=new SPEED=2 LIMIT=420 bash scripts/test.sh act_one:full
 ```
 
 Tests are silent and take a few minutes. [docs/testing.md](docs/testing.md) lists the rest, and how to rebuild sounds and assets.
@@ -114,7 +115,7 @@ To package it yourself, open the project in the editor, then:
 1. **Editor > Manage Export Templates** and download the 4.8 templates (1.35 GB, once).
 2. **Project > Export > Add**, choose a platform, then **Export Project**.
 
-This has not been tried yet. Keep `act-one/tests/bot.gd` in the export: the game refers to it even when no test is running.
+This has not been tried yet. Keep `game/tests/bot.gd` in the export: the game refers to it even when no test is running.
 
 ## Documents
 
@@ -128,6 +129,6 @@ All of these contain spoilers.
 
 ## Credits
 
-Scanned surfaces, plants and sky are from [Poly Haven](https://polyhaven.com) under CC0: see [CREDITS](act-one/assets/CREDITS.md). Sounds are generated by `gen_audio.mjs`. Made with [Godot](https://godotengine.org), and written with Claude.
+Scanned surfaces, plants and sky are from [Poly Haven](https://polyhaven.com) under CC0: see [CREDITS](game/CREDITS.md). Sounds are generated by `gen_audio.mjs`. Made with [Godot](https://godotengine.org), and written with Claude.
 
 No licence has been chosen for the code yet, so by default others may look at it but not reuse it.
