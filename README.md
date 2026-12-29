@@ -1,12 +1,12 @@
 # My Brother's Keeper
 
-A first-person exploration and puzzle game, made with Godot 4.8. What's here is a playable demo of act one, about 15-20 minutes long (an estimate).
+A first-person exploration and puzzle game, made with Godot 4.8. What's here is a playable demo of acts one and two. Act one takes about 15-20 minutes (an estimate). Act two is newer and has no story in it yet.
 
 You wake in a workshop above a strange valley. On the bench is a broken tabletop landscape. Repair it, and see what happens outside.
 
 > **Spoiler warning.** Play the demo before opening `docs/` or the code. Both give away the ending.
 
-The game still calls itself "Act One" on its title screen. "My Brother's Keeper" is the working title.
+"My Brother's Keeper" is the working title. The project, its folder and its save folder are still called "Act One".
 
 ## Play it (Windows)
 
@@ -87,6 +87,7 @@ There is no build step. Godot runs the project directly, and `F5` in the editor 
 | `act-one/game.gd` | Rules, progress and the reveal |
 | `act-one/land/` | The valley, ridges, stonework, plants, and both looks |
 | `act-one/places/` | The workshop, buildings outside, Deep Works, lifts and cables |
+| `act-one/ascent/` | Act two: its rules, places and both looks |
 | `act-one/shared/` | Player, menus and prompts, saving, sound, building helpers |
 | `act-one/tests/` | The automated player and its checks |
 | `act-one/assets/` | Scanned surfaces and plants, and lighter versions in `baked/` |
@@ -96,7 +97,7 @@ There is no build step. Godot runs the project directly, and `F5` in the editor 
 
 `tools/`, `shots/` and `.godot/` are created on your computer and are not stored in Git.
 
-**Test it.** An automated player can finish the whole act. In Git Bash:
+**Test it.** An automated player can finish the whole of act one, and each part of act two. In Git Bash:
 
 ```bash
 EXTRA=--look=new SPEED=2 LIMIT=420 bash scripts/test.sh game:full

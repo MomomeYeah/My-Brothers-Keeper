@@ -21,10 +21,12 @@ func _clear() -> void:
 	for c in _v.get_children():
 		_v.remove_child(c)
 		c.queue_free()
+	_v.custom_minimum_size.y = 0
+	_v.reset_size(); _v.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 
 func _main() -> void:
 	_clear()
-	_l("Act One", 64, Color.WHITE)
+	_l("My Brother's Keeper", 64, Color.WHITE)
 	_l("Someone has to look after the valley.", 24, Color(1, 1, 1, 0.55))
 	if Save.exists(): _b("Continue", func():
 		if not Save.restore(): Save.s = Save.fresh()
@@ -43,14 +45,36 @@ func _confirm() -> void:
 	_b("Start again", _new)
 	_b("Keep my progress", _main)
 
+## Each act opens to show its chapters, and closes the other.
+const ACTS := [["Act one", ["1   The Workshop", "2   Across the Hollow", "3   The Deep Works", "4   The Centre Piece"]],
+	["Act two", ["1   The First Lever", "2   The Lower Pipe", "3   The Upper Pipe", "4   The Last Pipe", "5   The Last Lever", "6   Across"]]]
+
 func _chapters() -> void:
 	_clear()
+	_v.custom_minimum_size.y = 730                          # room for the longest list, so that nothing you have clicked moves
 	_l("Chapters", 44, Color.WHITE)
 	_l("For testing. These skip ahead, replace your saved progress and spoil what comes before.", 20, Color(1, 1, 1, 0.55))
-	for q in [["1   The Workshop", 0], ["2   Across the Hollow", 1], ["3   The Deep Works", 2], ["4   The Centre Piece", 3]]:
-		_b(q[0], func():
-			Save.chapter(q[1])
-			_go())
+	var lists := []; var arrows := []
+	for a in ACTS.size():
+		var head := _b(ACTS[a][0], func():
+			for i in lists.size():
+				lists[i].visible = i == a and not lists[i].visible
+				arrows[i].rotation = PI / 2 if lists[i].visible else 0.0)
+		var arrow := Polygon2D.new()
+		arrow.polygon = PackedVector2Array([Vector2(-6, -9), Vector2(8, 0), Vector2(-6, 9)])
+		arrow.color = Color(1, 1, 1, 0.75); arrow.position = Vector2(34, 33)
+		head.add_child(arrow); arrows.append(arrow)
+		var inset := MarginContainer.new()
+		for side in ["margin_left", "margin_right"]: inset.add_theme_constant_override(side, 50)
+		var list := VBoxContainer.new()
+		list.add_theme_constant_override("separation", 6)
+		inset.add_child(list); inset.hide()
+		_v.add_child(inset); lists.append(inset)
+		for i in ACTS[a][1].size():
+			_b(ACTS[a][1][i], func():
+				if a == 0: Save.chapter(i)
+				else: Save.climb(i - 1)
+				_go(), list, 24, 48)
 	_b("Back", _main)
 
 func _new() -> void:
@@ -62,15 +86,16 @@ func _go() -> void:
 	_l("...", 44, Color(1, 1, 1, 0.6))
 	await get_tree().process_frame
 	await get_tree().process_frame
-	get_tree().change_scene_to_file("res://game.tscn")
+	get_tree().change_scene_to_file(Save.scene())
 
-func _b(t: String, f: Callable) -> void:
+func _b(t: String, f: Callable, on: Control = _v, font := 30, tall := 66) -> Button:
 	var b := Button.new()
 	b.text = t
-	b.add_theme_font_size_override("font_size", 30)
-	b.custom_minimum_size.y = 66
+	b.add_theme_font_size_override("font_size", font)
+	b.custom_minimum_size.y = tall
 	b.pressed.connect(f)
-	_v.add_child(b)
+	on.add_child(b)
+	return b
 
 func _l(t: String, s: int, c: Color) -> void:
 	var l := Label.new()

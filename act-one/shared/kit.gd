@@ -58,8 +58,9 @@ static func proud(s: Vector3) -> Vector3:
 	return s if minf(s.x, minf(s.y, s.z)) < 0.1 else s + Vector3.ONE * 0.0016 * (1 + _count % 16)
 
 static func box(parent: Node3D, size: Vector3, pos: Vector3, m: Material, solid := true, rot := Vector3.ZERO) -> Node3D:
-	var bm := BoxMesh.new()
-	bm.size = proud(size)
+	var bm: Mesh
+	if Batch.bevel: bm = Batch.slab(proud(size))
+	else: bm = BoxMesh.new(); bm.size = proud(size)
 	var s: BoxShape3D = null
 	if solid:
 		s = BoxShape3D.new()

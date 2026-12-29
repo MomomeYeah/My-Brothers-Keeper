@@ -49,9 +49,9 @@ Picking things up isn't counted, and fitting a piece is. A search of every possi
 
 Nothing of the production line or the way to it can be seen until step 1 has made the hall dark.
 
-1. The last lever stands alone, in front of the heart. Pulling it sends all the heart's metal across the floor under your feet to the other side of the platform, and the hall goes dark.
-2. There is only enough metal for a short stretch of bridge. As you walk, the section behind you melts and runs ahead to become the next one, with one deep bell note. Two rails slide out ahead of it. The production line lights up while you are still about 30 m from it, so that you can see there is somewhere to go.
-3. The bridge ends at a production line, and the metal runs on into it. You walk past the stages in order: empty moulds, glowing castings, bare figures, hoods being lowered over them, and finished ones hanging from hooks with their heads down.
+1. A carriage waits at the edge of the platform, with the last lever on it. Pulling it shuts the gates behind you. All the heart's metal runs past both sides of the platform into the rails, and the hall goes dark.
+2. There is only enough metal for a short stretch of rail. It forms, glowing, 16 m ahead of the carriage, is hard by the time the wheels reach it, and melts behind to run forward again. You ride for 22 seconds round one long bend, free to walk about, fenced on every side. The production line lights up while you are still about 45 m from it.
+3. The front gate opens at a production line, and the metal runs on into it. You walk past the stages in order: empty moulds, glowing castings, bare figures, hoods being lowered over them, and finished ones hanging from hooks with their heads down.
 4. Once you are among the finished ones, the light runs down the ribs, and they are racked all round the chest.
 
 **Everything faces along the line, never at the player.** That, and the hooks, are what make them look manufactured. Beside the line they are life-size. On the walls they grow with distance, up to four times life-size, so that they don't turn to specks.
@@ -103,6 +103,21 @@ Nothing of the production line or the way to it can be seen until step 1 has mad
 | The spine is still a bit subtle | Segments nearly twice as wide, and metal glowing between them. The big pipe above the heart no longer hides it. It climbs with each level, past the heart and overhead |
 | At the end of the last bridge it looked as if you couldn't go on | The production line lights up before you reach it |
 | The bell notes on the last bridge were too loud | Quieter |
+
+## In the main game
+
+*29 December 2026.* The fourth version had no more notes, and is now act two of the game, in `act-one/ascent/`. The puzzles are unchanged. Progress is saved on reaching each level, the last lever and the production line; a half-finished puzzle starts afresh. The jump keys are gone: use **Chapters > Act two** on the menu.
+
+**Notes from playing it in the main game.** The owner is very happy with the realistic look.
+
+| Note | Change |
+|---|---|
+| More floating sparks, most of all in the dark start | Over twice as many when the hall is dark, and somewhat more once it is lit. Realistic look only |
+| The gates look less real than the rest | The swinging ones hang on strap hinges from proper posts, with a brace and a latch. The barred doors on levels two and three are wound up on cables, between channels, instead of sliding through their own beam |
+| At the end the metal on the breastbone flows upwards | It flows down when the light comes down. It still flows up while it climbs with you |
+| Jump to the parts of act two from the chapter list | Act one and Act two each open to show their parts |
+| A sprinting player outran the last bridge, and several sections appeared at once. Crossing it also didn't feel as cool as the owner had imagined | A carriage carries you instead, so the game sets the pace. The owner is very happy with it |
+| The metal across the floor from the last lever looked odd: it had no channel, and nobody wants to stand on molten metal | None crosses the floor. It runs in pipes on both sides, into the rails |
 
 ## In the prototype
 

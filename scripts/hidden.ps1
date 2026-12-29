@@ -33,4 +33,8 @@ public static class Hidden {
   }
 }
 '@
+# Whatever is started gets the same limits: two processor cores out of all of them, and a low priority. Heavy tests have crashed the computer.
+$me = Get-Process -Id $PID
+$me.PriorityClass = 'BelowNormal'
+if ([Environment]::ProcessorCount -ge 8) { $me.ProcessorAffinity = [IntPtr]0xF0 }
 exit [Hidden]::Run((($args | ForEach-Object { '"' + ($_ -replace '(\\*)"', '$1$1\"' -replace '(\\+)$', '$1$1') + '"' }) -join ' '))

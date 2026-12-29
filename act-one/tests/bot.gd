@@ -30,12 +30,28 @@ func _ready() -> void:
 	elif which == "menu":
 		await wait(1.0)
 		await shot("menu")
+		var m := get_tree().current_scene
+		check(button(m, "Chapters") != null, "the menu is there")
+		m._chapters(); await wait(0.2); await shot("menu_chapters")
+		var act_at := button(m, "Act one").global_position
+		check(not button(m, "1   The Workshop").is_visible_in_tree() and not button(m, "6   Across").is_visible_in_tree(), "both acts start closed")
+		for q in [["Act one", ["1   The Workshop", "4   The Centre Piece", "Act two", "Back"], "6   Across"], ["Act two", ["1   The First Lever", "6   Across", "Act one", "Back"], "1   The Workshop"]]:
+			await click(button(m, q[0])); await wait(0.2); await shot("menu_" + q[0].to_lower().replace(" ", "_"))
+			for t in q[1]:
+				var r := button(m, t).get_global_rect()
+				check(button(m, t).is_visible_in_tree() and r.position.y > 0 and r.end.y < get_viewport().get_visible_rect().size.y, "%s open: '%s' shows and fits" % [q[0], t])
+			check(not button(m, q[2]).is_visible_in_tree(), "and the other act is closed")
+		check(button(m, "Act one").global_position == act_at, "nothing above has moved")
+		await click(button(m, "Act two")); check(not button(m, "6   Across").is_visible_in_tree(), "clicking it again closes it")
+		await click(button(m, "Act two")); await click(button(m, "3   The Upper Pipe")); await wait(0.1)
+		check(Save.s.act == 2 and Save.s.stop == 1, "a stage starts in the right place")
 	else:
 		Engine.time_scale = speed
 		Engine.physics_ticks_per_second = int(120 * speed)
 		Engine.max_physics_steps_per_frame = 32
 		Save.chapter({"2": 1, "3": 1, "4": 2, "5": 3, "7": 1, "8": 2, "9": 2, "holes": 2, "flick": 2, "look2": 1, "look4": 2, "look5": 3, "craft": 2, "topple": 1, "cost": 2, "who": 2, "spools": 2, "steady_ridge": 2, "litter": 2, "climb0": 2, "climb1": 2, "climb2": 2, "climb3": 2, "flanks": 2, "steady_north": 2, "steady_nw": 2, "steady_between": 2, "steady_west": 2, "steady_home": 2, "peaks": 2, "home": 2, "eaves": 2, "eaves0": 2, "eaves1": 2, "eaves2": 2, "ropes": 2, "carry": 2, "beam": 2, "thumb": 3, "fist": 3, "lock": 2, "sill0": 2, "sill1": 2, "hop0": 2, "hop1": 2, "hop2": 2, "hop3": 2, "meadow": 2, "noise6": 0}.get(part, 0))
-		get_tree().change_scene_to_file("res://game.tscn")
+		if which == "ascent": Save.climb(-1)
+		get_tree().change_scene_to_file(Save.scene())
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var s = load("res://tests/bot_%s.gd" % which).new()
@@ -135,6 +151,7 @@ func _input_test() -> void:
 	active = false
 	await wait(0.6)
 	await click(button(get_tree().current_scene, "Chapters")); await shot("chapters")
+	await click(button(get_tree().current_scene, "Act one")); await wait(0.2)
 	await click(button(get_tree().current_scene, "1   The Workshop"))
 	await wait(6.0)
 	check(get_tree().current_scene.name == "Game", "menu starts the game")

@@ -10,12 +10,13 @@ EXTRA=--look=new bash scripts/test.sh input:1 menu:1                   # real ke
 NOWINDOW=1 SPEED=2 bash scripts/test.sh game:fist game:lock            # checks that need no window
 ```
 
-Everything named in one command runs **at the same time**. Two to four is comfortable; more slows the frames enough to upset the timing. Pictures and logs go to `shots/act-one`.
+Everything named in one command runs **one after another**, with a rest between. Hidden runs are held to 30 frames a second, two processor cores and a low priority, because four copies loading the realistic look at once crashed the computer. **Never run two of these commands at the same time**, and allow for them taking longer. `SHOW=1` and `--big` lift the limits, so use those for one test at a time. Pictures and logs go to `shots/act-one`.
 
 | Setting | Means |
 |---|---|
 | `EXTRA=--look=new` or `--look=old` | Which look to test |
 | `SPEED=2` | Game speed |
+| `REST=5` | Seconds of rest after each run |
 | `LIMIT=110` | Seconds before a run is stopped. A run that shows FAILED with no failed check probably hit this, but look before assuming so |
 | `NOWINDOW=1` | No window. Not for checks that take pictures |
 | `SOUND=1` | Let the sound be heard. Silent otherwise |
@@ -52,9 +53,24 @@ Everything named in one command runs **at the same time**. Two to four is comfor
 | `marks` | From the start, the note under the tally marks can be reached and read |
 | `joins`, `notes`, `cog`, `ropes`, `beam`, `thumb`, `meadow`, `peaks`, `home`, `flanks`, `craft` | Pictures to look at. They don't judge anything |
 
+**Act two** has the same names here as in its prototype. Put `ascent:` first:
+
+| Name | Checks |
+|---|---|
+| `1` | The search for dead ends |
+| `2`, `3`, `4` | The three levels, played for real |
+| `5`, `6` | The last lever and the ride, running and jumping at the fences all the way; the production line and the racks |
+| `7`, `8` | Running and jumping at the end of every bridge, round the last stop and on the waiting carriage |
+| `9` | What must be refused |
+| `all` | The whole act by the levers alone, at four times the speed |
+| `resume` | From act one's last card into act two, and Continue from every saved place |
+| `switch` | F2 partway up, there and back |
+| `look` | Pictures of the shaft, heart, breastbone, spine, moulds, gates, barred doors and the carriage |
+| `bench` | Frame rate with every figure lit. Run it alone |
+
 `bash scripts/sheet.sh NAME shot,shot` joins pictures into `shots/act-one/NAME.png`. Leave `game_` off the shot names. The prototypes have their own runner, `scripts/test_prototypes.sh`.
 
-**The act two tests** are prototypes too, and share the hall in `prototypes/forge`. Run up to four at once:
+**The act two tests** are prototypes too, and share the hall in `prototypes/forge`:
 
 | Name | Checks |
 |---|---|
@@ -87,7 +103,7 @@ The results are stored in Git, so you only need these after changing how somethi
 
 | What | How |
 |---|---|
-| Sounds | `node act-one/gen_audio.mjs act-one/audio`. It also writes six that only the prototypes use; delete those |
+| Sounds | `node act-one/gen_audio.mjs act-one/audio`. It also writes five that only the prototypes use; delete those |
 | The original scans, including the 74 MB fir left out of Git | `node scripts/get_assets.mjs` |
 | Trees, grass and sky | Get the scans, then `node scripts/slim_trees.mjs`, then run the scene `res://tests/bake.tscn` |
 | Mountains | Run `res://tests/bake_mountains.tscn` after changing `Outside.mountains()` |
@@ -110,6 +126,7 @@ bash scripts/hidden.sh tools/godot/Godot_v4.8-stable_win64_console.exe --path ac
 - **Two surfaces in exactly the same plane flicker.** `Kit.proud()` avoids it.
 - **Depth is not a place.** Falling off the valley gets as low as the Deep Works. Ask `Works.holds()` whether someone is underground, never `y` alone.
 - **Godot's own settings can't keep a window out of the way.** `--windowed` still opens full screen for a moment, an off-screen `--position` is moved back, and `no_focus` still takes focus sometimes as the game opens. Hence the second desktop.
+- **A mesh without colours is white alone, but black once joined to one that has them.** In act two only robes may use `COLOR.r`. The spine went dark because of this.
 - **`:=` needs a typed right-hand side** in GDScript.
 - **A script that fails to load can look like a pass**, so the runner fails on any script error.
 - **The table, the valley and the far hill are one `Valley` class** built three times. A change to one changes all of them.

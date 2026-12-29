@@ -11,6 +11,8 @@ var ray: RayCast3D
 var target: Node = null
 var frozen := false
 var step_sound := "step_stone"
+var step_sounds: Array = []                    # several to pick from, instead of step_sound
+var step_db := -20.0
 var respawn := Vector3.ZERO
 var kill_y := -20.0
 var bot_dir := Vector3.ZERO
@@ -115,7 +117,7 @@ func _physics_process(dt: float) -> void:
 		_bob += sp * dt * 3.6
 		if _stride > (2.7 if fast else 1.9):
 			_stride = 0.0
-			Sfx.play(step_sound, -20.0, randf_range(0.85, 1.15))
+			Sfx.play(step_sound if step_sounds.is_empty() else step_sounds.pick_random(), step_db, randf_range(0.85, 1.15))
 	if global_position.y < kill_y:
 		global_position = respawn
 		velocity = Vector3.ZERO

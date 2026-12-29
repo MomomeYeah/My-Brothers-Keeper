@@ -31,6 +31,7 @@
 
 - The hand stays partly unfurled, just as act one leaves it now.
 - If there is a console, using it could be what makes the hand carry the player to the next act.
+- Step on, pull a lever and be carried could become a pattern between acts, like the carriage at the end of act two (the owner's idea). Claude's proposal: let the hand do the carrying here and keep rails for inside the chest, so that each journey feels different.
 
 **To settle when it's designed:**
 
@@ -139,7 +140,7 @@ Before the hidden truth was settled, the first idea was that a disaster broke th
 
 The Climb has all of these except the figures. The Ascent has changed some of them since: tanks now show how much metal is left.
 
-**The Ascent is finished as a prototype.** The owner had no more notes on the fourth version, and asked for it to be brought into the main game with a simple look and a realistic one. See the [puzzles](act-two-puzzles.md).
+**The Ascent is now act two of the main game**, with a simple look and a realistic one. The owner has played it and is very happy with the realistic look. Still to come: the story, the real way in from act one, what the model is finally for, and how the figures finally look. See the [puzzles](act-two-puzzles.md).
 
 ### Act two: how big (decided: 300 m)
 
@@ -159,6 +160,10 @@ In The Climb, keys 1, 2 and 3 switch the heart between about 45, 150 and 300 m t
 - **Standing on what you move.** Raise something from the table, then cross it.
 - **Permanent consequences** for optional secrets, used rarely.
 - **Collectibles.**
+- **A speedrun timer** (the owner's idea, 29 December 2026). Not designed.
+  - A setting with three choices: off, shown only when an act is finished, or always on screen.
+  - Two times: **total time** by the clock on the wall, and **in-game time**, which leaves out things like loading and cutscenes.
+  - To settle: whether pausing counts, which moments count as cutscenes when the player can still move, and that starting from a chapter shouldn't count as a full run.
 - **Gamepad support.**
 - **Light-beam puzzles**, from Behind the Wall. Considered for act two and kept for a later act.
 - **Humour.** Behind the Wall's was liked. Whether it fits this game is undecided.
@@ -173,6 +178,7 @@ In The Climb, keys 1, 2 and 3 switch the heart between about 45, 150 and 300 m t
 
 ## Known rough edges
 
+- **Act two's speed:** 80-93 frames a second in the realistic look with every figure lit, at 4587x1920 on an RTX 5080. About 400 in the simple look.
 - **Speed:** 84-97 frames a second outdoors at 3440x1440 on an RTX 5080, below the original target of 120.
 - **Shimmer:** fine detail shimmers slightly from the top of the ridges.
 - **Light near the west gap:** the `steady_west` check fails narrowly (4.4% of points change, and the limit is 4%).

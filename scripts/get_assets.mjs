@@ -1,8 +1,9 @@
 // usage: node scripts/get_assets.mjs     Files already there are checked, not fetched again.
-// Fetches the 14 CC0 assets from Poly Haven into act-one/assets, one folder each, and checks every file's md5.
+// Fetches the 20 CC0 assets from Poly Haven into act-one/assets, one folder each, and checks every file's md5.
 import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
 const root = process.argv[2] ?? path.join(import.meta.dirname, "../act-one/assets"), UA = { headers: { 'User-Agent': 'asset-browser/1.0' } };
-const T = ['aerial_grass_rock','forest_ground_04','rock_face_03','brown_mud_03','castle_wall_slates','stone_tiles_02','weathered_brown_planks'];
+const T = ['aerial_grass_rock','forest_ground_04','rock_face_03','brown_mud_03','castle_wall_slates','stone_tiles_02','weathered_brown_planks',
+  'metal_plate','metal_plate_02','blue_metal_plate','rust_coarse_01','plaster_grey_04','hessian_380'];      // act two
 const M = { fir_sapling_medium:'1k', grass_medium_01:'1k', grass_medium_02:'2k', fern_02:'1k', rock_moss_set_01:'2k', boulder_01:'1k' };
 const H = ['kloofendal_48d_partly_cloudy_puresky'];
 const jobs = [];

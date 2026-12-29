@@ -1,4 +1,4 @@
-// Synthesises every sound in the prototypes. Usage: node gen_audio.mjs <outdir>
+// Synthesises every sound in the game. Usage: node gen_audio.mjs <outdir>
 import fs from 'fs'; import path from 'path';
 const R=44100,out=process.argv[2],T=2*Math.PI;let seed=7;
 const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2147483648-1};
@@ -60,3 +60,18 @@ save('breath',mul(mix(lp(lp(noise(11),t=>140+160*Math.sin(Math.PI*t/11)**2),700)
 save('water',seam(mul(hp(lp(noise(9),1500),260),t=>.6+.25*Math.sin(T*t/4.1)+.15*Math.sin(T*t/1.7)),1.5),.35);
 // something flat put into shallow water: one soft slap and nothing after it
 save('splash',verb(mul(hp(lp(lp(noise(.7),t=>500+2600*Math.exp(-t*9)),3200),140),t=>Math.min(1,t*70)*Math.exp(-t*8.5)),.4,.15),.5);
+// Act two, first heard in its prototypes. The seeds keep them exactly as they were chosen there.
+seed=4118836502;
+save('sizzle',mul(hp(noise(2.6),1800),t=>Math.min(1,t)*Math.min(1,(2.6-t)*8)*(.5+.5*Math.abs(rnd()))),.4);
+seed=1377358318;
+// a heart of iron: two low thuds, the second shorter, and a faint ring as they fade
+{const thud=(at,f,k,g)=>{const b=buf(2.6);for(let i=Math.round(at*R);i<b.length;i++){const t=i/R-at,p=T*(f*t+16*(1-Math.exp(-t*26))/26);b[i]=g*Math.min(1,t*160)*(Math.sin(p)+.32*Math.sin(2*p)*Math.exp(-t*9)+.12*Math.sin(3*p)*Math.exp(-t*16))*Math.exp(-t*k)}return b};
+const skin=at=>{const b=buf(2.6);for(let i=Math.round(at*R);i<b.length;i++){const t=i/R-at;b[i]=rnd()*Math.min(1,t*200)*Math.exp(-t*30)}return lp(lp(b,170),170)};
+const ring=make(2.6,t=>[91,137,206,311].reduce((a,f,i)=>a+Math.sin(T*f*t+i)*Math.exp(-t*(1.7+i*.7)),0)*.035*Math.min(1,t*12));
+save('heartbeat',verb(mix(thud(0,43,7.5,1),mul(skin(0),()=>1.6),thud(.38,50,10,.62),mul(skin(.38),()=>.9),ring),2.2,.28),.95)}
+// quiet steps on iron: soft heel, softer toe, a trace of the plate
+[[331,612],[287,701],[374,557],[309,655]].forEach((q,n)=>save('step_iron_'+n,verb(mix(lp(lp(mul(noise(.3),t=>Math.min(1,t*250)*Math.exp(-t*42)+.45*(t>.075?Math.exp(-(t-.075)*55):0)),620),900),make(.3,t=>.5*Math.sin(T*74*t)*Math.exp(-t*40)*Math.min(1,t*200)*.35),make(.3,t=>q.reduce((a,f,i)=>a+Math.sin(T*f*t+n)*Math.exp(-t*(24+i*12)),0)*.018*Math.min(1,t*300))),.35,.16),.35));
+// a huge bell, struck softly: each section of the last bridge
+save('toll',verb(make(5.5,t=>[[49,1,.55],[98,.9,.7],[117,.5,.9],[147,.35,1.3],[196,.3,1.6],[261,.12,2.6]].reduce((a,[f,g,k],i)=>a+g*(Math.sin(T*f*t)+.5*Math.sin(T*(f+.35)*t+i))*Math.exp(-t*k),0)*Math.min(1,t*70)+.7*Math.sin(T*36*t)*Math.exp(-t*5)),4,.4),.9);
+// something as big as a house settling into its socket: a slow heave, and iron that hums afterwards
+save('seat',verb(mix(make(4.5,t=>1.5*Math.sin(T*(27*t+26*(1-Math.exp(-t*5))/5))*Math.exp(-t*1.7)*Math.min(1,t*50)),mul(lp(lp(noise(4.5),t=>45+320*Math.exp(-t*5)),260),t=>2.2*Math.exp(-t*2.2)*Math.min(1,t*30)),make(4.5,t=>[61,92,134,187].reduce((a,f,i)=>a+Math.sin(T*f*t+i)*Math.exp(-t*(.9+i*.5)),0)*.2*Math.min(1,t*20))),4,.45),.95);

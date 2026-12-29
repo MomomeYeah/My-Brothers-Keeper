@@ -695,7 +695,8 @@ func reveal() -> void:
 	Sfx.loop("wind", -14.0, 4.0)
 	shop.shut(false)
 	await _wait(14.0)
-	HUD.end_card("End of act one", "One more hill out there has never moved.\n\nWhen did you first suspect?", Color(0.03, 0.035, 0.04))
+	Save.s.act = 2; Save.s.stop = -1; Save.s.worked = 0; keep()                 # from here on, Continue opens act two
+	HUD.end_card("End of act one", "One more hill out there has never moved.\n\nWhen did you first suspect?", Color(0.03, 0.035, 0.04), true)
 
 # ------------------------------------------------------------ every frame
 

@@ -80,7 +80,7 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 | **The next prototype, The Ascent, includes the reveal of the rows, and no story** | To judge scale and feeling first. See the [puzzle proposal](act-two-puzzles.md) |
 | **Each pour of metal has its own tank.** One on the first level, two on the second, three on the third | The owner couldn't tell from the flowing metal how many bridges were possible, and the limit seemed to change |
 | **No switching which side the metal flows to** | It was confusing. A bridge should melt from anywhere, and with switching that could leave you stranded |
-| **The last lever has a stop of its own**, and the last bridge moves along with you in sections | Neither the lever nor the melting bridge explained itself |
+| **A carriage on rails takes you from the last lever to the production line** (29 December 2026). The lever is on board. The rails form just ahead of it and melt behind | It replaced a bridge that moved along with you, which a sprinting player outran. The carriage can go anywhere, so the line can be moved by changing its path. Also considered: a bridge of much smaller sections, and a carriage on finished rails, which would have lost the idea that there is only enough metal for a short stretch |
 | **A wheel spot is always beside the door it opens, and the wheel stays there** | When they were at opposite ends of a level, nothing showed that they belonged together. See the [puzzles](act-two-puzzles.md) |
 | **Levers stand on platforms, and only where they are some use** | Some stood between platforms, which looked odd, and one did nothing helpful |
 | **The platforms hang from an open shaft** that the rising platform climbs | Beams from the chest walls looked wrong, and floating would look odd |
@@ -89,13 +89,16 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 | **Figures are life-size nearby and larger far away** | Life-size felt right close by but was only smudges on the far walls |
 | **The puzzles in The Ascent are settled** | The owner is happy with how they play out in the third version |
 | No beams of light in this act | Kept for a later one |
+| **The Ascent is act two of the game** (29 December 2026) | The owner had no more notes on the fourth version. The prototype stays as it was, for reference |
+| **Two looks, as in act one:** the simple one is the prototype, the realistic one uses scanned surfaces | Asked for by the owner. F2 and the saved setting are shared with act one |
+| For now, act one's last card has a **Go on** button to act two (Claude's choice) | A stand-in. The real way there is the [next idea to look at](ideas.md#walking-on-the-clenched-hand-and-the-way-into-act-two) |
 
 Still open: how the bridges become a puzzle, the design of the wheel, whether the bridges and the model join into one loop, the heart, and how the act unfolds. Proposals are in [story](story.md#act-two-the-forge-and-the-hall).
 
 ## Look and sound
 
 - **The realistic look is the default.** F2 keeps the original for comparison.
-- It uses 14 free scanned assets from Poly Haven. Anything new to download gets agreed first.
+- It uses 20 free scanned assets from Poly Haven, six of them for act two. Anything new to download gets agreed first.
 - Realism must not cost the mood. Mystery was the first thing praised.
 - Smoothing stays on, although turning it off is 10-20 frames a second faster, because without it fine detail shimmers.
 - The falling rocks are fine as they are for now.
@@ -114,4 +117,5 @@ Still open: how the bridges become a puzzle, the design of the wheel, whether th
 - Ask before downloading anything, and before committing or pushing.
 - The repository is public, so no personal details go in it.
 - Heavy calculations run as one low-priority process with pauses, never on every core.
+- Tests run one copy of the game at a time, with limits the scripts enforce. Four at once crashed the computer.
 - Before every playthrough, `game:full` must pass. It has caught faults the smaller checks missed.
