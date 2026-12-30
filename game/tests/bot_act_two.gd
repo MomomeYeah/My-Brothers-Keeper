@@ -343,6 +343,7 @@ func _resume(b) -> void:
 	b.check(Save.fresh().act == 1, "a new game starts in act one")
 
 func _bench(b, s) -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED); Engine.max_fps = 0
 	s.start_at(4); await b.wait(0.5)
 	s.player.global_position = Vector3(0, 210.2, -178); await b.until(func(): return s.stage == "line", 5, "line")
 	s.player.global_position = Vector3(0, 210.2, -290); await b.until(func(): return s.stage == "end", 25, "all lit")

@@ -25,13 +25,23 @@ func _ready() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	DisplayServer.window_set_size(size)
 	await get_tree().process_frame
-	if which == "input":
+	if which not in ["settings", "crash"]: Save.opts.preset = "high"
+	if which == "settings":
+		await _settings_test()
+	elif which == "crash":
+		await _crash_test()
+	elif which == "input":
 		await _input_test()
 	elif which == "menu":
 		await wait(1.0)
 		await shot("menu")
 		var m := get_tree().current_scene
 		check(button(m, "Chapters") != null, "the menu is there")
+		var yaw: float = m._yaw; await wait(0.5)
+		check(m._view != null and m._yaw > yaw, "the view behind it turns")
+		for d in [0, 90, 180, 270]: m._yaw = deg_to_rad(d); await wait(0.1); await shot("menu_view%d" % d)
+		check(not m._look_out("res://nothing.jpg") and m._bg.material == null, "with no picture it falls back to the plain background"); await shot("menu_plain")
+		check(m._look_out(m.VIEW), "and the view comes back")
 		m._chapters(); await wait(0.2); await shot("menu_chapters")
 		var act_at := button(m, "Act one").global_position
 		check(not button(m, "1   The Workshop").is_visible_in_tree() and not button(m, "6   Across").is_visible_in_tree(), "both acts start closed")
@@ -146,6 +156,80 @@ func button(root: Node, text: String) -> Button:
 	for n in root.find_children("*", "Button", true, false):
 		if n.text == text: return n
 	return null
+
+## The player's own files, set aside while a test writes real ones.
+func _keep() -> void:
+	for f in [Save.PATH, "user://settings.cfg"]:
+		if FileAccess.file_exists(f): DirAccess.copy_absolute(f, f + ".kept")
+
+func _put_back() -> void:
+	for f in [Save.PATH, "user://settings.cfg"]:
+		if FileAccess.file_exists(f): DirAccess.remove_absolute(f)
+		if FileAccess.file_exists(f + ".kept"): DirAccess.rename_absolute(f + ".kept", f)
+
+func _fits(m: Node, what: String) -> void:
+	var r: Rect2 = m._v.get_global_rect()
+	check(r.position.y > 0 and r.end.y < get_viewport().get_visible_rect().size.y, what + " fits on screen")
+
+## The question before the first world, the settings page, and what Low really turns off.
+func _settings_test() -> void:
+	_keep()
+	active = false
+	Save.opts.preset = ""
+	await wait(0.6)
+	var m := get_tree().current_scene
+	await click(button(m, "New game"))
+	if button(m, "Start again"): await click(button(m, "Start again"))
+	await wait(0.2)
+	var low: Button = null
+	for n in m.find_children("*", "Button", true, false): if n.text.begins_with("Low"): low = n
+	check(low != null and get_tree().current_scene == m, "the first game asks about graphics before loading"); await shot("ask"); _fits(m, "the question")
+	print("  adapter type %d, suggests %s" % [RenderingServer.get_video_adapter_type(), Graphics.suggested()])
+	await click(low); await wait(0.3)
+	var t := 0.0
+	while (HUD.player == null or not get_tree().current_scene.look) and t < 30.0: await wait(0.1); t += 0.1
+	var s := get_tree().current_scene
+	check(s.name == "ActOne" and not s.look.on and not s.look.built, "Low never builds the realistic look")
+	check(get_window().msaa_3d == Viewport.MSAA_DISABLED and not s.env.ssao_enabled, "and has the cheaper edges and shade")
+	check(FileAccess.file_exists(Save.MARK), "the loading mark is there at first")
+	t = 0.0
+	while FileAccess.file_exists(Save.MARK) and t < 20.0: await wait(0.2); t += 0.2
+	check(not FileAccess.file_exists(Save.MARK), "and goes once the world is running"); await shot("low")
+	HUD.to_menu(); await wait(0.6)
+	m = get_tree().current_scene
+	await click(button(m, "Settings")); await wait(0.2)
+	check(button(m, "Low").button_pressed, "Settings shows the choice"); _fits(m, "the settings page")
+	await click(button(m, "High")); await shot("page")
+	var c := ConfigFile.new()
+	check(c.load("user://settings.cfg") == OK and c.get_value("o", "preset") == "high", "High is chosen and saved")
+	Save.opts.volume = 0.3
+	HUD._pause.show()
+	check(is_equal_approx(HUD._pause.find_children("*", "HSlider", true, false)[1].value, 0.3), "the pause menu follows the settings page")
+	HUD._pause.hide()
+	await click(button(m, "Back")); check(button(m, "Settings") != null, "and back")
+	_put_back()
+	active = true
+
+## Two runs, one after the other: the first is killed while loading on High, the second must notice.
+func _crash_test() -> void:
+	active = false
+	await wait(0.6)
+	var m := get_tree().current_scene
+	if part == "1":
+		_keep()
+		Graphics.choose("high")
+		Save.s = Save.fresh(); m._go()
+		var t := 0.0
+		while not FileAccess.file_exists(Save.MARK) and t < 5.0: await get_tree().process_frame; t += 0.02
+		check(FileAccess.file_exists(Save.MARK), "marked before the world is up")
+		print("BOT crash 1: %s" % ("PASS" if fails == 0 else "FAILURES"))
+		OS.kill(OS.get_process_id())
+	else:
+		check(Save.crashed and Save.opts.preset == "low", "after a crash on High the preset is Low")
+		check(not FileAccess.file_exists(Save.MARK), "and it is noticed only once")
+		check(m.find_children("*", "Label", true, false).any(func(l): return "set to Low" in l.text), "the menu says so"); await shot("notice"); _fits(m, "the menu with the notice")
+		_put_back()
+	active = true
 
 func _input_test() -> void:
 	active = false

@@ -33,13 +33,14 @@ static func add(game: Node3D) -> ActOneLook:
 	Valley.land.shader = load("res://act_one/land/land.gdshader")
 	Valley.earth.shader = load("res://act_one/land/land.gdshader")
 	for m in [Valley.masonry, Valley.pale]: m.shader = load("res://shared/stone.gdshader")
-	if "--look=new" in OS.get_cmdline_user_args() or Save.opts.get("look", true) and not "--look=old" in OS.get_cmdline_user_args(): l.use(true)
+	l.use(Graphics.high())
 	return l
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F2 and not g.revealed:
+		if not built: Save.mark()          # building the realistic look here is as heavy as loading it
 		use(not on)
-		Save.opts.look = on; Save.store_opts()
+		Graphics.choose("high" if on else "low")
 
 static func _t(n: String, k: String) -> Texture2D: return load("res://act_one/assets/%s/%s.jpg" % [n, k])
 
@@ -420,6 +421,7 @@ func refresh() -> void:
 
 func use(v: bool) -> void:
 	on = v
+	Graphics.apply(on, g.env, get_window()); Graphics.shade(on, g.sun)
 	if on and not built: _build()
 	if not built: return
 	extra.visible = on

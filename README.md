@@ -31,11 +31,11 @@ Windows may warn about the `.cmd` files because they came from the internet. Cho
 | Q or right click | Second action, or next carried piece |
 | Esc | Pause: hint, volume, mouse speed, screen shake |
 | F11 | Full screen or window |
-| F2 | Switch between the realistic look and the original one |
+| F2 | Switch between Low and High graphics while playing |
 
 - **Chapters** on the main menu is for testing. It replaces your saved progress and spoils what comes before.
 - The game goes silent while another window is in front.
-- It is tuned for a powerful graphics card. There is no quality setting yet. If it runs slowly, F2 (the original look) is much lighter.
+- The first time you play, it asks for **Low** or **High** graphics. High is tuned for a powerful graphics card. Change it later under **Settings** on the main menu. If the game closes while loading on High, it goes to Low by itself the next time.
 - Your save and settings are in `%APPDATA%\Godot\app_userdata\My Brother's Keeper`, not in this folder. Renaming the project in `project.godot` would move that location and lose existing saves.
 
 ## Play it (Mac)
@@ -51,13 +51,13 @@ These steps are for Apple chips (M1 or later) and **have not been confirmed on a
    /Applications/Godot.app/Contents/MacOS/Godot --headless --path game --import
    ```
 
-3. Start it. This uses the lighter, original look in a small window:
+3. Start it. This uses Low graphics in a small window:
 
    ```bash
    /Applications/Godot.app/Contents/MacOS/Godot --path game --windowed --resolution 1280x720 -- --look=old
    ```
 
-If that runs smoothly, press F2 (perhaps Fn+F2) for the realistic look, which is much heavier. The controls are the same as on Windows, above.
+If that runs smoothly, press F2 (perhaps Fn+F2) for High graphics, which are much heavier. The controls are the same as on Windows, above.
 
 If Claude is helping you and you haven't played yet, tell it not to mention the story, puzzles or ending, even if it reads them in the files.
 

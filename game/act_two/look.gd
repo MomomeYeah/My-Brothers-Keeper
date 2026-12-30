@@ -33,13 +33,14 @@ static func add(game: Node3D) -> ActTwoLook:
 	var l := ActTwoLook.new()
 	l.g = game
 	game.add_child(l)
-	if "--look=new" in OS.get_cmdline_user_args() or Save.opts.get("look", true) and not "--look=old" in OS.get_cmdline_user_args(): l.use(true)
+	l.use(Graphics.high())
 	return l
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F2:
+		if not built: Save.mark()          # building the realistic look here is as heavy as loading it
 		use(not on)
-		Save.opts.look = on; Save.store_opts()
+		Graphics.choose("high" if on else "low")
 
 static func _t(n: String, k: String) -> Texture2D: return load("res://act_two/assets/%s/%s.jpg" % [n, k])
 
@@ -225,6 +226,7 @@ func _fine(kind: String) -> ArrayMesh:
 
 func use(v: bool) -> void:
 	on = v
+	Graphics.apply(on, g.hall.env, get_window())
 	if on and not built: _build()
 	if not built: return
 	extra.visible = on

@@ -7,6 +7,7 @@ Run these in Git Bash from the project folder, after `setup.cmd`. The automated 
 ```bash
 EXTRA=--look=new SPEED=2 LIMIT=420 bash scripts/test.sh act_one:full      # the whole act, a few minutes
 EXTRA=--look=new bash scripts/test.sh input:1 menu:1                   # real keyboard, mouse and menus
+bash scripts/test.sh settings:1 crash:1 crash:2                        # the graphics question, Settings, and a crash while loading
 NOWINDOW=1 SPEED=2 bash scripts/test.sh act_one:fist act_one:lock            # checks that need no window
 ```
 
@@ -14,7 +15,7 @@ Everything named in one command runs **one after another**, with a rest between.
 
 | Setting | Means |
 |---|---|
-| `EXTRA=--look=new` or `--look=old` | Which look to test |
+| `EXTRA=--look=new` or `--look=old` | Which look to test: High or Low graphics. It wins over the saved preset |
 | `SPEED=2` | Game speed |
 | `REST=5` | Seconds of rest after each run |
 | `LIMIT=110` | Seconds before a run is stopped. A run that shows FAILED with no failed check probably hit this, but look before assuming so |
@@ -34,6 +35,7 @@ Everything named in one command runs **one after another**, with a rest between.
 | `ride` | The lever, running and jumping at the railings all the way, never slowing down, the arm never stretching, going dark evenly as the hand goes in, fitting through the opening, and arriving in act two. Pictures every 3 seconds |
 | `smooth` | How smoothly the ride runs, with no pictures taken. Run it with `SPEED=1`, and read the `PACE` lines in its log. The tests are capped at 30 frames a second |
 | `hidden` | Pictures looking south from high places: neither the torso nor the arm's end may show |
+| `views`, `views_menu` | Pictures all round from places the start menu could look out from, or only from the chosen one. They don't judge anything |
 | `body` | Pictures of the torso by itself without haze, for judging its shape, and four of one pulse of light on its way in |
 | `1` to `5`, `7` to `9` | The same journey in parts. `5` is the reveal |
 | `6`, `10`, `topple` | The west trip; falling, water and saved games; the bell tower |
@@ -103,6 +105,8 @@ One check runs by itself, for the sound switching off behind another window:
 tools/godot/Godot_v4.8-stable_win64_console.exe --headless --path game res://tests/quiet.tscn
 ```
 
+**The graphics checks** have no act in front. `settings:1` answers the question with Low, checks what was built, then uses the Settings page. `crash:1` is killed on purpose while loading on High, and `crash:2` checks that the next start notices, so name both in one command, in that order. They set the save and settings aside and put them back.
+
 ## Rebuilding things
 
 The results are stored in Git, so you only need these after changing how something is made.
@@ -113,12 +117,19 @@ The results are stored in Git, so you only need these after changing how somethi
 | The original scans, including the 74 MB fir left out of Git | `node scripts/get_assets.mjs` |
 | Trees, grass and sky | Get the scans, then `node scripts/slim_trees.mjs`, then run the scene `res://tests/bake.tscn` |
 | Mountains | Run `res://tests/bake_mountains.tscn` after changing `Outside.mountains()` |
+| The start menu's view | `EXTRA="--look=new --size=2048x2048" bash scripts/test.sh act_one:views_menu`, then join the pictures as below. Do it again if the valley changes noticeably |
 | The painting and handwriting | Run `res://tests/paint.tscn` |
 
 Run a scene like this, which keeps its window hidden too:
 
 ```bash
 bash scripts/hidden.sh tools/godot/Godot_v4.8-stable_win64_console.exe --path game res://tests/bake.tscn
+```
+
+Join the start menu's pictures like this:
+
+```bash
+tools/godot/Godot_v4.8-stable_win64_console.exe --headless --path game -s tests/bake_menu.gd -- "$(cygpath -m "$PWD/shots/game")"
 ```
 
 ## Changing the reveal's movement

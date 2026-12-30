@@ -76,6 +76,7 @@ func run(b, s) -> void:
 		"smooth": b.p().global_position = Valley.at(-0.5, -2.0, 0.2); await b.wait(0.5); await smooth(b, s)
 		"hidden": await hidden(b, s)
 		"body": await body(b, s)
+		"views", "views_menu": await views(b, s, ["lake_high"] if b.part == "views_menu" else VIEWS.keys())
 		"look1", "look2", "look4", "look5": await look(b, s)
 		"full":
 			await opening(b, s); await east(b, s); await ridges(b, s); await deep(b, s); await reveal(b, s); await walk(b, s); await ride(b, s)
@@ -329,6 +330,29 @@ func hidden(b, s) -> void:
 	var k := 0
 	for q in [Vector3(-14, 2, 44), Vector3(0, 3, -5), Vector3(-73, 13, 39), Vector3(70, 12, -72), Vector3(0, 60, -130), Vector3(60, 50, -130), Vector3(-90, 45, -10), Vector3(-26, 16, 73)]:
 		b.p().global_position = q; b.face(Vector3(0, 10, 300)); await b.wait(1.0); await b.shot("hd%d" % k); k += 1
+
+## Places the start menu could look out from. Six square pictures each, one for every side of a box round the camera.
+## views_menu takes only the chosen one, for tests/bake_menu.gd. Run with EXTRA="--look=new --size=2048x2048". The height is above the ground, or above the lake where that is higher.
+const VIEWS := {"lake": [0, 10, 2.0], "lake_high": [0, 25, 15.0], "shore": [-34, 64, 2.2], "workshop": [0, 79.3, 0.0], "east": [62, -18, 3.0], "bell": [-108, -40, 3.0], "ridge": [-66, -110, 2.5]}
+func views(b, s, which: Array) -> void:
+	var p: Player = b.p()
+	p.set_physics_process(false); p.frozen = true; HUD.hide()
+	for n in p.find_children("*", "MeshInstance3D", true, false): n.hide()      # no shadow of a player
+	p.cam.fov = 90; p.rotation = Vector3.ZERO
+	await b.wait(4.0)
+	for k in which:
+		var v: Array = VIEWS[k]
+		var y := 21.65
+		if k != "workshop":
+			var q := PhysicsRayQueryParameters3D.create(Vector3(v[0], 150, v[1]), Vector3(v[0], -60, v[1]), 1)
+			var hit: Dictionary = p.get_world_3d().direct_space_state.intersect_ray(q)
+			b.check(not hit.is_empty(), "%s: there is ground below" % k)
+			y = maxf(hit.position.y if hit else 0.0, Valley.WATER) + v[2]
+		p.global_position = Vector3(v[0], y - p.cam.position.y, v[1]); print("  view  ", k, "  ", p.cam.global_position)
+		await b.wait(3.0)
+		for f in [["n", 0.0, 0.0], ["w", PI / 2, 0.0], ["s", PI, 0.0], ["e", -PI / 2, 0.0], ["u", 0.0, PI / 2], ["d", 0.0, -PI / 2]]:
+			p.rotation.y = f[1]; p.cam.rotation.x = f[2]
+			await b.wait(0.7); await b.shot("view_%s_%s" % [k, f[0]])
 
 ## The body by itself, from in front, with the haze gone. For judging its shape.
 func body(b, s) -> void:

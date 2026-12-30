@@ -8,7 +8,7 @@
 
 **More to discover under the water (idea).** See [below](#something-under-the-water-and-more-to-find).
 
-**A medium graphics setting (likely next).** Keep the realistic surfaces but cut the heaviest effects and plants, for computers like an M1 Mac. The realistic look draws 40-57 million triangles a frame outdoors. Not started, and it may still not be enough for an M1.
+**A medium graphics setting (likely next).** It would sit between Low and High in `shared/graphics.gd`, the question and Settings. Keep the realistic surfaces but cut the heaviest effects and plants, for computers like an M1 Mac. The realistic look draws 40-57 million triangles a frame outdoors. Not started, and it may still not be enough for an M1.
 
 - **Measure before and after each change**, with `bench` for act one (see [testing](testing.md)) and the same views each time. None of the gains below has been measured.
 - **Things to try (Claude's suggestions, best first).** Culling to the view already works, and the grass, trees and stones are split into pieces for it.
@@ -170,6 +170,7 @@ In The Climb, keys 1, 2 and 3 switch the heart between about 45, 150 and 300 m t
   - A setting with three choices: off, shown only when an act is finished, or always on screen.
   - Two times: **total time** by the clock on the wall, and **in-game time**, which leaves out things like loading and cutscenes.
   - To settle: whether pausing counts, which moments count as cutscenes when the player can still move, and that starting from a chapter shouldn't count as a full run.
+- **A start menu that follows the player's progress** (the owner's idea, 30 December 2026). The scene behind the start menu comes from whichever act the player is currently on. The first version shows only act one.
 - **Gamepad support.**
 - **Light-beam puzzles**, from Behind the Wall. Considered for act two and kept for a later act.
 - **Humour.** Behind the Wall's was liked. Whether it fits this game is undecided.
@@ -185,6 +186,7 @@ In The Climb, keys 1, 2 and 3 switch the heart between about 45, 150 and 300 m t
 ## Known rough edges
 
 - **Act two's speed:** 80-93 frames a second in the realistic look with every figure lit, at 4587x1920 on an RTX 5080. About 400 in the simple look.
+- **Low may still be heavy for a weak computer.** In act one it draws 6-18 million triangles a frame (High: 25-55 million), mostly land and grass. On an RTX 5080 at 1600x900 it runs at 295-362 frames a second, against 123-227 on High. It has not been tried on a weak computer. Thinning the grass would be the next step.
 - **Speed:** 84-97 frames a second outdoors at 3440x1440 on an RTX 5080, below the original target of 120.
 - **Shimmer:** fine detail shimmers slightly from the top of the ridges.
 - **Light near the west gap:** the `steady_west` check fails narrowly (4.4% of points change, and the limit is 4%).

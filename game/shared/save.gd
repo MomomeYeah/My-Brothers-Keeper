@@ -4,7 +4,10 @@ const PATH := "user://save.json"
 const LOOSE := [1, 3, 0, 2]      # where the ridges lie before anyone repairs them, west to east
 
 var s := {}
-var opts := {"sens": 0.0022, "volume": 0.9, "shake": true, "look": true}
+var opts := {"sens": 0.0022, "volume": 0.9, "shake": true, "preset": ""}      # preset: "low", "high", or "" until the player has been asked
+const MARK := "user://loading"   # there only while a world loads. Still there at the next start: the game never got through it
+var crashed := false             # High did not get through loading last time, so it is Low now
+var _settled := -1.0             # how long the new world has been running; -1 when nothing is loading
 
 func _ready() -> void:
 	s = fresh()
@@ -12,6 +15,34 @@ func _ready() -> void:
 	if c.load("user://settings.cfg") == OK:
 		for k in opts: opts[k] = c.get_value("o", k, opts[k])
 	apply_volume()
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if FileAccess.file_exists(MARK):
+		unmark()
+		if opts.preset == "high":
+			opts.preset = "low"; crashed = true; store_opts()
+
+## Into whatever `s` says, noting that a world is on its way in.
+func enter() -> void:
+	mark()
+	get_tree().change_scene_to_file(scene())
+
+func mark() -> void:
+	if Bot.active: return
+	var f := FileAccess.open(MARK, FileAccess.WRITE)
+	if f: f.store_string("loading"); _settled = 0.0
+
+func unmark() -> void:
+	_settled = -1.0
+	if FileAccess.file_exists(MARK): DirAccess.remove_absolute(MARK)
+
+## Safe once the world has really been running for a while: a long freeze counts as one short frame.
+func _process(dt: float) -> void:
+	if _settled < 0.0 or HUD.player == null: return
+	_settled += minf(dt, 0.1)
+	if _settled > 5.0: unmark()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST: unmark()
 
 func fresh() -> Dictionary:
 	return {"west": 0, "ridge": [0, 0, 0, 0], "level": LOOSE.duplicate(), "wlevel": 3, "hooks": [false, false, false, false],

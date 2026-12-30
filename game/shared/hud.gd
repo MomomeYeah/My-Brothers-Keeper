@@ -114,24 +114,30 @@ func _ready() -> void:
 	_goal.custom_minimum_size.x = 620
 	_buttons(pv, [["Resume", toggle_pause], ["Back to menu", to_menu]])
 	_plain(pv, 18, Color(1, 1, 1, 0.45)).text = "Progress is saved as you go."
-	_plain(pv, 20, Color(1, 1, 1, 0.6)).text = "Mouse sensitivity"
-	_slider(pv, "sens", 0.0005, 0.006, 0.0001)
-	_plain(pv, 20, Color(1, 1, 1, 0.6)).text = "Volume"
-	_slider(pv, "volume", 0.0, 1.0, 0.02)
+	options(pv)
+	_pause.hide()
+	reset()
+
+## The settings that can change at any time. The pause menu and the start menu both show them.
+func options(p: Node) -> void:
+	_plain(p, 20, Color(1, 1, 1, 0.8)).text = "Mouse sensitivity"
+	_slider(p, "sens", 0.0005, 0.006, 0.0001)
+	_plain(p, 20, Color(1, 1, 1, 0.8)).text = "Volume"
+	_slider(p, "volume", 0.0, 1.0, 0.02)
 	var ck := CheckButton.new()
 	ck.text = "Screen shake"
 	ck.button_pressed = Save.opts.shake
 	ck.add_theme_font_size_override("font_size", 20)
 	ck.toggled.connect(func(x): Save.opts.shake = x; Save.store_opts())
-	pv.add_child(ck)
-	_pause.hide()
-	reset()
+	ck.visibility_changed.connect(func(): ck.set_pressed_no_signal(Save.opts.shake))
+	p.add_child(ck)
 
 func _slider(p: Node, key: String, lo: float, hi: float, st: float) -> void:
 	var sl := HSlider.new()
 	sl.min_value = lo; sl.max_value = hi; sl.step = st; sl.value = Save.opts[key]
 	sl.custom_minimum_size.y = 26
 	sl.value_changed.connect(func(x): Save.opts[key] = x; Save.store_opts())
+	sl.visibility_changed.connect(func(): sl.set_value_no_signal(Save.opts[key]))      # it may have been changed in the other menu
 	p.add_child(sl)
 
 func _bind(m: Dictionary) -> void:
@@ -295,7 +301,7 @@ func onward() -> void:
 	reset()
 	_fade.color = Color.BLACK
 	Sfx.stop_loops()
-	get_tree().change_scene_to_file(Save.scene())
+	Save.enter()
 
 func end_card(t: String, b: String, c := Color.BLACK) -> void:
 	if ending: return
@@ -322,6 +328,7 @@ func toggle_pause() -> void:
 
 func to_menu() -> void:
 	reset()
+	Save.unmark()
 	Sfx.stop_loops()
 	capture(false)
 	get_tree().change_scene_to_file(MENU)

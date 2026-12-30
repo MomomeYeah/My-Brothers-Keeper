@@ -40,5 +40,5 @@ EXTRA=--look=new bash scripts/test.sh act_two:2 act_two:3 act_two:4     # act tw
 - Scene files hold one node and a script. The world is built in code when the game starts.
 - One `Valley` class (`game/act_one/land/valley.gd`) is built three times: the real valley, the table model and the far hill.
 - Act two is in `game/act_two/`: `act_two.gd` puts it together from `parts.gd`, and `rules.gd` holds the puzzles.
-- There are two looks, switched with F2 (`act_one/land/look.gd` and `act_two/look.gd`). Check both when changing surfaces or light.
+- There are two looks, which are the Low and High graphics presets (`shared/graphics.gd`), also switched with F2 (`act_one/land/look.gd` and `act_two/look.gd`). Check both when changing surfaces or light.
 - Saves are in Godot's user folder under the project name "My Brother's Keeper". Renaming the project loses them.
