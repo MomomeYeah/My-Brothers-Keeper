@@ -107,6 +107,7 @@ Still open: how the bridges become a puzzle, the design of the wheel, whether th
 
 - **Two graphics presets, Low and High** (30 December 2026). Low is the original look with cheaper shadows, edges and shade, drawn at no more than 1080 lines. High is the realistic look. This replaced the realistic look being the default.
   - **The game asks once,** before the first world loads, and marks one as recommended: Low unless there is a separate graphics card. It can't tell how powerful the card is, so the player chooses. Rejected: only a settings page, which people on a weak computer would miss, and choosing automatically, which would guess wrong for old cards.
+  - **Low is light enough as it is.** The owner is confident of this after a playtester played act one on an M1 Mac.
   - **If the game never got through loading on High,** it goes to Low at the next start and says so.
   - Settings, on the start menu, changes it later. F2 still switches while playing, and changes the preset too.
 - It uses 20 free scanned assets from Poly Haven, six of them for act two. Anything new to download gets agreed first.

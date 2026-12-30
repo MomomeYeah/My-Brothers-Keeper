@@ -171,6 +171,7 @@ In The Climb, keys 1, 2 and 3 switch the heart between about 45, 150 and 300 m t
   - Two times: **total time** by the clock on the wall, and **in-game time**, which leaves out things like loading and cutscenes.
   - To settle: whether pausing counts, which moments count as cutscenes when the player can still move, and that starting from a chapter shouldn't count as a full run.
 - **A start menu that follows the player's progress** (the owner's idea, 30 December 2026). The scene behind the start menu comes from whichever act the player is currently on. The first version shows only act one.
+  - It could go further, with a scene for each checkpoint (the owner's idea). For example, once act one is finished but act two has not been reached, the background could show the curled fist.
 - **Gamepad support.**
 - **Light-beam puzzles**, from Behind the Wall. Considered for act two and kept for a later act.
 - **Humour.** Behind the Wall's was liked. Whether it fits this game is undecided.
@@ -186,7 +187,6 @@ In The Climb, keys 1, 2 and 3 switch the heart between about 45, 150 and 300 m t
 ## Known rough edges
 
 - **Act two's speed:** 80-93 frames a second in the realistic look with every figure lit, at 4587x1920 on an RTX 5080. About 400 in the simple look.
-- **Low may still be heavy for a weak computer.** In act one it draws 6-18 million triangles a frame (High: 25-55 million), mostly land and grass. On an RTX 5080 at 1600x900 it runs at 295-362 frames a second, against 123-227 on High. It has not been tried on a weak computer. Thinning the grass would be the next step.
 - **Speed:** 84-97 frames a second outdoors at 3440x1440 on an RTX 5080, below the original target of 120.
 - **Shimmer:** fine detail shimmers slightly from the top of the ridges.
 - **Light near the west gap:** the `steady_west` check fails narrowly (4.4% of points change, and the limit is 4%).
