@@ -16,7 +16,7 @@ func _ready() -> void:
 func fresh() -> Dictionary:
 	return {"west": 0, "ridge": [0, 0, 0, 0], "level": LOOSE.duplicate(), "wlevel": 3, "hooks": [false, false, false, false],
 		"core": 0, "below": false, "place": "cellar", "act": 1, "stop": -1, "worked": 0}
-# west/ridge: 0 not found, 1 carried, 2 fitted.   core: 0 locked away, 1 released, 2 carried, 3 fitted
+# west/ridge: 0 not found, 1 carried, 2 fitted.   core: 0 locked away, 1 released, 2 carried, 3 fitted (in act one: the ridges have closed, and the way on is open)
 # act: which one Continue opens.   stop: how far up act two, -1 before the first lever, 0 to 2 the levels, 3 the last lever, 4 the production line
 # worked: how many times the metal has been
 # below: has been down the tower. The ridges have done their work, so they stay as they are from then on
@@ -56,6 +56,7 @@ func chapter(n: int) -> void:
 		s.ridge = [2, 2, 2, 2]; s.level = [3, 2, 1, 0]; s.place = "rim"
 	if n >= 3:
 		s.hooks = [true, true, true, true]; s.core = 2; s.below = true; s.place = "workshop"
+	if n >= 4: s.core = 3
 
 ## Straight to a stop in act two.
 func climb(stop: int) -> void:

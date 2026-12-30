@@ -43,7 +43,7 @@ save('beam',make(1,t=>Math.sin(T*220*t)*.6+Math.sin(T*331*t)*.3+Math.sin(T*441*t
 save('awe_model',swell(13,[73.42,110,146.83,220,293.66,369.99,440],3.2),.9);
 save('awe_wall',swell(14,[55,82.41,110,164.81,196,246.94,329.63],3.5),.9);
 save('awe_sleeper',swell(18,[49,73.42,98,146.83,196,233.08,293.66,392],5),.95);
-{const n=noise(14);save('wind',seam(mul(mix(lp(hp(n,120),t=>380+200*Math.sin(T*t/6)),mul(hp(lp(noise(14),900),500),()=>.25)),t=>.65+.35*Math.sin(T*t/4.7)),2),.5)}
+noise(28); // an older wind was made here. Its share of the noise is still used up, so that the sounds after it stay the same
 save('drone_warm',drone(16,[73.42,110,146.83,185],.45),.5);
 save('drone_clean',drone(16,[130.81,196,246.94],.3),.35);
 save('drone_deep',drone(16,[41.2,61.74,82.41,97.99],.55),.6);
@@ -75,3 +75,10 @@ save('heartbeat',verb(mix(thud(0,43,7.5,1),mul(skin(0),()=>1.6),thud(.38,50,10,.
 save('toll',verb(make(5.5,t=>[[49,1,.55],[98,.9,.7],[117,.5,.9],[147,.35,1.3],[196,.3,1.6],[261,.12,2.6]].reduce((a,[f,g,k],i)=>a+g*(Math.sin(T*f*t)+.5*Math.sin(T*(f+.35)*t+i))*Math.exp(-t*k),0)*Math.min(1,t*70)+.7*Math.sin(T*36*t)*Math.exp(-t*5)),4,.4),.9);
 // something as big as a house settling into its socket: a slow heave, and iron that hums afterwards
 save('seat',verb(mix(make(4.5,t=>1.5*Math.sin(T*(27*t+26*(1-Math.exp(-t*5))/5))*Math.exp(-t*1.7)*Math.min(1,t*50)),mul(lp(lp(noise(4.5),t=>45+320*Math.exp(-t*5)),260),t=>2.2*Math.exp(-t*2.2)*Math.min(1,t*30)),make(4.5,t=>[61,92,134,187].reduce((a,f,i)=>a+Math.sin(T*f*t+i)*Math.exp(-t*(.9+i*.5)),0)*.2*Math.min(1,t*20))),4,.45),.95);
+// Wind over open ground: low and steady, with gusts that keep no rhythm. An earlier one was brighter and swelled every five seconds, and was taken for waves.
+seed=290729;
+{const L=26,X=3,W=L+X,g=(t,p)=>[[1,.5],[2,.55],[3,.4],[5,.42],[8,.24],[13,.14]].reduce((a,[n,k],i)=>a+k*Math.sin(T*n*t/L+p*(i+1)*2.4),0);
+const gust=t=>.5+.5*Math.tanh(1.1*g(t,1.3));
+const low=lp(lp(noise(W),t=>150+170*gust(t)),420),air=lp(lp(hp(noise(W),160),t=>260+300*gust(t)),650);
+const howl=b=>{let x=0,y=0;return b.map((v,i)=>{const t=i/R,f=235+95*gust(t+.6)+18*g(t,3.1),w=T*f/R,r=.9965;const o=v*(1-r)+2*r*Math.cos(w)*x-r*r*y;y=x;x=o;return o})};
+save('wind',seam(mix(mul(low,t=>1.5+.5*gust(t)),mul(air,t=>.5+.75*gust(t)),mul(howl(noise(W)),t=>.2*gust(t+.4)**3)),X),.6)}

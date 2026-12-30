@@ -485,7 +485,7 @@ func _process(_dt: float) -> void:
 	var lit: float = g.env.fog_light_energy
 	for m in airy:
 		m.set_shader_parameter("air", Color(0.62, 0.68, 0.77) * lit)
-		m.set_shader_parameter("sun", clampf(g.sun.light_energy / 3.8, 0.0, 1.0)); m.set_shader_parameter("to_sun", g.sun.global_basis.z)
+		m.set_shader_parameter("sun", clampf(g.sun.light_energy / 3.8, 0.0, 1.0)); m.set_shader_parameter("to_sun", g.sun_home.z)
 
 ## Bounced light is worked out once, as ground comes into range, and never again. Land that moves would leave its
 ## old light and shade behind, to vanish much later as you walked. So whatever moves takes light but gives none.

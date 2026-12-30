@@ -4,15 +4,22 @@
 
 ## Next up
 
-**Walking on the clenched hand, and the way into act two (the owner's idea, next to look at).** See [below](#walking-on-the-clenched-hand-and-the-way-into-act-two).
+**Walking on the clenched hand, and the way into act two (built, being tuned).** Played six times. The owner is happy with the last change, an earlier, even fade to black as the hand goes in. See the [design](transition-design.md) and the first thoughts [below](#walking-on-the-clenched-hand-and-the-way-into-act-two).
 
 **More to discover under the water (idea).** See [below](#something-under-the-water-and-more-to-find).
 
 **A medium graphics setting (likely next).** Keep the realistic surfaces but cut the heaviest effects and plants, for computers like an M1 Mac. The realistic look draws 40-57 million triangles a frame outdoors. Not started, and it may still not be enough for an M1.
 
+- **Measure before and after each change**, with `bench` for act one (see [testing](testing.md)) and the same views each time. None of the gains below has been measured.
+- **Things to try (Claude's suggestions, best first).** Culling to the view already works, and the grass, trees and stones are split into pieces for it.
+  1. **Stop drawing invisible trees.** Full-detail trees fade out by 28 m but are still sent to the graphics card until about 52 m, and the middle level (95 m) until about 119 m. The spare 24 m is in `_trees` in `act_one/land/look.gd`. Tightening it shouldn't change the picture, so it could help every setting. It must still cover the tallest trees, because Godot may measure from a tree's middle and the shader measures from its foot.
+  2. **Occlusion culling**, which is off. It could help in the Deep Works, which draws 26 million triangles underground, and less outdoors. The moving land makes it harder to set up.
+  3. **Draw at a lower resolution and scale up** (Godot has FSR). Probably the simplest big gain, at some cost in sharpness.
+  4. **Cheaper effects:** bounced light, reflections, shadow detail and edge smoothing. These change the look.
+
 **Someone who doesn't know the twist.** Watch them play without helping. You get only one first playthrough per person. Things to find out:
 
-- When did they first suspect? The end card asks.
+- When did they first suspect? Ask in person: act one no longer has an end card.
 - Did they understand within a few minutes that the table moves the valley?
 - Where did they get stuck, or try things at random?
 - Did the reveal feel awe-inspiring?
@@ -22,7 +29,7 @@
 
 ## Walking on the clenched hand, and the way into act two
 
-*29 December 2026. The owner's idea, and the next one to look at. Not designed.*
+*29 December 2026. The owner's idea, as first noted. The [design](transition-design.md) replaces this where they differ.*
 
 - **Explore the hand once it has clenched into a fist**, as the final reveal of act one. The player walks around on it a little. The landscape they know would now be completely different.
 - **It could be part of the move from act one to act two**, which hasn't been explored yet. For example, a console of some kind rises from the middle of the now-empty pool, and the player presses a button or pulls a lever to be taken to act two.
@@ -42,9 +49,9 @@ This is the hand the valley lies in. [Visiting the closed hand](#two-story-beats
 
 ## The first playtest by someone new
 
-*December 2026, on an M1 Mac through Godot. Which look the tester used, how smoothly it ran and when they first suspected were not recorded.*
+*December 2026, on an M1 Mac through Godot. Which look the tester used and how smoothly it ran were not recorded.*
 
-- **The ending was very surprising and very epic**, which is exactly the reaction hoped for.
+- **The ending was very surprising and very epic**, which is exactly the reaction hoped for. As far as the owner could tell, they never suspected anything: the reveal was a total surprise.
 - They reached the East House without draining the water, by jumping from the west ridge to the northern shore. This is now allowed; see [decisions](decisions.md#act-one).
 - **They were stuck for good:** the four ridges stopped answering. Found and fixed; see the [design history](act-one-design.md#changes-after-the-first-outside-playtest).
 - It was hard to tell which gap a piece would go into. There is now a preview.
@@ -74,7 +81,6 @@ This is the hand the valley lies in. [Visiting the closed hand](#two-story-beats
 ## Story to come back to
 
 - Why the pieces must be collected, and who scattered them. A proposal is waiting in [story](story.md#why-must-the-pieces-be-collected-open).
-- Whether "My Brother's Keeper" is free to use as a title.
 
 ### The catastrophe can't be avoided (possible twist, undecided)
 

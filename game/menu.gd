@@ -46,7 +46,7 @@ func _confirm() -> void:
 	_b("Keep my progress", _main)
 
 ## Each act opens to show its chapters, and closes the other.
-const ACTS := [["Act one", ["1   The Workshop", "2   Across the Hollow", "3   The Deep Works", "4   The Centre Piece"]],
+const ACTS := [["Act one", ["1   The Workshop", "2   Across the Hollow", "3   The Deep Works", "4   The Centre Piece", "5   The Ring of Stones"]],
 	["Act two", ["1   The First Lever", "2   The Lower Pipe", "3   The Upper Pipe", "4   The Last Pipe", "5   The Last Lever", "6   Across"]]]
 
 func _chapters() -> void:

@@ -28,7 +28,13 @@ Everything named in one command runs **one after another**, with a rest between.
 
 | Name (`act_one:` first) | Checks |
 |---|---|
-| `full` | Everything from waking to the end card |
+| `full` | Everything from waking to arriving in act two |
+| `walk` | After the reveal, from the workshop to the lever on foot |
+| `fall` | Stepping off the edge brings you back, and nobody can walk in under the raised ridges and drop through |
+| `ride` | The lever, running and jumping at the railings all the way, never slowing down, the arm never stretching, going dark evenly as the hand goes in, fitting through the opening, and arriving in act two. Pictures every 3 seconds |
+| `smooth` | How smoothly the ride runs, with no pictures taken. Run it with `SPEED=1`, and read the `PACE` lines in its log. The tests are capped at 30 frames a second |
+| `hidden` | Pictures looking south from high places: neither the torso nor the arm's end may show |
+| `body` | Pictures of the torso by itself without haze, for judging its shape, and four of one pulse of light on its way in |
 | `1` to `5`, `7` to `9` | The same journey in parts. `5` is the reveal |
 | `6`, `10`, `topple` | The west trip; falling, water and saved games; the bell tower |
 | `lock` | The ridges stop responding after the ride down |
@@ -63,7 +69,7 @@ Everything named in one command runs **one after another**, with a rest between.
 | `7`, `8` | Running and jumping at the end of every bridge, round the last stop and on the waiting carriage |
 | `9` | What must be refused |
 | `all` | The whole act by the levers alone, at four times the speed |
-| `resume` | From act one's last card into act two, and Continue from every saved place |
+| `resume` | Into act two, and Continue from every saved place |
 | `switch` | F2 partway up, there and back |
 | `look` | Pictures of the shaft, heart, breastbone, spine, moulds, gates, barred doors and the carriage |
 | `bench` | Frame rate with every figure lit. Run it alone |

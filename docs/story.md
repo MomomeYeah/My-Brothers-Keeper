@@ -41,7 +41,7 @@ This run is the **culmination** of the cycle, not one more turn of it, because t
 - Two notes in the same handwriting disagree: *"Finish the table. Whatever you find, finish it. There is less time than it looks."* and *"Leave the centre piece where it is. I have seen what finishing does."* Nobody points this out.
 - The ground knocks now and then, and more often as the work goes on.
 - The centre piece goes in, and the hills close. The fallen bell shifts once, faintly. Then it opens a little and lets the light back.
-- Far off across the cloud is a hill that never moves: the other hand, closed. The end card says *"One more hill out there has never moved."* and asks *"When did you first suspect?"*
+- Far off across the cloud is a hill that never moves: the other hand, closed. The ride to act two passes it. (The old end card pointed it out; that card is gone.)
 - One bare patch on the table has no piece, and none can be found.
 
 ### Act two: the forge and the hall
@@ -105,7 +105,7 @@ The open question: does "you hid the pieces from yourself, and the calm is a fal
 
 ## The title
 
-**"My Brother's Keeper"** covers caring for the robot and for the last people, who depend on both the robot and the player. It has a hidden third meaning: you are a small Sleeper too, so the giant really is a kind of brother. Nobody has checked yet whether another game uses the name.
+**"My Brother's Keeper"** covers caring for the robot and for the last people, who depend on both the robot and the player. It has a hidden third meaning: you are a small Sleeper too, so the giant really is a kind of brother. The owner has settled on it: this is a personal project, not a commercial one, so whether another game uses the name is not an open question.
 
 ## Rules for anything the player reads
 

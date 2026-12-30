@@ -36,6 +36,7 @@ static var cobbles: Array = []
 static var crags: Array = []                     # [ground, places]: boulders on the ridges, for the new look
 
 var kind := "real"
+var bare := false                                # the ground has gone from the ridges for good, however flat they lie
 var ridges: Array = []                           # [root, joint2, joint3]
 var thumb: Node3D
 var tip: Node3D
@@ -50,6 +51,7 @@ var slip := 0.0                                  # how far the boulders have fal
 var _slid := Vector2(-1, -1)
 var shell: Array = []                            # the ground over the ridges, in pieces which slide away as they bend
 var bones: Array = []                            # [part, width, length, ridge]: what is under it
+var arm: Node3D                                   # the land south of the workshop, until the ride
 var joints: Array = []                           # the machinery, hidden until something bends
 
 # ---- pose ----
@@ -234,7 +236,7 @@ func _build() -> void:
 		return not (a.x > 1.0 and c.x < 9.0 and a.z > 81.0 and c.z < 91.0)     # the lift comes up here
 	_put(self, "land", func(): return grid(113, 96, func(i, j): return at(-140 + i * 2.5, -132.5 + j * 2.5), hole), earth)
 	if kind != "mini":
-		_put(self, "arm", func(): return grid(71, 101, func(i, j): return at(-87.5 + i * 2.5, 105 + j * 2.5), hole), earth)
+		arm = _put(self, "arm", func(): return grid(71, 101, func(i, j): return at(-87.5 + i * 2.5, 105 + j * 2.5), hole), earth)
 	else:       # the end of the table model, seen once the land around it has gone
 		_put(self, "cut", func(): return grid(61, 2, func(i: int, j: int): return Vector3(-60 + i * 2, height(-60 + i * 2, 105) - 0.3 if j == 0 else -40.0, 104.8)), Kit.mat(Color(0.2, 0.13, 0.08), 0.6))
 	core = Node3D.new()
@@ -685,15 +687,25 @@ func _grass() -> void:
 
 # ------------------------------------------------------------ moving it
 
+## What the ridges are underneath can be stood on, once it can be reached. Ready-made shapes, so only the first time takes long.
+func harden(k: int) -> void:
+	var m: MeshInstance3D = bones[k][0]
+	var key := "bone%d" % k
+	if not _cache.has(key): _cache[key] = m.mesh.create_trimesh_shape()
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	cs.shape = _cache[key]
+	sb.add_child(cs); m.add_child(sb)
+
 func copy(o: Valley) -> void:
-	lift = o.lift; curl = o.curl; wlift = o.wlift; fold = o.fold; dip = o.dip; fall = o.fall; water_y = o.water_y; shed = o.shed; slip = o.slip
+	lift = o.lift; curl = o.curl; wlift = o.wlift; fold = o.fold; dip = o.dip; fall = o.fall; water_y = o.water_y; shed = o.shed; slip = o.slip; bare = o.bare
 	apply()
 
 func apply() -> void:
 	if around: around.pose(shed)
-	for j in joints: j.visible = curl[1] > 0.02 or fold > 0.02
+	for j in joints: j.visible = bare or curl[1] > 0.02 or fold > 0.02
 	for q in shell:
-		var u: float = clampf((fold if q.id == 4 else curl[q.id]) * 9.0 - q.late * 0.8, 0.0, 1.0)
+		var u: float = 1.0 if bare else clampf((fold if q.id == 4 else curl[q.id]) * 9.0 - q.late * 0.8, 0.0, 1.0)
 		if q.get("u") == u: continue            # moving its solid shape costs time, so only when it has moved
 		q.u = u
 		q.node.visible = u < 1.0
@@ -701,7 +713,7 @@ func apply() -> void:
 		q.node.transform = Transform3D(turn, q.o + q.c - turn * q.c - Vector3(0, 75.0 * u * u, 0))
 	for q in bones:
 		if kind == "far": break
-		var u: float = clampf((fold if q[3] == 4 else curl[q[3]]) * 9.0, 0.0, 1.0)
+		var u: float = 1.0 if bare else clampf((fold if q[3] == 4 else curl[q[3]]) * 9.0, 0.0, 1.0)
 		if q.size() > 4 and q[4] == u: continue
 		if q.size() > 4: q[4] = u
 		else: q.append(u)

@@ -12,10 +12,13 @@ uniform vec3 silt : source_color = vec3(0.25, 0.225, 0.18);
 uniform float silt_y = -1000.0;
 uniform float line = 0.72;
 uniform float mach = 0.0;
+uniform vec3 well = vec3(0.0);                // a round hole in it: where (x, z), and how wide
 varying vec3 lp;
+varying vec3 wp;
 varying vec3 ln;
-void vertex() { lp = VERTEX; ln = NORMAL; }
+void vertex() { lp = VERTEX; ln = NORMAL; wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
+	if (wp.y < 8.0 && distance(wp.xz, well.xy) < well.z) discard;
 	vec3 n = normalize(ln);
 	vec3 an = abs(n);
 	vec2 uv = an.y > max(an.x, an.z) ? lp.xz : (an.x > an.z ? lp.zy : lp.xy);

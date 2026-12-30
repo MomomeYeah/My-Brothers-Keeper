@@ -15,11 +15,14 @@ uniform vec3 rust : source_color = vec3(0.36, 0.19, 0.10);
 uniform float silt_y = -1000.0;
 uniform float line = 0.74;
 uniform float mach = 0.0;
+uniform vec3 well = vec3(0.0);                // a round hole in it: where (x, z), and how wide
 varying vec3 lp;
+varying vec3 wp;
 varying vec3 ln;
-void vertex() { lp = VERTEX; ln = NORMAL; }
+void vertex() { lp = VERTEX; ln = NORMAL; wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 vec3 bump(sampler2D t, vec2 uv, float k) { vec3 n = texture(t, uv).xyz * 2.0 - 1.0; return vec3(n.xy * k, 1.0); }
 void fragment() {
+	if (wp.y < 8.0 && distance(wp.xz, well.xy) < well.z) discard;
 	vec3 n = normalize(ln);
 	vec3 an = pow(abs(n), vec3(3.5));
 	an /= an.x + an.y + an.z;

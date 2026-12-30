@@ -91,7 +91,15 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 | No beams of light in this act | Kept for a later one |
 | **The Ascent is act two of the game** (29 December 2026) | The owner had no more notes on the fourth version. The prototype stays as it was, for reference |
 | **Two looks, as in act one:** the simple one is the prototype, the realistic one uses scanned surfaces | Asked for by the owner. F2 and the saved setting are shared with act one |
-| For now, act one's last card has a **Go on** button to act two (Claude's choice) | A stand-in. The real way there is the [next idea to look at](ideas.md#walking-on-the-clenched-hand-and-the-way-into-act-two) |
+| **The way in from act one is a walk and a ride,** and act one has no end card. The player walks out onto the open hand, pulls a lever in the ring of stones, and is carried to the torso | Asked for by the owner. See the [design](transition-design.md). It replaces the **Go on** button |
+| **The hand stays half closed after the reveal,** and turns only 90 degrees to face the torso | The owner's choices after playing the first version, where it opened flat, turned 180 degrees and no longer felt like a hand |
+| **It goes dark evenly, from the moment the hand starts to enter the opening** until it is black, and the ride is no longer for it | The owner wanted the fade to start earlier, in line with the shadow falling on the hand |
+| **The ride never slows down at the end.** The hand is carried in through the opening and it goes black while still moving | The owner felt it hover outside the chest. Claude's suggestion, built for the owner to judge |
+| **The opening is pitch black inside,** with a broken line of amber light round it and pathways of light across the chest that pulse inwards | The owner's idea, after hoops of ribs inside it looked wrong. The colour, the lighting up and the direction were Claude's, and agreed |
+| **The head shows only as a shape in the cloud,** with no features | The owner is happy for it to stay a mystery for now, but a torso with no hint of a head looked odd |
+| The console rises through round doors that fold inwards, and sinks back once the lever is pulled | The owner's choice. Square sliding doors didn't match the round well |
+| The torso stays hidden until the ride, "for now and see how it looks". It is overgrown, with bare masonry and iron round the opening | The owner's choices |
+| The world turns round a still hand, but it must look as if the hand moves. The light comes up out of the ground, and railings keep the player in the ring | The owner's choices. Fenced in as in act two's last ride |
 
 Still open: how the bridges become a puzzle, the design of the wheel, whether the bridges and the model join into one loop, the heart, and how the act unfolds. Proposals are in [story](story.md#act-two-the-forge-and-the-hall).
 

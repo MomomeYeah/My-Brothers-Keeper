@@ -321,16 +321,10 @@ func _switch(b, s) -> void:
 	print("  apart ", apart.call(shots[0], shots[1]), " back ", apart.call(shots[2], shots[4]), " ", apart.call(shots[1], shots[3]))
 	b.check(apart.call(shots[2], shots[4]) < apart.call(shots[2], shots[3]) * 0.6, "and coming back looks the same")
 
-## From act one's last card into act two, and Continue from every place that is saved.
+##  Continue from every place that is saved.
 func _resume(b) -> void:
 	Save.climb(-1)
-	HUD.end_card("End of act one", "", Color.BLACK, true)
-	await b.wait(4.0)
-	var on: Button = b.button(HUD, "Go on")
-	b.check(on != null and on.is_visible_in_tree(), "the card offers the way on")
-	await b.shot("card")
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	on.pressed.emit(); await b.wait(3.0)
+	HUD.onward(); await b.wait(3.0)
 	var s = b.get_tree().current_scene
 	b.check(s.scene_file_path == "res://act_two/act_two.tscn" and not s.begun and not HUD.ending, "it opens act two, from the start")
 	b.check(s.objective() != "", "with a hint in the pause menu")
@@ -345,7 +339,7 @@ func _resume(b) -> void:
 		b.check(s.begun and not s.busy and absf(s.player.global_position.y - h) < 0.5 and s.player.is_on_floor(), "Continue puts you there, on your feet")
 		b.check(s.moves == 7 + stop and s.stage == ["climb", "climb", "climb", "ready", s.stage][stop], "and remembers the count")
 	HUD.end_card("End of act two", ""); await b.wait(4.0)
-	b.check(HUD._end.visible and not on.visible, "act two's card has no way on")
+	b.check(HUD._end.visible, "act two ends with a card")
 	b.check(Save.fresh().act == 1, "a new game starts in act one")
 
 func _bench(b, s) -> void:

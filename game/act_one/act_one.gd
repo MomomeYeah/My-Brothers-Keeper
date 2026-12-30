@@ -18,6 +18,9 @@ var sun: DirectionalLight3D
 var busy := false
 var rung := false
 var revealed := false
+var walking := false                 # after the reveal: out on the open ground, before the ride
+var ride: Ride
+var sun_home := Basis()              # where the sun stands, for a world that has not turned
 var sel := 0
 var loose := [-1, -1, -1, -1]        # a wrong piece lying in a gap
 var loose_nodes := {}
@@ -45,7 +48,7 @@ func _ready() -> void:
 	Valley.setup()
 	Valley.groves = []; Valley.swards = []; Valley.crags = []
 	Valley.land.set_shader_parameter("mach", 0.0)
-	Valley.earth.set_shader_parameter("mach", 0.0)
+	Valley.earth.set_shader_parameter("mach", 0.0); Valley.earth.set_shader_parameter("well", Vector3.ZERO)
 	_sky()
 	real = Valley.make("real")
 	add_child(real)
@@ -65,6 +68,10 @@ func _ready() -> void:
 	Sfx.loop("wind", -16.0); Sfx.loop("drone_fog", -26.0, 6.0); Sfx.loop("water", -60.0); Sfx.loop("drone_deep", -60.0)
 	HUD.title("", "")
 	look = ActOneLook.add(self)
+	ride = Ride.new()
+	ride.g = self
+	add_child(ride)
+	if Save.s.core == 3: _already()
 
 func _sky() -> void:
 	env = Kit.environment(self)
@@ -88,6 +95,7 @@ func _sky() -> void:
 	env.fog_sky_affect = 0.25
 	env.fog_sun_scatter = 0.15
 	sun = Kit.sun(self, Vector3(0.36, -0.55, 0.75), Color(1.0, 0.88, 0.7), 2.0, 640.0)
+	sun_home = sun.basis
 
 func _dust() -> void:
 	dust = GPUParticles3D.new()
@@ -143,7 +151,7 @@ func keep() -> void: Save.store()
 
 func objective() -> String:
 	var s: Dictionary = Save.s
-	if revealed: return ""
+	if revealed: return "Something has risen among the stones in the Hollow." if walking else ""
 	if s.core == 2 and drowned():
 		if fallen(): return "Wait for the water to go down."
 		return ["The middle of the table is under water. The piece that holds it in is in the winding house, at the end of the west path.",
@@ -617,6 +625,7 @@ func _wait(t: float) -> void: await get_tree().create_timer(t, false).timeout
 
 ## How the five of them move, by the clock, so that the order they go in can be checked (tests: fist).
 const CLENCH := {"close": 16.0, "open": 14.5}
+const HALF := [0.52, 0.5, 0.48, 0.5, 0.5]                 # and it stays half closed: the four ridges, then the west one
 static func _slow(t: float, from: float, length: float) -> float: return 0.5 - 0.5 * cos(PI * clampf((t - from) / length, 0.0, 1.0))
 
 func close_at(t: float) -> void:
@@ -624,8 +633,25 @@ func close_at(t: float) -> void:
 	real.fold = _slow(t, 0.0, 14.6)               # one motion: the west ridge leads by just under a second and the others follow close behind
 
 func open_at(t: float) -> void:
-	for i in 4: real.curl[i] = lerpf(1.0, [0.34, 0.3, 0.27, 0.3][i], _slow(t, 0.4 * i, 13.0))
-	real.fold = lerpf(1.0, 0.25, _slow(t, 1.0, 13.5))      # and comes out among the last
+	for i in 4: real.curl[i] = lerpf(1.0, HALF[i], _slow(t, 0.4 * i, 13.0))
+	real.fold = lerpf(1.0, HALF[4], _slow(t, 1.0, 13.5))      # and comes out among the last
+
+## Back in a saved game, or by the chapter list, with the reveal over and done.
+func _already() -> void:
+	revealed = true
+	open_at(CLENCH.open)
+	for i in 4: real.lift[i] = 0.5
+	real.wlift = 2.0; real.shed = 1.0; real.bare = true
+	real.apply()
+	haze = 0.00032; env.fog_density = haze
+	sun.light_energy = 2.4; env.ambient_light_energy = maxf(0.6, amb); sky.energy_multiplier = 1.0; env.fog_light_energy = 1.0
+	Valley.land.set_shader_parameter("mach", 0.85)
+	shop.lights(0.7)
+	for k in real.bones.size(): real.harden(k)
+	player.respawn = Vector3(3.4, 20.1, 81)
+	ride.cloud(0.0)
+	walking = true
+	ride.rise(0.1)
 
 func reveal() -> void:
 	busy = true
@@ -673,7 +699,10 @@ func reveal() -> void:
 	if t2.is_running(): await t2.finished          # it may be done already, and then it would never say so
 	Sfx.play("boom", 5.0, 0.8); player.shake(1.1)
 	dust.emitting = false
-	await _wait(5.5)
+	ride.cloud(4.0)
+	for k in real.bones.size():                    # one at a time, in the dark, so that none of it is felt
+		real.harden(k); await _wait(0.3)
+	await _wait(1.3)
 	# the only sound in the world: the fallen bell, shifting where it lies
 	Sfx.play("bell", -17.0, 0.62)
 	await _wait(3.5)
@@ -694,9 +723,11 @@ func reveal() -> void:
 	Sfx.play("thump", -4.0)
 	Sfx.loop("wind", -14.0, 4.0)
 	shop.shut(false)
-	await _wait(14.0)
-	Save.s.act = 2; Save.s.stop = -1; Save.s.worked = 0; keep()                 # from here on, Continue opens act two
-	HUD.end_card("End of act one", "One more hill out there has never moved.\n\nWhen did you first suspect?", Color(0.03, 0.035, 0.04), true)
+	real.bare = true
+	busy = false; walking = true
+	Save.s.place = "workshop"; keep()             # from here on, Continue puts you back at the table with the way open
+	await _wait(5.0)
+	ride.rise(7.0)
 
 # ------------------------------------------------------------ every frame
 
@@ -718,13 +749,13 @@ func _process(dt: float) -> void:
 	env.background_mode = Environment.BG_COLOR if hide_sky else Environment.BG_SKY
 	env.background_color = Color.BLACK
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY if sky_ambient and not hide_sky else Environment.AMBIENT_SOURCE_COLOR
-	if not revealed:
+	if not revealed or walking:
 		env.ambient_light_energy = lerpf(amb, deep_amb, deep)
 		env.fog_light_color = fogc.lerp(Color(0.10, 0.11, 0.13), deep)
 	env.fog_density = lerpf(env.fog_density, lerpf(haze, 0.006, deep), 1.0 - exp(-dt * 2.5)) if not under else 0.006
 	var inside := p.z > 70 and p.z < 92 and absf(p.x) < 9.2 and p.y > 14
 	player.step_sound = "step_stone" if inside or under or p.y > 14.5 and absf(p.z - Works.TZ) < 3 else ("step_grass" if Valley.height(p.x, p.z) > 6.0 else "step_stone")
-	if not revealed:
+	if not revealed or walking:
 		Sfx.loop("wind", lerpf(-24.0 if inside else -13.0, -60.0, deep), 0.4)
 		Sfx.loop("drone_deep", lerpf(-60.0, -14.0, deep), 0.4)
 		var near_water := clampf(1.0 - (Vector2(p.x, p.z + 4).length() - 50.0) / 50.0, 0, 1) if real.water_y > 0.0 and not under else 0.0
@@ -752,6 +783,11 @@ func _process(dt: float) -> void:
 		keep()
 	# off the edge, among the trees below: nowhere to go, so back to safe ground
 	if not under and not revealed and (p.y < -30.0 or Valley.edge(p.x, p.z) > 7.0 and p.y < Foothills.hills(p.x, p.z) - 0.6):
+		player.global_position = player.respawn
+		player.velocity = Vector3.ZERO
+		HUD.flash()
+	# now that the land around has gone there is nothing to land on
+	if revealed and not under and p.y < -14.0:
 		player.global_position = player.respawn
 		player.velocity = Vector3.ZERO
 		HUD.flash()

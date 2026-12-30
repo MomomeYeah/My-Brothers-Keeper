@@ -19,7 +19,6 @@ var _end: VBoxContainer
 var _carry: VBoxContainer
 var _end_t: Label
 var _end_b: Label
-var _on: Button                      # the end card's way on to the next act, when there is one
 var _queue: Array = []
 var _cap_busy := false
 var _cap_tw: Tween
@@ -94,8 +93,7 @@ func _ready() -> void:
 	add_child(_end)
 	_end_t = _plain(_end, 56, Color.WHITE)
 	_end_b = _plain(_end, 26, Color(1, 1, 1, 0.75))
-	_buttons(_end, [["Go on", _go_on], ["Back to menu", to_menu]])
-	_on = _end.get_child(2)
+	_buttons(_end, [["Back to menu", to_menu]])
 	_end.hide()
 
 	_pause = Control.new()
@@ -289,12 +287,17 @@ func flash() -> void:
 	_fade.color = Color(1, 1, 1, 1)
 	create_tween().tween_property(_fade, "color:a", 0.0, 1.2)
 
-func _go_on() -> void:
+## How dark the picture is, 0 to 1. For a fade that keeps step with something else.
+func darken(v: float) -> void: _fade.color = Color(0, 0, 0, v)
+
+## Straight into whatever has been saved, staying black until it is ready.
+func onward() -> void:
 	reset()
+	_fade.color = Color.BLACK
 	Sfx.stop_loops()
 	get_tree().change_scene_to_file(Save.scene())
 
-func end_card(t: String, b: String, c := Color.BLACK, more := false) -> void:
+func end_card(t: String, b: String, c := Color.BLACK) -> void:
 	if ending: return
 	ending = true
 	var g := _gen
@@ -306,7 +309,6 @@ func end_card(t: String, b: String, c := Color.BLACK, more := false) -> void:
 	_end_t.text = t
 	_end_b.text = b
 	_cap.text = ""
-	_on.visible = more
 	_end.show()
 	capture(false)
 

@@ -41,7 +41,8 @@ void fragment() {
 	float sn = snow * smoothstep(0.35, 0.6, n.y + (v2 - 0.5) * 0.6) * smoothstep(120.0, 330.0, lp.y + v * 120.0);
 	ALBEDO = mix(c, vec3(0.8, 0.83, 0.87), sn);
 	vec3 nn = normalize(n + 0.6 * (vec3(0.0, bx.y, bx.x) * an.x + vec3(by.x, 0.0, -by.y) * an.y + vec3(bz.x, bz.y, 0.0) * an.z) * (1.0 - sn));
-	NORMAL = normalize((VIEW_MATRIX * vec4(nn, 0.0)).xyz);
+	vec3 vn = world ? nn : MODEL_NORMAL_MATRIX * nn;
+	NORMAL = normalize((VIEW_MATRIX * vec4(vn, 0.0)).xyz);
 	AO = arm.r;
 	ROUGHNESS = arm.g;
 	SPECULAR = 0.35;

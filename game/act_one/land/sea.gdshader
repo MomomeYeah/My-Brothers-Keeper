@@ -6,10 +6,11 @@ uniform sampler2D depth_tex : hint_depth_texture;
 uniform vec3 air = vec3(0.7);
 uniform float sun = 1.0;
 uniform vec3 to_sun = vec3(0.0, 1.0, 0.0);
+uniform mat4 home = mat4(1.0);          // for a world that turns: all of this is worked out as if it had not
 const float TOP = -10.0;
 const float DEEP = 26.0;
 varying vec3 wp;
-void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void vertex() { wp = (home * MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 float heap(vec2 p, float lod) {
 	float t = TIME * 0.0006;
 	float a = textureLod(noise, p * 0.0011 + t, lod).r;
@@ -18,7 +19,7 @@ float heap(vec2 p, float lod) {
 	return clamp((a - 0.32) * 1.7 + (abs(b - 0.5) - 0.12) * 0.9 + (c - 0.5) * 0.22, 0.0, 1.0);       // 0 trough, 1 crest
 }
 void fragment() {
-	vec3 eye = CAMERA_POSITION_WORLD;
+	vec3 eye = (home * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
 	vec3 d = normalize(wp - eye);
 	if (d.y > -0.0004) discard;
 	vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depth_tex, SCREEN_UV).r, 1.0);

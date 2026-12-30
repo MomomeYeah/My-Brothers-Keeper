@@ -7,6 +7,7 @@ var clouds: Array = []
 var shore: Array = []
 var far: Valley
 var rockfall: Node3D
+var peaks: Node3D
 
 static func build(game: Node3D) -> Outside:
 	var o := Outside.new()
@@ -217,8 +218,8 @@ func _edges() -> void:
 	for q in [[-19.0, 1.0, 0.3, 0.003], [-15.5, 0.75, 0.45, 0.005]]:
 		clouds.append(Mist.add(self, q[0], 7000, Color(0.8, 0.79, 0.77), q[1], q[2], q[3]))
 	# mountains beyond the cloud
-	var rock := Kit.stone(Color(0.4, 0.42, 0.46), 0.002, 1.0, 0.0, true, Vector2.ZERO, 0.02, 0.6)
-	Kit.shape(self, load("res://act_one/assets/baked/mountains.res"), Vector3.ZERO, rock)
+	var rock := Kit.stone(Color(0.4, 0.42, 0.46), 0.002, 1.0, 0.0, false, Vector2.ZERO, 0.02, 0.6)
+	peaks = Kit.shape(self, load("res://act_one/assets/baked/mountains.res"), Vector3.ZERO, rock)
 
 ## The mountain ring. Too fine to work out at every start: tests/bake_mountains.gd keeps the result in assets/baked.
 static func mountains() -> ArrayMesh:

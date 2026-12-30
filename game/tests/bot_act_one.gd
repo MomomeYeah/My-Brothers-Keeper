@@ -70,9 +70,15 @@ func run(b, s) -> void:
 		"9":
 			for i in 4: Save.s.hooks[i] = true
 			Save.s.core = 1; s._from_save(); b.p().global_position = Vector3(1.6, -43.9, 2); await leave(b, s)
+		"walk": await walk(b, s)
+		"fall": await fall(b, s)
+		"ride": b.p().global_position = Valley.at(-0.5, -2.0, 0.2); await b.wait(0.5); await ride(b, s)
+		"smooth": b.p().global_position = Valley.at(-0.5, -2.0, 0.2); await b.wait(0.5); await smooth(b, s)
+		"hidden": await hidden(b, s)
+		"body": await body(b, s)
 		"look1", "look2", "look4", "look5": await look(b, s)
 		"full":
-			await opening(b, s); await east(b, s); await ridges(b, s); await deep(b, s); await reveal(b, s)
+			await opening(b, s); await east(b, s); await ridges(b, s); await deep(b, s); await reveal(b, s); await walk(b, s); await ride(b, s)
 
 func opening(b, s, on := true) -> void:
 	b.face(Vector3(4, 15.5, 86)); await b.shot("01_wake")
@@ -209,7 +215,133 @@ func reveal(b, s) -> void:
 	await b.until(func(): return s.real.curl[0] > 0.999, 20, "closed"); await b.wait(3); await b.shot("34_closed")
 	await b.until(func(): return s.haze < 0.001, 25, "opening"); await b.wait(9); b.face(Vector3(20, 40, -100)); await b.shot("35_open1")
 	await b.wait(7); b.face(Vector3(590, 60, -800)); await b.shot("36_still"); b.face(Vector3(0, 45, -100)); await b.shot("37_open2")
-	await b.until(func(): return HUD._end.visible, 40, "end card"); await b.shot("38_end")
+	await b.until(func(): return s.walking, 40, "the door opens"); await b.until(func(): return s.ride.ready_, 20, "something comes up among the stones")
+	b.check(not HUD.ending and Save.s.act == 1, "and there is no card"); b.face(Vector3(0, 12, -5)); await b.shot("38_beam")
+
+## From the table to the ring of stones, on foot.
+func walk(b, s) -> void:
+	b.check(s.objective() != "", "a hint in the pause menu")
+	b.p().look_dir(0, 0); await b.go(-0.4, 79.3); b.face(Vector3(0, 12, -5)); await b.shot("40_window"); b.face(tb(0, -5)); await b.shot("40_table")
+	await b.go(-3.6, 79.6); await b.go(-3.6, 75); await b.go(-6.5, 74.9); await b.go(-13, 74.9); await b.go(-26, 74.9); b.face(Vector3(-10, 40, -80)); await b.shot("41_steps")
+	await b.go(-26, 71); await b.go(-14, 71); await b.go(-14, 44); b.face(Vector3(0, 20, -40)); await b.shot("42_shore"); b.face(Vector3(0, 30, 200)); await b.shot("42_south")
+	await b.go(-3, 18); b.face(Vector3(0, 3, -5)); await b.shot("43_stones"); await b.go(-0.5, -2.0); b.face(Vector3(0, 60, -100)); await b.shot("44_ring")
+
+## Off the edge and back, and up against what the ridges turned out to be.
+func fall(b, s) -> void:
+	b.p().global_position = Vector3(108, 8, 0); await b.wait(5.0)
+	b.check(b.p().global_position.y > 5.0 and b.p().is_on_floor(), "stepping off the edge brings you back")
+	for i in 4:
+		for off in [-12.0, 0.0, 12.0]:
+			b.p().global_position = Valley.at(Valley.X[i] + off, -68, 0.3); b.p().velocity = Vector3.ZERO; b.p().look_dir(0, 0.1)
+			b.p().bot_dir = Vector3(0, 0, -1); b.p().bot_fast = true
+			var way := ""
+			var low := 99.0
+			for k in 20:
+				await b.wait(0.25); low = minf(low, b.p().global_position.y)
+				if k % 3 == 0: way += "(%.0f, %.1f, %.1f) " % [b.p().global_position.x, b.p().global_position.y, b.p().global_position.z]
+				if k == 10 and off == 0.0: b.p().look_dir(0, 0.35); await b.shot("45_ridge%d" % i)
+			b.p().bot_dir = Vector3.ZERO
+			print("  ridge %d %+.0f: %s" % [i, off, way])
+			b.check(low > 0.0 and b.p().global_position.z < 0.0, "ridge %d is solid %+.0f m from its middle" % [i, off])
+	for z in [20.0, 30.0, 40.0]:
+		b.p().global_position = Valley.at(-74, z, 0.3); b.p().velocity = Vector3.ZERO; b.p().look_dir(PI / 2, 0.2); b.p().bot_dir = Vector3(-1, 0, 0)
+		var low := 99.0
+		var way := ""
+		for k in 16:
+			await b.wait(0.25); low = minf(low, b.p().global_position.y)
+			if k % 3 == 0: way += "(%.0f, %.1f, %.1f) " % [b.p().global_position.x, b.p().global_position.y, b.p().global_position.z]
+		await b.shot("45_west%.0f" % z); b.p().bot_dir = Vector3.ZERO
+		print("  west ridge z %.0f, lowest %.1f: %s" % [z, low, way])
+	await b.wait(4.0); b.check(b.p().is_on_floor(), "and never left falling")
+
+func ride(b, s) -> void:
+	await b.use(Vector3(0, s.ride._handle.global_position.y, -5), "the lever")
+	b.check(s.ride.t >= 0.0 and not s.walking, "it starts")
+	if s.ride.t < 0.0: return
+	var out := 0.0
+	var k := 0
+	var n := 0; var off := 0.0
+	var spin := 0.0
+	var slack := 0.0
+	var clear := Ride.clearance(s.real.bones)
+	var last := 0.0; var worst := 0.0; var end := 0.0
+	for i in range(1, 196):
+		var at := Ride.BOARD + i * 0.25
+		end = (Ride.path(at, false) * Ride.RING).distance_to(Ride.path(at - 0.25, false) * Ride.RING) / 0.25
+		worst = maxf(worst, last - end); last = end
+	b.check(worst < 0.3 and end > 15.0, "it never slows down, and is still doing %.0f m/s at the end" % end)
+	b.check(clear > 5.0, "the hand fits through the opening, with %.0f m to spare" % clear)
+	for i in range(1, 160):                                  # neither arm may come away from its hand or its shoulder, or grow
+		var hand := Ride.path(i / 3.0) * Ride.WRIST
+		var e := Ride._elbow(0, hand)
+		slack = maxf(slack, maxf(absf(hand.distance_to(e[0]) - Ride.LONG[0]), absf(Ride.JOINT[0].distance_to(e[0]) - Ride.LONG[1])))
+	b.check(slack < 1.0, "the arm reaches from shoulder to hand all the way without stretching")
+	for i in 7:                                              # the console going down, as one
+		while s.ride.t < 1.4 + i * 0.85: await b.wait(0.05)
+		b.p().velocity = Vector3.ZERO; b.face(Vector3(0, 0.2, -5)); await b.shot("49_sink%d" % i)
+	var on: Node = s
+	while is_instance_valid(on) and b.get_tree().current_scene == on and s.ride.t < Ride.BOARD + Ride.SWING + Ride.ENTER:
+		if s.ride.t >= Ride.entry() - 1.0 + n:                 # the fade, second by second
+			var want_dark := clampf((s.ride.t - Ride.entry()) / (Ride.BOARD + Ride.SWING + Ride.ENTER - Ride.entry()), 0.0, 1.0)
+			off = maxf(off, absf(HUD._fade.color.a - want_dark))
+			b.p().bot_dir = Vector3.ZERO; b.p().look_dir(-PI / 2, 0.25); await b.shot("53_fade%d" % n); n += 1
+			if not is_instance_valid(on): break
+		var want: float = k * 3.0
+		if s.ride.t >= want:
+			b.p().bot_dir = Vector3.ZERO; b.p().look_dir(0, 0.12); await b.shot("50_ride%02d" % k)
+			if k % 2 == 0: b.p().look_dir(-PI / 2, 0.25); await b.shot("51_east%02d" % k)
+			if k in [7, 8, 9, 10, 11, 13, 15]: b.p().look_dir(-PI / 2 - 0.15, 0.75); await b.shot("51_up%02d" % k)
+			if k in [5, 7, 9, 11, 13, 15, 17]: b.p().look_dir(PI / 2, 0.25); await b.shot("51_west%02d" % k); b.p().look_dir(PI, 0.2); await b.shot("51_south%02d" % k)
+			k += 1
+		spin += 0.9
+		b.p().bot_dir = Vector3(cos(spin * 0.13), 0, sin(spin * 0.13)); b.p().bot_fast = true      # running at the railings all the way round, and jumping
+		if b.p().is_on_floor(): b.p().velocity.y = Player.JUMP
+		await b.wait(0.12)
+		if is_instance_valid(on) and is_instance_valid(b.p()): out = maxf(out, Vector2(b.p().global_position.x, b.p().global_position.z + 5.0).length())
+	b.check(out > 5.0 and out < 7.0, "the railings hold (%.1f m)" % out)
+	b.check(k >= 17, "the whole way was seen")
+	b.check(n >= 7 and off < 0.02, "it goes dark evenly from %.1f s, as the hand goes in" % Ride.entry())
+	await b.until(func(): return b.get_tree().current_scene and b.get_tree().current_scene.scene_file_path == "res://act_two/act_two.tscn", 15, "it ends in act two")
+	await b.wait(5.0); await b.shot("52_act_two")
+	b.check(Save.s.act == 2 and Save.s.stop == -1, "and that is what is saved")
+
+## How smoothly the ride runs, at its own speed and with no pictures taken: run it with SPEED=1.
+func smooth(b, s) -> void:
+	await b.use(Vector3(0, s.ride._handle.global_position.y, -5), "the lever")
+	var all := {}
+	var last := Time.get_ticks_usec()
+	while is_instance_valid(s) and s.ride.t < Ride.BOARD + Ride.SWING + Ride.ENTER - 0.5:
+		b.p().look_dir(-PI / 2 * smoothstep(5.0, 20.0, s.ride.t), 0.3)
+		await b.get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		var k := int(s.ride.t / 5.0)
+		if not all.has(k): all[k] = []
+		all[k].append((now - last) / 1000.0); last = now
+	for k in all:
+		var q: Array = all[k]; var sum := 0.0
+		for d in q: sum += d
+		print("  PACE %2d-%2d s: %.0f fps, slowest frame %.0f ms" % [k * 5, k * 5 + 5, 1000.0 * q.size() / sum, q.max()])
+	b.check(true, "measured")
+
+## Looking south from every high place there is: neither the end of the arm nor the body may show.
+func hidden(b, s) -> void:
+	b.p().set_physics_process(false); b.p().frozen = true; b.check(not s.ride.giant.visible, "the body is not there yet")
+	var k := 0
+	for q in [Vector3(-14, 2, 44), Vector3(0, 3, -5), Vector3(-73, 13, 39), Vector3(70, 12, -72), Vector3(0, 60, -130), Vector3(60, 50, -130), Vector3(-90, 45, -10), Vector3(-26, 16, 73)]:
+		b.p().global_position = q; b.face(Vector3(0, 10, 300)); await b.wait(1.0); await b.shot("hd%d" % k); k += 1
+
+## The body by itself, from in front, with the haze gone. For judging its shape.
+func body(b, s) -> void:
+	b.check(true, "pictures"); b.p().set_physics_process(false); b.p().frozen = true
+	s.ride.giant.show(); s.ride._veil.set_shader_parameter("power", 0.0); s.ride._wisps.set_shader_parameter("power", 0.0)
+	s.ride._inside.set_shader_parameter("inside", 1.0); s.ride.light(1.0, 1.0, 1.0)
+	for m in s.ride._hazy: m.set_shader_parameter("thick", 0.0001)
+	for m in s.ride._limbs: m.set_shader_parameter("gone", 0.0)
+	var k := 0
+	for q in [[Vector3(150, 300, -500), Vector3(150, 380, 1000)], [Vector3(150, 160, 450), Vector3(150, 230, 1000)], [Vector3(-700, 500, 0), Vector3(150, 350, 1000)], [Vector3(1000, 300, -500), Vector3(300, 200, 800)]]:
+		b.p().global_position = q[0]; b.face(q[1]); await b.wait(1.0); await b.shot("body%d" % k); k += 1
+	b.p().global_position = Vector3(150, 330, 100); b.face(Vector3(150, 430, 1000)); await b.wait(1.0)
+	for i in 4: s.ride.light(1.0, 1.0, i * 0.8); await b.wait(0.2); await b.shot("beat%d" % i)      # one pulse, on its way in
 
 func look(b, s) -> void:
 	b.check(true, "looking")

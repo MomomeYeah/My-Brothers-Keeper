@@ -7,8 +7,9 @@ uniform float scale = 0.002;
 uniform float density = 1.0;
 uniform float cover = 0.35;
 uniform float soft = 25.0;
+uniform mat4 home = mat4(1.0);          // for a world that turns: back to where this stood at first, so that the pattern stays on it
 varying vec3 wp;
-void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void vertex() { wp = (home * MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
 	float a = texture(noise, wp.xz * scale + TIME * 0.004).r;
 	float b = texture(noise, wp.xz * scale * 2.7 - TIME * 0.006).r;
