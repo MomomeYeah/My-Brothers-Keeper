@@ -1,13 +1,17 @@
 extends CanvasLayer
-## Crosshair, prompts, captions, notes, pause menu and end card.
+## Crosshair, prompts, captions, notes, pause menu and fades.
 
 const MENU := "res://menu.tscn"
+const DUSK := 3.5                    # seconds for the last act to go black, and its sounds to die away with it
+const DARK := 2.0                    # seconds of silent black after that, before the start menu
+const DAWN := 1.0                    # seconds for the start menu to come up out of the black
 var player: Player
 var ending := false
 var _dot: Panel
 var _prompt: Label
 var _cap: Label
 var _fade: ColorRect
+var _dawn: Tween
 var _note: PanelContainer
 var _note_t: Label
 var _note_b: Label
@@ -15,10 +19,7 @@ var _pause: Control
 var _goal: Label
 var _title: Label
 var _sub: Label
-var _end: VBoxContainer
 var _carry: VBoxContainer
-var _end_t: Label
-var _end_b: Label
 var _queue: Array = []
 var _cap_busy := false
 var _cap_tw: Tween
@@ -83,18 +84,6 @@ func _ready() -> void:
 	hint.text = "[E] close"
 	for l in [_note_t, _note_b, hint]: l.custom_minimum_size.x = 664
 	_note.hide()
-
-	_end = VBoxContainer.new()
-	_end.set_anchors_preset(Control.PRESET_CENTER)
-	_end.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_end.grow_vertical = Control.GROW_DIRECTION_BOTH
-	_end.custom_minimum_size = Vector2(900, 0)
-	_end.add_theme_constant_override("separation", 26)
-	add_child(_end)
-	_end_t = _plain(_end, 56, Color.WHITE)
-	_end_b = _plain(_end, 26, Color(1, 1, 1, 0.75))
-	_buttons(_end, [["Back to menu", to_menu]])
-	_end.hide()
 
 	_pause = Control.new()
 	_full(_pause)
@@ -185,6 +174,7 @@ func _buttons(p: Node, defs: Array) -> void:
 		p.add_child(b)
 
 func reset() -> void:
+	if _dawn: _dawn.kill()
 	_gen += 1
 	_cap_gen += 1
 	get_tree().paused = false
@@ -194,7 +184,7 @@ func reset() -> void:
 	_cap_busy = false
 	for l in [_prompt, _cap, _title, _sub]:
 		l.text = ""
-	_note.hide(); _end.hide(); _pause.hide()
+	_note.hide(); _pause.hide()
 	_dot.hide()
 	carry([], 0)
 	_fade.color = Color(0, 0, 0, 0)
@@ -206,7 +196,7 @@ func capture(on: bool) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if on else Input.MOUSE_MODE_VISIBLE
 
 func blocking() -> bool:
-	return _note.visible or _pause.visible or _end.visible
+	return _note.visible or _pause.visible
 
 func prompt(t: String, alt := "") -> void:
 	if t == "":
@@ -280,6 +270,7 @@ func _run_caps() -> void:
 func title(t: String, s: String) -> void:
 	_title.text = t
 	_sub.text = s
+	if _dawn: _dawn.kill()                      # Continue may be pressed before the menu is fully up
 	_fade.color = Color.BLACK
 	var tw := create_tween()
 	for l in [_title, _sub]:
@@ -290,6 +281,7 @@ func title(t: String, s: String) -> void:
 	tw.parallel().tween_property(_sub, "modulate:a", 0.0, 1.5)
 
 func flash() -> void:
+	if ending: return                           # falling off in the dark must not light it up
 	_fade.color = Color(1, 1, 1, 1)
 	create_tween().tween_property(_fade, "color:a", 0.0, 1.2)
 
@@ -303,20 +295,26 @@ func onward() -> void:
 	Sfx.stop_loops()
 	Save.enter()
 
-func end_card(t: String, b: String, c := Color.BLACK) -> void:
+## The end of the last act: slowly to black as the sounds die away, a moment of silent dark, then the start menu comes up.
+func finish() -> void:
 	if ending: return
 	ending = true
 	var g := _gen
-	_fade.color = Color(c, 0.0)
+	_fade.color = Color(0, 0, 0, 0)
 	var tw := create_tween()
-	tw.tween_property(_fade, "color:a", 1.0, 3.5)
+	Sfx.die_away(DUSK)
+	tw.tween_property(_fade, "color:a", 1.0, DUSK)
+	tw.tween_interval(DARK)
 	await tw.finished
 	if g != _gen: return
-	_end_t.text = t
-	_end_b.text = b
-	_cap.text = ""
-	_end.show()
-	capture(false)
+	Sfx.silence()
+	to_menu()
+	_fade.color = Color.BLACK
+	g = _gen
+	for i in 3: await get_tree().process_frame  # loading the menu makes one long frame, which would swallow the fade
+	if g != _gen: return
+	_dawn = create_tween()
+	_dawn.tween_property(_fade, "color:a", 0.0, DAWN)
 
 func toggle_pause() -> void:
 	if player == null or ending: return

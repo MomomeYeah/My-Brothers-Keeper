@@ -67,7 +67,7 @@ Everything named in one command runs **one after another**, with a rest between.
 |---|---|
 | `1` | The search for dead ends |
 | `2`, `3`, `4` | The three levels, played for real |
-| `5`, `6` | The last lever and the ride, running and jumping at the fences all the way; the production line and the racks |
+| `5`, `6` | The last lever and the ride, running and jumping at the fences all the way; the production line and the racks. `6` ends with the fade to black and the start menu |
 | `7`, `8` | Running and jumping at the end of every bridge, round the last stop and on the waiting carriage |
 | `9` | What must be refused |
 | `all` | The whole act by the levers alone, at four times the speed |

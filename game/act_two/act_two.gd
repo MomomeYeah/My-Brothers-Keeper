@@ -1235,7 +1235,7 @@ func _reveal() -> void:
 
 func _close() -> void:
 	stage = "over"
-	HUD.end_card("End of act two", "You worked the metal %d times. The fewest is %d." % [moves, _fewest()])
+	HUD.finish()
 
 static func _fewest() -> int:
 	var n := 0

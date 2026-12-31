@@ -100,6 +100,7 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 | The console rises through round doors that fold inwards, and sinks back once the lever is pulled | The owner's choice. Square sliding doors didn't match the round well |
 | The torso stays hidden until the ride, "for now and see how it looks". It is overgrown, with bare masonry and iron round the opening | The owner's choices |
 | The world turns round a still hand, but it must look as if the hand moves. The light comes up out of the ground, and railings keep the player in the ring | The owner's choices. Fenced in as in act two's last ride |
+| **Act two has no end card.** The picture and the sounds fade out together, it stays black and silent for two seconds, and the start menu fades in over one (31 December 2026) | Asked for by the owner, who found going straight to the menu abrupt. The card also showed how many times the metal was worked and the fewest possible; that is no longer shown |
 
 Still open: how the bridges become a puzzle, the design of the wheel, whether the bridges and the model join into one loop, the heart, and how the act unfolds. Proposals are in [story](story.md#act-two-the-forge-and-the-hall).
 

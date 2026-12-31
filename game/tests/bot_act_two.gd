@@ -185,7 +185,18 @@ func _line(b, s) -> void:
 	print("  figures on the walls: ", s.crowd.count)
 	for q in [["plate", Vector3(0, 235, -355)], ["right", Vector3(200, 220, -330)], ["left", Vector3(-300, 200, -150)], ["down", Vector3(200, 60, -200)], ["up", Vector3(60, 560, 100)], ["back", Vector3(0, 250, 160)]]:
 		b.face(q[1]); await b.wait(0.3); await b.shot("7_2_" + q[0])
-	await b.go(0, -331); await b.until(func(): return HUD._end.visible, 12, "end card"); await b.shot("8_end")
+	await b.go(0, -331); await _home(b)
+
+## The act is over: black, then the start menu, clean and ready to use.
+func _home(b) -> void:
+	await b.until(func(): return HUD._fade.color.a > 0.95, 12, "it goes black at the end")
+	await b.wait(0.4); b.check(AudioServer.get_bus_volume_db(Sfx._bus) < -59.0 and HUD._fade.color.a == 1.0, "and silent")
+	await b.until(func(): var m = b.get_tree().current_scene; return m != null and m.name == "Menu", 5, "and the start menu opens by itself")
+	b.check(HUD._fade.color.a > 0.5, "coming up out of the black"); b.check(Sfx._loops.is_empty(), "with the sounds stopped")
+	await b.wait(2.0)
+	b.check(AudioServer.get_bus_volume_db(Sfx._bus) == 0.0, "and the volume back for the next game")
+	b.check(HUD._fade.color.a == 0.0 and not HUD.ending and HUD.player == null and not HUD.blocking(), "with nothing left over it")
+	b.check(b.button(b.get_tree().current_scene, "New game") != null, "and its buttons there"); await b.shot("8_menu")
 
 func _push(b, s, from: Vector3, way: Vector3) -> Vector3:
 	s.player.global_position = from; s.player.velocity = Vector3.ZERO; await b.wait(0.1)
@@ -338,8 +349,7 @@ func _resume(b) -> void:
 		var h: float = 70.0 * mini(stop, 3)
 		b.check(s.begun and not s.busy and absf(s.player.global_position.y - h) < 0.5 and s.player.is_on_floor(), "Continue puts you there, on your feet")
 		b.check(s.moves == 7 + stop and s.stage == ["climb", "climb", "climb", "ready", s.stage][stop], "and remembers the count")
-	HUD.end_card("End of act two", ""); await b.wait(4.0)
-	b.check(HUD._end.visible, "act two ends with a card")
+	s._close(); await _home(b)
 	b.check(Save.fresh().act == 1, "a new game starts in act one")
 
 func _bench(b, s) -> void:
