@@ -27,6 +27,8 @@ The piece shapes, the wheels and the difficulty could be solved together (the ow
 
 This reopens some [decisions](decisions.md#act-two-being-designed-december-2026): that the puzzles are fairly simple, and that the ones in The Ascent are settled.
 
+**Whatever changes, the overriding feeling must be awe** (the owner, 31 December 2026). Part of that is being able to walk around and see the environment from all angles, so the redesign must keep room for it.
+
 ### The tower lift
 
 *From reading the code, not from the tester.*

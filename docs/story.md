@@ -10,8 +10,8 @@ Players learn this in the game, a little at a time. Every note and clue must fit
 
 - A catastrophe returns every few centuries. The Sleeper, a giant robot, was built to stand up and stop it. It always succeeds.
 - People settle on it while it sleeps, and its rising destroys them.
-- Earlier keepers repaired its strength perfectly. It saved the world and killed everyone living on it.
-- After the last waking, it closed one hand around the few who were left. That hand is still closed.
+- Earlier keepers repaired its strength perfectly. It saved the world and killed almost everyone living on it.
+- At each waking, it closes one hand around the few who are left. People have sheltered there through many risings, and that hand is still closed.
 - You are the keeper, and secretly a small Sleeper: **one keeper carried on through many bodies**, each cast in the forge at the giant's heart. You remember nothing of the earlier ones. The notes came from them. *(Changed in December 2026. Before that it was one body, restarted many times.)*
 - The task isn't to make it strong. It is to make it **gentle**.
 - It always rises. What changes is whether the closed hand stays safe.
@@ -101,7 +101,8 @@ The open question: does "you hid the pieces from yourself, and the calm is a fal
 
 - Good and bad endings, depending on how you go about waking it.
 - An ending is earned by what you noticed and how you repaired it, not by a last A-or-B choice. The notes give fair warning, so a bad ending never feels like a trick.
-- **Another approach (the owner's idea, undecided):** the player chooses between carrying on the cycle and letting the apocalypse happen, because the survivors may want it to end. They are heard over a radio through the game. See [ideas](ideas.md#survivors-on-the-radio-and-a-choice-to-let-it-end-undecided).
+- **Another approach (the owner's idea, undecided):** the player chooses between carrying on the cycle and letting the apocalypse happen, because the survivors may want it to end. They are heard over a radio through the game. See [ideas](ideas.md#survivors-on-the-radio-and-a-choice-to-let-it-end-undecided). The player might also [answer the caller](ideas.md#answering-the-caller-and-a-caller-who-changes-sides-undecided), who may come to oppose the repairs.
+- **A hidden ending for optional items (the owner's idea, undecided).** See [ideas](ideas.md#new-abilities-act-three-at-the-head-and-going-back-undecided).
 - New game plus: a bad ending makes you one of the failed keepers, and your next run holds the notes and marks *you* left. The good ending breaks the cycle.
 
 ## The title
