@@ -9,6 +9,7 @@ A first-person puzzle game in Godot 4.8 (GDScript). Acts one and two are playabl
 - `docs/ideas.md`: what's next, what was put off, known problems
 - `docs/decisions.md`: what was chosen and dropped, and why. Don't reopen these without a reason
 - `docs/story.md`: the hidden truth, and what is agreed, proposed or open
+- `docs/playtests.md`: what playtesters said, and what is still to do about it
 - `docs/testing.md`: the checks, rebuilding assets, and traps
 - `docs/act-one-design.md`: the full history. Later sections replace earlier ones
 

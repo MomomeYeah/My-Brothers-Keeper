@@ -87,7 +87,7 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 | **The production line can't be seen until the hall goes dark** | From lower down it was a confusing shape in the air |
 | **The act ends on a production line** (being tried in The Ascent) | Hooded figures lined up facing you felt like a council watching your progress. Hung on hooks, facing along the line, they look made. Also considered: plain storage racks, and the player's last pour making one, which would be a story decision |
 | **Figures are life-size nearby and larger far away** | Life-size felt right close by but was only smudges on the far walls |
-| **The puzzles in The Ascent are settled** | The owner is happy with how they play out in the third version |
+| **The puzzles in The Ascent are settled** | The owner is happy with how they play out in the third version. *Being reconsidered since 31 December 2026: several playtesters found them too simple and the wheels confusing. See [playtests](playtests.md#act-twos-puzzles-one-redesign-for-three-problems)* |
 | No beams of light in this act | Kept for a later one |
 | **The Ascent is act two of the game** (29 December 2026) | The owner had no more notes on the fourth version. The prototype stays as it was, for reference |
 | **Two looks, as in act one:** the simple one is the prototype, the realistic one uses scanned surfaces | Asked for by the owner. F2 and the saved setting are shared with act one |
@@ -127,6 +127,7 @@ Still open: how the bridges become a puzzle, the design of the wheel, whether th
 
 ## How we work
 
+- Playtester feedback has its own document, [playtests](playtests.md) (31 December 2026).
 - Play, list notes, fix, and check with the automated player before the next playthrough.
 - Tests are silent unless the sounds themselves are being worked on (`SOUND=1`).
 - Test windows stay hidden and never take the keyboard or mouse, so work can go on in front of them. `SHOW=1` shows them.

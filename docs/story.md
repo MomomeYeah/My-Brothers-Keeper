@@ -101,6 +101,7 @@ The open question: does "you hid the pieces from yourself, and the calm is a fal
 
 - Good and bad endings, depending on how you go about waking it.
 - An ending is earned by what you noticed and how you repaired it, not by a last A-or-B choice. The notes give fair warning, so a bad ending never feels like a trick.
+- **Another approach (the owner's idea, undecided):** the player chooses between carrying on the cycle and letting the apocalypse happen, because the survivors may want it to end. They are heard over a radio through the game. See [ideas](ideas.md#survivors-on-the-radio-and-a-choice-to-let-it-end-undecided).
 - New game plus: a bad ending makes you one of the failed keepers, and your next run holds the notes and marks *you* left. The good ending breaks the cycle.
 
 ## The title

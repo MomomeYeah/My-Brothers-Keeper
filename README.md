@@ -124,6 +124,7 @@ All of these contain spoilers.
 - [Story](docs/story.md): the hidden truth, the three acts, story beats, and what is still undecided
 - [Decisions](docs/decisions.md): what we chose, what we dropped, and why
 - [Ideas](docs/ideas.md): what's next, and what we put off until later
+- [Playtests](docs/playtests.md): what playtesters said, and what came of it
 - [Act one design](docs/act-one-design.md): the approved plan, and the changes after each playthrough
 - [Testing](docs/testing.md): every check, and how to rebuild assets
 

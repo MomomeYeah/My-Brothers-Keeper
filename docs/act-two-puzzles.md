@@ -2,6 +2,8 @@
 
 *December 2026. The prototype is The Ascent, in `prototypes/ascent/`, kept apart from the real act two. The owner has played three versions and gave the notes below. **They are happy with how the puzzles play out now.** This page describes the fourth version, which changes only the looks and sounds. The owner had no more notes on it.*
 
+**A redesign is being considered** after [playtester feedback](playtests.md#act-twos-puzzles-one-redesign-for-three-problems) on the pieces, the wheels and the difficulty.
+
 ## What it's for
 
 One full level's worth of puzzles, start to finish, to find out whether the act is fun, whether it builds up well, and how the scale and the ending feel.

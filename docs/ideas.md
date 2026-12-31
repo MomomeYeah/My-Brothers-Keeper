@@ -4,6 +4,8 @@
 
 ## Next up
 
+**Changes from playtester feedback.** The list is in [playtests](playtests.md#to-do). The biggest is a redesign of act two's pieces, wheels and puzzles.
+
 **Walking on the clenched hand, and the way into act two (built, being tuned).** Played six times. The owner is happy with the last change, an earlier, even fade to black as the hand goes in. See the [design](transition-design.md) and the first thoughts [below](#walking-on-the-clenched-hand-and-the-way-into-act-two).
 
 **More to discover under the water (idea).** See [below](#something-under-the-water-and-more-to-find).
@@ -46,17 +48,6 @@
 - How it fits with the [hand carrying the player](#ideas-from-the-owner-after-the-first-outside-playtest) from place to place, and with the [open question](story.md#act-two-the-forge-and-the-hall) of how the keeper first got from the forge to the workshop.
 
 This is the hand the valley lies in. [Visiting the closed hand](#two-story-beats-to-come-back-to-after-act-two) is about the other one, far off, and is still for after act two.
-
-## The first playtest by someone new
-
-*December 2026, on an M1 Mac through Godot. Which look the tester used and how smoothly it ran were not recorded.*
-
-- **The ending was very surprising and very epic**, which is exactly the reaction hoped for. As far as the owner could tell, they never suspected anything: the reveal was a total surprise.
-- They reached the East House without draining the water, by jumping from the west ridge to the northern shore. This is now allowed; see [decisions](decisions.md#act-one).
-- **They were stuck for good:** the four ridges stopped answering. Found and fixed; see the [design history](act-one-design.md#changes-after-the-first-outside-playtest).
-- It was hard to tell which gap a piece would go into. There is now a preview.
-- Footsteps were a bit loud. Now quieter.
-- They missed the buildings under the water, and wanted more to be epic and intriguing.
 
 ## Something under the water, and more to find
 
@@ -101,6 +92,29 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 **A way to keep the player's actions meaningful (suggested by Claude, not agreed):** the catastrophe is inevitable, but its *cost* isn't. The keeper can't stop the Sleeper's rising from destroying things, but can change who survives and what the next keeper inherits. That would fit the theme of gentleness, and might set the game apart from *The Entropy Centre*.
 
 **Why it could work:** acceptance could feed the sense of awe, if it's done well. It needs a lot more thought before it's chosen.
+
+### Survivors on the radio, and a choice to let it end (undecided)
+
+*The owner's idea, 31 December 2026. How the story progresses is still unsure.*
+
+**The choice.** The two endings discussed so far are to carry on the cycle, in which the robot saves the world but causes devastation of its own, or to somehow fix that collateral damage. Another approach is to carry on the cycle or **end it**, by allowing the apocalypse to happen. The player chooses: save the world amidst the destruction, or let it end.
+
+**Why anyone would let it end.** Perhaps what is left of humanity *wants* it to. Their existence may be miserable, dangerous and terrifying, and the collateral damage too much to bear.
+
+**The radio.** The player receives transmissions from the survivors in the other hand. They are garbled and indistinct at first, and get clearer as the game goes on. That gives the player a reason to go to the hand, meet the survivors and hear their story.
+
+**How it fits what is already written (Claude's notes):**
+
+- **It helps with [visiting the closed hand](#two-story-beats-to-come-back-to-after-act-two).** That visit was put off until more of the story had been drip-fed, and the radio could do that. It could also be the survivors' voice in the [two kinds of notes](#ideas-from-the-owner-after-the-first-outside-playtest).
+- **It would change the [agreed story](story.md).** There the Sleeper always rises, the task is to make it gentle, and what changes is whether the closed hand stays safe.
+- **It would change how an ending is reached.** So far an ending is [earned by what you noticed and repaired](story.md#endings-and-new-game-plus-ideas-both-sides-liked-not-designed), not by a last A-or-B choice, and nothing can be changed once the Sleeper rises.
+- **Anything heard before act one's reveal** must follow the [words to avoid](story.md#rules-for-anything-the-player-reads).
+
+**To settle if it's chosen:**
+
+- Is fixing the damage still possible, as a third ending, or does this replace it?
+- Do all the survivors want it to end, or do they disagree?
+- When does the radio start, and where does the player hear it?
 
 ### Ideas from the owner, after the first outside playtest
 
