@@ -105,7 +105,7 @@ func _confirm() -> void:
 	_l("Start again?", 44, Color.WHITE)
 	_l("This replaces your saved progress.", 24, Color(1, 1, 1, 0.8))
 	_b("Start again", _new)
-	_b("Keep my progress", _main)
+	_b("Back", _main)
 
 ## Each act opens to show its chapters, and closes the other.
 const ACTS := [["Act one", ["1   The Workshop", "2   Across the Hollow", "3   The Deep Works", "4   The Centre Piece", "5   The Ring of Stones"]],
