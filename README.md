@@ -121,7 +121,7 @@ This has not been tried yet. Keep `game/tests/bot.gd` in the export: the game re
 
 All of these contain spoilers.
 
-- [Story](docs/story.md): the hidden truth, the three acts, story beats, and what is still undecided
+- [Story](docs/story.md): the story ideas so far, none of them final: the hidden truth, the acts and the story beats
 - [Decisions](docs/decisions.md): what we chose, what we dropped, and why
 - [Ideas](docs/ideas.md): what's next, and what we put off until later
 - [Playtests](docs/playtests.md): what playtesters said, and what came of it

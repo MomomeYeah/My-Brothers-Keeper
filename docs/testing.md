@@ -97,6 +97,14 @@ Everything named in one command runs **one after another**, with a rest between.
 | `ascent:all` | The whole act in one go, by the levers alone, at four times the speed |
 | `ascent:look` | Pictures of the shaft, the heart, the breastbone, the spine and the wheel mould, some from where nobody can stand |
 | `ascent:bench` | Frame rate with every figure lit. Run it alone |
+| `rings:1` | Act three's The Rings: searches every position for dead ends |
+| `rings:2`, `rings:6`, `rings:7` | The whole of it, in that order, at four times the speed |
+| `rings:3`, `rings:4`, `rings:5` | The reveal; pictures from above; running about on each ring while it turns |
+| `cube:1` | Act three's The Cube: its rules, that it starts three turns from solved, and that no fallen block can fly through it on its way home |
+| `cube:2`, `cube:7`, `cube:6` | The first two pieces; the third; solving it until it is in the skull. At four times the speed |
+| `cube:3`, `cube:4`, `cube:8`, `cube:5` | The reveal and the walk to the chin; pictures from outside; pictures of slices turning; falling in, turning at random and putting it back |
+| `rings:bench`, `cube:bench` | How long the graphics card takes over a frame, on a wide screen, before and after the reveal |
+| `input:rings`, `input:cube` | Real keys and mouse |
 | `input:new`, `input:old`, `input:heart`, `input:climb`, `input:ascent` | Real keys and mouse, for the act two tests, the first three prototypes, or one alone |
 
 One check runs by itself, for the sound switching off behind another window:
@@ -115,6 +123,7 @@ The results are stored in Git, so you only need these after changing how somethi
 |---|---|
 | Sounds | `node game/gen_audio.mjs game/audio`. It also writes five that only the prototypes use; delete those |
 | The original scans, including the 74 MB fir left out of Git | `node scripts/get_assets.mjs` |
+| The boom in The Cube | `node prototypes/gen_dock.mjs prototypes/audio/dock.wav` |
 | Trees, grass and sky | Get the scans, then `node scripts/slim_trees.mjs`, then run the scene `res://tests/bake.tscn` |
 | Mountains | Run `res://tests/bake_mountains.tscn` after changing `Outside.mountains()` |
 | The start menu's view | `EXTRA="--look=new --size=2048x2048" bash scripts/test.sh act_one:views_menu`, then join the pictures as below. Do it again if the valley changes noticeably |
@@ -148,3 +157,5 @@ tools/godot/Godot_v4.8-stable_win64_console.exe --headless --path game -s tests/
 - **`:=` needs a typed right-hand side** in GDScript.
 - **A script that fails to load can look like a pass**, so the runner fails on any script error.
 - **The table, the valley and the far hill are one `Valley` class** built three times. A change to one changes all of them.
+- **Using something after it has been deleted can crash the game much later.** Without a debugger attached, Godot doesn't report it, and memory is scrambled instead. Check `is_instance_valid` for anything whose parent can be freed, like the piece markers on The Cube's hills.
+- **Every `class_name` is shared by the whole prototypes project.** A second one with the same name breaks the older script as well as the new one.

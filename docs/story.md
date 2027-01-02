@@ -2,11 +2,13 @@
 
 > **Spoilers.** This gives away everything, including parts of the game that don't exist yet.
 
-Each item says where it stands: **agreed**, **in the demo**, or **proposed** (suggested by Claude and not yet agreed).
+**Nothing here is locked in** (the owner, 2 January 2027). It came from early design discussions, and some of it used to be marked "agreed", which made it sound firmer than it was. Any of it can change or go, including the truth at the centre, the number of acts and the ending. New ideas don't have to fit it.
 
-## The truth at the centre (agreed)
+The labels only say where something came from: **early discussion**, **in the demo** (already built, so changing it means changing the game), or **proposed** (suggested by Claude, and the owner hasn't taken it up).
 
-Players learn this in the game, a little at a time. Every note and clue must fit it.
+## The truth at the centre
+
+*From the early discussion.* Players would learn this in the game, a little at a time. The notes in the demo were written to fit it.
 
 - A catastrophe returns every few centuries. The Sleeper, a giant robot, was built to stand up and stop it. It always succeeds.
 - People settle on it while it sleeps, and its rising destroys them.
@@ -20,7 +22,9 @@ Players learn this in the game, a little at a time. Every note and clue must fit
 
 The Sleeper is a **force of nature, not a character**. You set it on a course, and then you can only watch.
 
-## The three acts (agreed outline)
+## The three acts
+
+*An early outline. There may well be more than three. For where act three is heading now, see [ideas](ideas.md#act-three-the-head).*
 
 | Act | What the player believes | What is revealed |
 |---|---|---|
@@ -46,7 +50,7 @@ This run is the **culmination** of the cycle, not one more turn of it, because t
 
 ### Act two: the forge and the hall
 
-**Agreed**
+**From the early discussion, and mostly built**
 
 - The giant is sitting upright. You start low in its chest and climb towards the heart.
 - It takes place inside the chest. The heart is a forge, and the forge is where the keepers' bodies are made.
@@ -75,7 +79,7 @@ This run is the **culmination** of the cycle, not one more turn of it, because t
 - **Who made you, if the forge is cold when you find it? (the owner's working answer)** Nobody had to. The bodies in the rows already exist, and the keeper's consciousness was placed into one of them. The forge has many uses, and casting bodies is only one.
 - **What carries over from body to body?** The handwriting does. Nothing else is settled.
 
-### For the ending (agreed)
+### For the ending (early discussion)
 
 - Late in the game the player asks one question: **"Will we survive this time?"** It only makes sense once you know about the cycle.
 - The Sleeper answers yes or no. It is the only word it ever says. Until then there has been only stone and breath.

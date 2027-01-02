@@ -8,7 +8,7 @@ A first-person puzzle game in Godot 4.8 (GDScript). Acts one and two are playabl
 
 - `docs/ideas.md`: what's next, what was put off, known problems
 - `docs/decisions.md`: what was chosen and dropped, and why. Don't reopen these without a reason
-- `docs/story.md`: the hidden truth, and what is agreed, proposed or open
+- `docs/story.md`: the story ideas so far. **None of it is locked in**
 - `docs/playtests.md`: what playtesters said, and what is still to do about it
 - `docs/testing.md`: the checks, rebuilding assets, and traps
 - `docs/act-one-design.md`: the full history. Later sections replace earlier ones
@@ -24,7 +24,7 @@ When something is decided or put off, record it in these files.
 - **Tests stay out of sight.** Never start a game window directly: use the test scripts, or put `bash scripts/hidden.sh` in front of the command (see `docs/testing.md`). `SHOW=1` only when the owner wants to watch.
 - **Go light on heavy calculation:** one low-priority process with pauses, never every core. **Only one copy of the game at a time:** four at once in the realistic look crashed the computer. The test scripts hold to this, so don't start a second one alongside, and don't loosen their limits.
 - **Before handing over a build to play,** `act_one:full` must pass. Look at the pictures too. Say plainly what wasn't checked.
-- The story is the owner's to decide. Offer ideas, and mark them as proposals.
+- **The story is open, all of it.** What the documents say about it came from early design discussions. Use it as material, never as a limit: don't turn down or bend a new idea because it doesn't fit, just mention what it would change. The story is the owner's to decide. Offer ideas, and mark them as proposals.
 
 ## Commands (Git Bash)
 

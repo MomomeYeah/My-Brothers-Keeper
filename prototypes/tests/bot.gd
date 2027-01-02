@@ -121,10 +121,10 @@ func button(root: Node, text: String) -> Button:
 func _input_test() -> void:
 	active = false
 	await wait(0.6)
-	for g in [["The Model", "Model"], ["Behind the Wall", "Wall"], ["The Sleeper", "Sleeper"], ["The Rows", "Rows"], ["The Rib Table", "Ribs"], ["Pour and Walk", "Pour"], ["The Heart", "Heart"], ["The Climb", "Climb"], ["The Ascent", "Ascent"]]:
+	for g in [["The Model", "Model"], ["Behind the Wall", "Wall"], ["The Sleeper", "Sleeper"], ["The Rows", "Rows"], ["The Rib Table", "Ribs"], ["Pour and Walk", "Pour"], ["The Heart", "Heart"], ["The Climb", "Climb"], ["The Ascent", "Ascent"], ["The Rings", "Rings"], ["The Cube", "Cube"]]:
 		if part == "new" and not g[1] in ["Rows", "Ribs", "Pour", "Heart", "Climb", "Ascent"]: continue
-		if part == "old" and g[1] in ["Rows", "Ribs", "Pour", "Heart", "Climb", "Ascent"]: continue
-		if part in ["heart", "climb", "ascent"] and g[1].to_lower() != part: continue
+		if part == "old" and g[1] in ["Rows", "Ribs", "Pour", "Heart", "Climb", "Ascent", "Rings", "Cube"]: continue
+		if part in ["heart", "climb", "ascent", "rings", "cube"] and g[1].to_lower() != part: continue
 		await click(button(get_tree().current_scene, g[0]))
 		await wait(1.5)
 		check(get_tree().current_scene.name == g[1], "menu opens " + g[0])

@@ -24,6 +24,8 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 
 ## Story
 
+**None of this is locked in** (the owner, 2 January 2027). These are early choices, kept for the reasoning. The same goes for anything about the story elsewhere in this document. See [story](story.md).
+
 - It must **not** be obvious at the start that you're on a giant. Finding out is the end of act one.
 - This run is the culmination of the cycle, not one turn of it.
 - **No conversation with the Sleeper.** One question, a yes or a no, and then a force of nature. This replaced an idea in which it answered by moving, and each exchange woke it a little more, so that curiosity itself was the danger.
@@ -103,6 +105,16 @@ The game joins The Sleeper's scale to The Model's small-moves-big idea. Every re
 | **Act two has no end card.** The picture and the sounds fade out together, it stays black and silent for two seconds, and the start menu fades in over one (31 December 2026) | Asked for by the owner, who found going straight to the menu abrupt. The card also showed how many times the metal was worked and the fewest possible; that is no longer shown |
 
 Still open: how the bridges become a puzzle, the design of the wheel, whether the bridges and the model join into one loop, the heart, and how the act unfolds. Proposals are in [story](story.md#act-two-the-forge-and-the-hall).
+
+## Act three (being explored, January 2027)
+
+| Decision | Why |
+|---|---|
+| **Act three is at the head** | The owner's choice. See [ideas](ideas.md#act-three-the-head) |
+| **It should play more like act one than act two:** roaming freely over the land, puzzles built into the land in service of a bigger goal, and a big reveal at the end | The owner, and it seems the playtesters too, liked act one's free movement and moving landscape most |
+| **Try some options first,** to run around in and see how they feel | Act two was found the same way |
+| **No way in from act two for now** | It can wait until the act feels right |
+| **No need to hide that it is a giant robot** | The player knows by then. Act one's words to avoid don't apply |
 
 ## Look and sound
 

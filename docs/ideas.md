@@ -2,7 +2,11 @@
 
 > **Spoilers.**
 
+**The story is open.** Where this document compares an idea with the story so far, that is only to show what would change. It is never a reason to turn the idea down. See [story](story.md).
+
 ## Next up
+
+**Act three, at the head.** Some options to try out, before any of it is final. See [below](#act-three-the-head).
 
 **Changes from playtester feedback.** The list is in [playtests](playtests.md#to-do). The biggest is a redesign of act two's pieces, wheels and puzzles.
 
@@ -49,6 +53,102 @@
 
 This is the hand the valley lies in. [Visiting the closed hand](#two-story-beats-to-come-back-to-after-act-two) is about the other one, far off, and is still for after act two.
 
+## Act three: the head
+
+*The owner's ideas, 2 January 2027. What has been chosen so far is in [decisions](decisions.md#act-three-being-explored-january-2027).*
+
+- **The reveal.** The head is above the clouds, with little more than mountaintops and the robot's hands showing. Powering it up makes the clouds dissolve or blow away, and uncovers the devastated land for miles and miles, and the whole robot. The land nearest the robot is the most devastated, and further away it has healed somewhat.
+- **The moving land.** Parts of the head could move and turn in segments, like a giant Rubik's cube.
+- **The puzzles.** Collecting pieces works well, but it needs to serve a bigger goal, as getting the ridges to the right heights did in act one.
+
+**Two rough tests to compare (2 January 2027).** As first built; they have been [reworked since](#the-second-version-of-both-tests). Both are in `play-prototypes.cmd`. Neither is the design yet, and nothing in them about the story is decided.
+
+- **The Rings.** The face is cut into three rings, one inside another, that turn like a dial. You ride the one you are turning. Ramps, gaps and bridges meet in different places, and lead to pieces that free the next ring in. The goal is to put the face back together, so that the light runs from the chin to the middle. Six turns at the fewest.
+- **The Cube.** The middle of the face is a cube 210 m across, standing in a pit. You turn slabs of it from the edge, and cliffs become floors. Two pieces hang on the cliffs, and free two more slabs. Four turns at the fewest.
+- **The pose is new, for the tests only:** the robot leans back with its face to the sky, so the face is the land you walk on, and its hands rise out of the cloud on either side. This doesn't match acts one and two, which the owner was happy with for now. The size is the same as before.
+- **Both end the same way:** the eyes light, the ground under the last lever rises 170 m, and the cloud is blown away from the head outwards. The rise was added because the face itself hides the body: from ground level nothing below the chin can be seen.
+
+**Footprints (possible idea).** Suggested by Claude, and the owner likes it: huge, overgrown footprints leading off into the distance, to be seen in the reveal. Not built.
+
+**On the back burner: a head in pieces.** Parts of the head have blown apart or come away, and are held loosely in formation by energy beams or some kind of shielding. The player has to bring them all together.
+
+### After playing both tests (the owner, 2 January 2027)
+
+Both are "very cool in their own way". The Cube made much the stronger impression, and set off a stream of new ideas. Both were [reworked](#the-second-version-of-both-tests) to answer this.
+
+**Both**
+
+- Group the prototypes by act in their menu, like the chapter select.
+- **The hands are on the wrong arms:** the left arm has the right hand, and the other way round.
+- **It was hard to know where to go and what to do,** most of all in The Rings, where the paths were also hard to find. Use the beams of light more: they look cool, and could mark the tables and other parts of the puzzle.
+- The reveal is pretty cool but will depend heavily on how it looks. Keep the idea for now and go on improving it.
+
+**The Rings**
+
+- **Turning feels as if the world revolves around the player,** not as if the player is being carried. The model adds to it: the ring you are on seems to stay still while the rest revolves. Changing that might be enough.
+- **Too much running about.** The rings have to be turned once to reach the pieces and again to get further in, which meant a lot of backtracking before that became clear.
+- **The model doesn't show clearly where the line of light and the bridges are,** so there was a lot of frustrating trial and error.
+- The table on the outermost part can't turn anything, which was a touch confusing. Letting it might make the aim clear from the start.
+
+**The Cube**
+
+- **The turning is extremely cool.**
+- **Too confusing as it is.** It was hard to know where to begin, and to see the line of light and the other consoles on the model. With more turns to undo, running round to each side would be arduous.
+- **Perhaps the cube is the robot's brain.** It could float above the skull, and come down into it once solved, which leads into the clouds being blown away.
+- **Collect pieces of the cube itself first,** and then have a single model to work with. It could highlight the upright or level slice you look at, and let you turn it.
+- **All electronics, covered in land at the start.** Solving it could uncover the circuits.
+
+**Proposed (Claude).** The two could be one act: the rings are the skull, which opens, and the cube is the brain inside it. **The owner likes this** (2 January 2027): unlock the skull by way of The Rings, then solve The Cube. To be developed more fully later.
+
+### The second version of both tests
+
+*2 January 2027. Still rough tests, and still not the design.*
+
+- **Both:** tall beams of light mark what matters now: amber for a piece, blue for a table, white for the last lever. You turn things by looking at them on the model, with no separate lever. The hands are on the right arms, and the menu is grouped by act.
+- **The Rings:** any table turns any ring that is free, and picking up a piece frees its ring at once. There is a working table at the start. The model is a plain map: pale bars are the ways across, dark red rings are stuck, and a red pin is you. It stays still while your own ring turns on it; F4 makes it lie the same way round as the land instead. Five turns at the fewest.
+- **The Cube:** the owner chose this from three options. The cube is the brain, floating over the open skull with three blocks missing, each now a hill with ruins on it. Fitting a hill's piece at the one table makes the whole hill tear loose and fly home. Then you turn slices of the model, upright or level, until every line joins up. It starts three turns from solved, and a small lever puts it back. Each time it comes nearer to right, land falls off and the circuits show. Solved, it sinks into the skull, and the clouds are blown away.
+  - **Dropped:** walking on the cube. Also considered: blocks that simply appear (the land would never move), and one table but still crossing the cube on foot (much of the confusion and running about would stay).
+
+### After playing the second version (the owner, 2 January 2027)
+
+**The Cube is the focus for now,** as the stronger idea. The Rings is clearer with the beams of light, and is set aside for the combined act [above](#after-playing-both-tests-the-owner-2-january-2027). These notes led to the [third version](#the-third-version-of-the-cube-built-not-yet-played).
+
+- **The hands look turned half round.** The thumbs should be nearest the head.
+- **Turning the slices on the model** is much better, and much more intuitive. Keep it.
+- **A deep boom** is needed when a piece slots into place.
+- **The hill on the far right flies through the cube** on its way in. It needs to go round.
+- **The inside needs a look of its own:** the surfaces that show for a moment while a slice turns, and the inside of the skull. Perhaps mechanical as well as electronic, with gears and cogs beside the circuit boards. Perhaps the blocks are held together by beams of energy, not built like a real Rubik's cube.
+- **The platform needn't rise at the end.** The land and the robot can be seen well enough already.
+- **The holes the hills leave are wavy inside,** and should look more real in the final version. The blocks may also sit too neatly in the land: they could look as if they fell off and were driven into it.
+- **The turning felt more epic when you were closer to it,** probably because it was bigger. Now it feels a bit detached.
+- **Bring back pieces that start out of reach** on the cube, if there is a way, so that it has to be turned to get at them.
+
+### The third version of The Cube (built, not yet played)
+
+*2 January 2027. The owner approved all of it from suggestions. Still a rough test, and still not the design.*
+
+- **Closer:** the table is at the edge of the skull, about 55 m from the cube's face (it was about 150 m). The cube sits part-way down in the opening, so its top is about 140 m above the table.
+- **The gaps are doorways.** The first piece is on a fallen block. The other two float inside the gaps in the cube. Once the first block is home, slices can be turned. A gap that faces the table, level with it, gets a bridge of light, and you walk in and take the piece. One upright turn reaches the second, and one level turn the third. Blue tabs on the model show where the bridges are.
+- **Machinery inside, electronics outside.** Every hidden side has cogs that mesh, pipes and a glowing socket, and so do the walls of the skull. There is no axle: the cube parts by 9 m, beams of energy stretch between the sockets as the slice goes round, and it slams shut. Lights come on further down the skull with each step.
+- **Fallen blocks** lean in craters, with earth and plates of the skull thrown up round them. They go round the cube on their way home, and a check makes sure of it. For a low gap the cube lifts itself out of the skull to let the block in.
+- **A new boom** for anything that locks home. The old one was nearly all below 60 Hz, which most speakers can hardly play.
+- **The end:** nothing rises. The brain sinks, clamps close on it and the cloud blows away. A white beam then marks a lookout at the chin, where the whole robot can be seen.
+- **The hands** now have their thumbs nearest the head, in The Rings too.
+
+**To look at next time:** the floors of the craters are still spiky, and a turned cube is not always three turns from solved by the time all three blocks are home. The small lever puts it back to that.
+
+### The robot shifts as each part is powered up (possible idea)
+
+*The owner, 2 January 2027.* The robot isn't in the same pose here as in act one. That needn't be a problem: powering up each section could make it move a little.
+
+### Ruins all over the robot (story ideas, undecided)
+
+*The owner, 2 January 2027. Vague on purpose.* The owner loves having ruins on different parts of the body. Act one has them, and so do both act three tests.
+
+- **Why are they everywhere,** if the survivors are in the robot's right hand? Perhaps people have been able to live in various places from time to time, but never reliably, for some reason.
+- **Ruins could differ from place to place.** Those inside the torso, for example, might look different from those outside.
+- **Signs of people trying to hide or save themselves:** tunnels that lead nowhere, notes left behind, and so on. This goes with the signs of fear suggested [below](#something-under-the-water-and-more-to-find).
+
 ## Something under the water, and more to find
 
 *From the first outside playtest. Ideas for later, not designed.*
@@ -77,7 +177,7 @@ This is the hand the valley lies in. [Visiting the closed hand](#two-story-beats
 
 *Added 25 December 2026.*
 
-As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a smaller catastrophe that the next keepers must recover from, and the good ending comes from calibrating it so that the catastrophe never happens.
+In the [story so far](story.md), the Sleeper prevents an apocalypse but causes a smaller catastrophe that the next keepers must recover from, and the good ending comes from calibrating it so that the catastrophe never happens.
 
 **The idea:** it turns out that causing a catastrophe is inevitable, and part of the keeper's work is to reset things for the next iteration.
 
@@ -86,7 +186,7 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 **What it would affect, if chosen:**
 
 - The good ending, which currently breaks the cycle and keeps the closed hand safe.
-- The decision that this run is the culmination of the cycle, not one more turn of it. The player's actions would still need to matter.
+- The idea that this run is the culmination of the cycle, not one more turn of it. The player's actions would still need to matter.
 - **The message of the game.** It would be about realisation and acceptance, not about being able to break the cycle.
 
 **A way to keep the player's actions meaningful (suggested by Claude, not agreed):** the catastrophe is inevitable, but its *cost* isn't. The keeper can't stop the Sleeper's rising from destroying things, but can change who survives and what the next keeper inherits. That would fit the theme of gentleness, and might set the game apart from *The Entropy Centre*.
@@ -106,7 +206,7 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 **How it fits what is already written (Claude's notes):**
 
 - **It helps with [visiting the closed hand](#two-story-beats-to-come-back-to-after-act-two).** That visit was put off until more of the story had been drip-fed, and the radio could do that. It could also be the survivors' voice in the [two kinds of notes](#ideas-from-the-owner-after-the-first-outside-playtest).
-- **It would change the [agreed story](story.md).** There the Sleeper always rises, the task is to make it gentle, and what changes is whether the closed hand stays safe.
+- **It would change the [story so far](story.md).** There the Sleeper always rises, the task is to make it gentle, and what changes is whether the closed hand stays safe.
 - **It would change how an ending is reached.** So far an ending is [earned by what you noticed and repaired](story.md#endings-and-new-game-plus-ideas-both-sides-liked-not-designed), not by a last A-or-B choice, and nothing can be changed once the Sleeper rises.
 - **Anything heard before act one's reveal** must follow the [words to avoid](story.md#rules-for-anything-the-player-reads).
 
@@ -144,7 +244,7 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 
 **How it fits what is already written (Claude's notes):**
 
-- The [agreed story](story.md#the-truth-at-the-centre-agreed) says the Sleeper always rises. Preventing full power would mean that it might not.
+- The [story so far](story.md#the-truth-at-the-centre) says the Sleeper always rises. Preventing full power would mean that it might not.
 - The owner's two answers work together. Having to choose who is saved, every time, is a strong reason to want the cycle to end, and the slow repairs explain why no earlier keeper heard a caller.
 - Replies made through the game could count towards the ending, which suits an ending that is earned better than one last choice does.
 - The rule against [conversation with the Sleeper](decisions.md#story) still holds, because the caller is a person. The one question to the Sleeper should still feel special.
@@ -158,7 +258,7 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 - **Why putting things in the map changes the world.** One idea: the robot was made by an advanced, ancient scientific society that is now extinct. Nobody fully understands its upkeep any more, so it has become a kind of religion.
 - **Two kinds of notes.** It is confusing that some notes urge the player on and others warn them. There could be two groups of writers: fixers or maintainers, who leave hints about how to go on, and survivors, who express fear and caution.
 
-**To settle if the two kinds of notes are chosen:** the [agreed story](story.md#the-truth-at-the-centre-agreed) says the notes came from the keeper's own earlier runs, and the demo has two notes in the *same* handwriting that disagree on purpose. The slate beside the pebbles is already a survivor's voice in different writing. A possible fit (Claude's proposal): survivors' notes look and read differently from the start, and the keeper's own change of mind stays as one rare, deliberate exception.
+**To settle if the two kinds of notes are chosen:** the [story so far](story.md#the-truth-at-the-centre) says the notes came from the keeper's own earlier runs, and the demo has two notes in the *same* handwriting that disagree on purpose. The slate beside the pebbles is already a survivor's voice in different writing. A possible fit (Claude's proposal): survivors' notes look and read differently from the start, and the keeper's own change of mind stays as one rare, deliberate exception.
 
 ### New abilities, act three at the head, and going back (undecided)
 
@@ -179,7 +279,7 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 
 **To settle:**
 
-- Is act three still the last act? In the [agreed outline](story.md#the-three-acts-agreed-outline) it is, but a choice of destinations suggests more to come after it.
+- Is act three still the last act? In the [early outline](story.md#the-three-acts) it is, but a choice of destinations suggests more to come after it.
 - Are the items to go back for needed or optional?
 
 ### Two story beats to come back to, after act two
@@ -193,7 +293,7 @@ As [agreed so far](story.md), the Sleeper prevents an apocalypse but causes a sm
 
 ### The keeper's colleagues (from the first version of the backstory)
 
-Before the hidden truth was settled, the first idea was that a disaster broke the robot, wiped out the keeper's colleagues and took the keeper's memory, and that the keeper had seen it coming and left themselves notes. The notes and the lost memory survive in the [story](story.md). The colleagues don't, and could still be used.
+Before the [current version](story.md#the-truth-at-the-centre) of the hidden truth, the first idea was that a disaster broke the robot, wiped out the keeper's colleagues and took the keeper's memory, and that the keeper had seen it coming and left themselves notes. The notes and the lost memory survive in the [story](story.md). The colleagues don't, and could still be used.
 
 ## Act two: notes from playing The Heart
 
@@ -230,7 +330,7 @@ In The Climb, keys 1, 2 and 3 switch the heart between about 45, 150 and 300 m t
 
 ## Put off until later
 
-- **Act three**, the endings and new game plus. Act two is being designed: see [decisions](decisions.md#act-two-being-designed-december-2026).
+- **The endings and new game plus.**
 - **Smaller Sleepers in puzzles.** Small versions of the robot as clues that make sense on a second playthrough.
 - **Standing on what you move.** Raise something from the table, then cross it.
 - **Permanent consequences** for optional secrets, used rarely.

@@ -31,6 +31,8 @@ Acts two and three, the endings, new game plus, the Sleeper's face or voice, com
 
 ## 2. The hidden truth
 
+*The story as first discussed. None of it is locked in: see [story](story.md).*
+
 Players don't learn this in act one, but every clue must agree with it.
 
 - A catastrophe returns every few centuries. The Sleeper was built to stand up and stop it, and always succeeds.
